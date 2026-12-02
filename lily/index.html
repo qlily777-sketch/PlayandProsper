@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>千百合 · 一起玩，也一起赚</title>
 <link rel="canonical" href="https://www.playandprosper.com/lily/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.playandprosper.com/lily/">
+<link rel="alternate" hreflang="en" href="https://www.playandprosper.com/lily-en/">
 <meta itemprop="name" content="千百合 · 一起玩，也一起赚">
 <meta itemprop="description" content="你的故事成书，你的经验成品牌。边玩边赚联合创始人 · 老板 IP 商业重构师 · 20+ 畅销书出品人/译者">
 <meta itemprop="image" content="https://www.playandprosper.com/lily/share.jpg">
@@ -442,6 +444,11 @@ footer a{color:#E3EEE9;text-decoration:none}
 .toast.on{opacity:1}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
+/* 中文 / EN 切换 */
+.barR{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--pine);color:var(--pine);text-decoration:none;font:700 14px/1 var(--sans);background:rgba(255,255,255,.6);backdrop-filter:blur(6px)}
+.lang:hover{background:#fff}
 </style>
 </head>
 <body id="top">
@@ -449,7 +456,7 @@ footer a{color:#E3EEE9;text-decoration:none}
 
 <header class="bar" id="bar">
   <a class="home" href="../"><img src="../img/logo-icon.png" alt="">边玩边赚</a>
-  <a class="btn" href="#meet">加微信</a>
+  <div class="barR"><a class="lang" href="../lily-en/" hreflang="en" lang="en" data-lang>EN</a><a class="btn" href="#meet">加微信</a></div>
 </header>
 
 <section class="hero">
@@ -712,7 +719,7 @@ footer a{color:#E3EEE9;text-decoration:none}
 </section>
 
 <footer>
-  <a href="../">边玩边赚</a><a href="../#stars">作者雨林</a><span>⑱ 个人主页 · playandprosper.com/lily</span>
+  <a href="../">边玩边赚</a><a href="../#stars">作者雨林</a><a href="../lily-en/" lang="en" data-lang>English</a><span>⑱ 个人主页 · playandprosper.com/lily</span>
 </footer>
 
 <nav class="dock" id="dock" aria-label="快速入口">
@@ -823,6 +830,9 @@ footer a{color:#E3EEE9;text-decoration:none}
   var vid=$('vid'),bp=$('bigPlay');
   bp.addEventListener('click',function(){bp.classList.add('gone');vid.play()});
   vid.addEventListener('play',function(){bp.classList.add('gone')});
+
+  // 中文 / EN：切换时停在同一节
+  document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){var y=[].slice.call(document.querySelectorAll('section[id]')).filter(function(x){return x.getBoundingClientRect().top<innerHeight*.4}).pop();if(y&&y.id)a.href=a.getAttribute('href').split('#')[0]+'#'+y.id})});
 
   // 转发
   var toast=document.createElement('div');toast.className='toast';document.body.appendChild(toast);
