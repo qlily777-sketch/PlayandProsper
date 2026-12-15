@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>在场 · 年度复盘伙伴</title>
+<meta name="description" content="七个问题，陪你把这一年好好讲一遍。收 · 认 · 理，生成你的年度复盘稿和 2027 梦想版。">
+<style>
+:root{--ivory:#f6f1e7;--paper:#fffdf8;--ink:#1f2a24;--green:#164a37;--green2:#2c6a52;--red:#c4472b;--muted:#7a7468;--line:#e4dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ivory);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong",serif}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 80px}
+header.hero{padding:30px 0 10px}
+.tag{font-size:13px;letter-spacing:.25em;color:var(--green2)}
+.hero h1{font-size:96px;line-height:1;color:var(--green);font-weight:900;margin:14px 0 6px;letter-spacing:.02em}
+.hero .sub{font-size:20px;color:var(--green);font-weight:600}
+.hero p{margin-top:16px;line-height:1.85;color:#3c4640;font-size:16px}
+.method{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.method span{border:1px solid var(--green);color:var(--green);border-radius:999px;padding:6px 14px;font-size:14px}
+.method span b{color:var(--red)}
+.progress{position:sticky;top:0;z-index:5;background:rgba(246,241,231,.94);backdrop-filter:blur(6px);padding:12px 0 10px;margin:18px 0 6px;border-bottom:1px solid var(--line)}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+.steps{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+.steps b{color:var(--green)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin-top:18px}
+.card .no{font-size:13px;color:var(--red);letter-spacing:.15em;font-weight:700}
+.card h2{font-size:22px;color:var(--green);margin:6px 0 6px;line-height:1.4}
+.card .hint{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:12px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;font-size:16px;line-height:1.7;color:var(--ink);font-family:inherit;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--green2);box-shadow:0 0 0 3px rgba(44,106,82,.12)}
+textarea{min-height:96px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.chips button{border:1px dashed var(--green2);background:transparent;color:var(--green);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chips button:hover{background:rgba(44,106,82,.08)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr;gap:8px}
+.tip{font-size:13px;color:var(--red);margin-top:8px;line-height:1.6}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+button.main,button.ghost{border-radius:999px;padding:12px 22px;font-size:16px;cursor:pointer;font-family:inherit}
+button.main{background:var(--green);color:#fff;border:none}
+button.main:hover{background:#0f3a2a}
+button.ghost{background:transparent;border:1px solid var(--green);color:var(--green)}
+.out{display:none}
+.out.show{display:block}
+.out pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;font-size:15px;line-height:1.85;font-family:inherit;max-height:520px;overflow:auto}
+.check{list-style:none;margin-top:8px}
+.check li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px;display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+.check li i{font-style:normal;width:22px;flex:none;text-align:center}
+.ok{color:var(--green2)}.no2{color:var(--red)}
+.ai-list{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--green);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.9;text-align:center}
+footer .serif{color:var(--green);font-size:18px}
+@media (max-width:520px){.hero h1{font-size:76px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="tag">超能班 · 年度复盘伙伴</div>
+  <h1 class="serif">在场</h1>
+  <div class="sub serif">七个问题，陪你把这一年好好讲一遍</div>
+  <p>复盘不是回忆一年，是认出这一年的自己。照着超能班的方法走：<b>AI 帮你收、帮你认，「理」由你来主导。</b>答完七个问题，你会得到一份复盘稿、一份 2027 梦想版，和一段可以交给任何 AI 继续打磨的提示词。全部只存在你自己的浏览器里。</p>
+  <div class="method"><span><b>收</b> · 把素材倒进来</span><span><b>认</b> · 认出关键时刻</span><span><b>理</b> · 理成你的故事</span></div>
+</header>
+
+<div class="progress"><div class="bar"><i id="bar"></i></div>
+<div class="steps"><span id="stepTxt">已完成 <b>0</b> / 8</span><span>答案自动保存在本机</span></div></div>
+
+<section class="card">
+  <div class="no">00 · 你是谁</div>
+  <div class="row">
+    <input type="text" id="name" placeholder="名字（如：千百合）">
+    <input type="text" id="group" placeholder="组号（如：H010，可不填）">
+  </div>
+</section>
+
+<section class="card">
+  <div class="no">01 · 收</div>
+  <h2>先把这一年的素材倒进来</h2>
+  <div class="hint">打卡日记、作业、朋友圈、聊天记录、照片说明……有什么贴什么，不用整理。超能班一年的每日四项打卡（心理成长、三只青蛙、身体健康、学习成长）就是最好的原料。没有也可以跳过。</div>
+  <textarea id="raw" style="min-height:120px" placeholder="随手粘贴，越真实越好"></textarea>
+</section>
+
+<section class="card">
+  <div class="no">02 · 认 · 低谷</div>
+  <h2>这一年，你在哪个时刻想过放弃？</h2>
+  <div class="hint">写一个具体的画面：哪一天、在哪里、发生了什么、你心里怎么想。最动人的复盘，往往从这里开始。</div>
+  <textarea id="q1" placeholder="例：1 月，我在……那天我……一下子……我想过……"></textarea>
+</section>
+
+<section class="card">
+  <div class="no">03 · 认 · 那一把</div>
+  <h2>谁拉过你一把？他说了什么、做了什么？</h2>
+  <div class="hint">可以是班长、组长、同学、家人，也可以是一句话。记下原话最好。</div>
+  <textarea id="q2" placeholder="例：是……他只说了一句：「……」"></textarea>
+</section>
+
+<section class="card">
+  <div class="no">04 · 认 · 成果</div>
+  <h2>这一年最拿得出手的 3 件事</h2>
+  <div class="hint">尽量带数字或结果：做成了什么、影响了谁、从几到几。</div>
+  <div class="row3">
+    <input type="text" id="a1" placeholder="成果一">
+    <input type="text" id="a2" placeholder="成果二">
+    <input type="text" id="a3" placeholder="成果三">
+  </div>
+</section>
+
+<section class="card">
+  <div class="no">05 · 理 · 明理与事上练</div>
+  <h2>在超能班学到的哪一招，你真的用在了哪件事上？</h2>
+  <div class="hint">明理容易，事上练才见真功。点一个你学过的主题，再写它用在了哪件具体的事上、带来了什么变化。</div>
+  <div class="chips" data-target="q4">
+    <button type="button">先上场</button><button type="button">教练式对话</button><button type="button">稳稳接住情绪</button><button type="button">目标落地</button><button type="button">让 AI 替你干活</button><button type="button">好习惯</button><button type="button">自主健康</button><button type="button">易经智慧</button>
+  </div>
+  <textarea id="q4" placeholder="例：学了「……」，我把它用在了……，结果……"></textarea>
+</section>
+
+<section class="card">
+  <div class="no">06 · 理 · 反思</div>
+  <h2>这一年，你最深的一条反思是什么？</h2>
+  <div class="hint">不是「要早睡早起」，而是：我在哪里判断错了？付出了什么代价？以后我要怎么改？可以从这几个问题里挑一个问自己：</div>
+  <div class="chips" data-target="q5">
+    <button type="button">我是不是被自己的梦想填满了？</button><button type="button">我有没有把别人的梦想扛在了自己身上？</button><button type="button">省下来的时间，我留给了谁？</button><button type="button">我给自己留出被照顾的空间了吗？</button>
+  </div>
+  <textarea id="q5" placeholder="写下真实的那一条，一条就够"></textarea>
+  <div class="tip" id="tip5"></div>
+</section>
+
+<section class="card">
+  <div class="no">07 · 理 · 2027 梦想版</div>
+  <h2>2027，你的三个梦想，和下周就能做的第一步</h2>
+  <div class="row3">
+    <input type="text" id="d1" placeholder="梦想一">
+    <input type="text" id="d2" placeholder="梦想二">
+    <input type="text" id="d3" placeholder="梦想三">
+    <input type="text" id="step" placeholder="下周就能做的第一步（越小越好）">
+  </div>
+</section>
+
+<section class="card">
+  <div class="no">08 · 在场</div>
+  <h2>明年，你想为谁在场？</h2>
+  <div class="hint">被拉过一把的人，最懂得伸手。写下一个人、一群人，或者你自己。</div>
+  <textarea id="q7" placeholder="例：2027，我想为……在场"></textarea>
+</section>
+
+<div class="btns">
+  <button class="main" id="gen">生成我的复盘</button>
+  <button class="ghost" id="clear">清空重来</button>
+</div>
+
+<section class="card out" id="out">
+  <div class="no">你的复盘稿</div>
+  <h2>先读一遍，再交给 AI 打磨</h2>
+  <pre id="draft"></pre>
+  <div class="btns">
+    <button class="main" id="copyDraft">复制复盘稿</button>
+    <button class="ghost" id="dl">下载为 Markdown</button>
+  </div>
+
+  <div class="no" style="margin-top:28px">评委视角自查</div>
+  <ul class="check" id="check"></ul>
+
+  <div class="no" style="margin-top:28px">交给 AI 继续打磨</div>
+  <div class="hint">复制下面这段提示词（已带上你的全部答案），贴进豆包、DeepSeek、Kimi、ChatGPT、Claude 任意一个，它会像严格的评委一样帮你改成 5 分钟发言稿。</div>
+  <pre id="prompt" style="max-height:260px"></pre>
+  <div class="btns"><button class="main" id="copyPrompt">复制提示词</button></div>
+</section>
+
+<footer>
+  <div class="serif">先上场，一直在场</div>
+  <div>一份复盘，从一个人的故事，变成大家都能用的工具。</div>
+  <div>千百合 · 边玩边赚 · 送给超能班的每一位同学</div>
+</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const ids=['name','group','raw','q1','q2','a1','a2','a3','q4','q5','d1','d2','d3','step','q7'];
+const $=id=>document.getElementById(id);
+const KEY='zaichang-fupan-v1';
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(i=>{if(d[i])$(i).value=d[i]})}catch(e){}}
+function save(){try{const d={};ids.forEach(i=>d[i]=$(i).value);localStorage.setItem(KEY,JSON.stringify(d))}catch(e){} progress();}
+function v(i){return $(i).value.trim()}
+function progress(){
+  const groups=[['raw'],['q1'],['q2'],['a1','a2','a3'],['q4'],['q5'],['d1','d2','d3','step'],['q7']];
+  const n=groups.filter(g=>g.some(i=>v(i))).length;
+  $('bar').style.width=(n/8*100)+'%';
+  $('stepTxt').innerHTML='已完成 <b>'+n+'</b> / 8';
+  const r=v('q5');
+  $('tip5').textContent=(r && /早睡早起|多运动|时间管理|要更努力|继续加油/.test(r) && r.length<40)?'这条有点「正确但安全」。再往下问一层：我具体哪里判断错了？代价是什么？':'';
+}
+ids.forEach(i=>$(i).addEventListener('input',save));
+document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  const t=$(c.dataset.target); const w=e.target.textContent;
+  t.value=(t.value?t.value.replace(/\s*$/,'')+'\n':'')+(c.dataset.target==='q4'?'学了「'+w+'」，我把它用在了':w+' ');
+  t.focus(); save();
+}));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
+function copy(txt){
+  const done=()=>toast('已复制');
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback(txt,done))}else fallback(txt,done);
+}
+function fallback(txt,done){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('请长按手动复制')}a.remove()}
+function line(s,alt){return s||alt}
+function build(){
+  const who=(v('group')?v('group')+' ':'')+(v('name')||'我');
+  const ach=[v('a1'),v('a2'),v('a3')].filter(Boolean);
+  const dreams=[v('d1'),v('d2'),v('d3')].filter(Boolean);
+  const md=
+`# ${who} · 2026 年度复盘
+
+## 一、有人为我在场（低谷）
+${line(v('q1'),'【写下你想过放弃的那个时刻】')}
+
+${line(v('q2'),'【写下谁拉了你一把，他说了什么】')}
+
+## 二、我为自己在场（成果）
+${ach.length?ach.map((a,i)=>(i+1)+'. '+a).join('\n'):'【写下 3 件最拿得出手的事】'}
+
+## 三、在超能班明理，在事上练（收获）
+${line(v('q4'),'【写下学到的一招，用在了哪件事上】')}
+
+## 四、最深的一条反思
+${line(v('q5'),'【写下真实的一条反思：哪里判断错了、代价是什么、以后怎么改】')}
+
+## 五、2027 梦想版（下一步行动）
+${dreams.length?dreams.map((d,i)=>'- 梦想'+'一二三'[i]+'：'+d).join('\n'):'- 【写下 2027 的三个梦想】'}
+- 下周就做的第一步：${line(v('step'),'【越小越好】')}
+
+## 六、我想为谁在场
+${line(v('q7'),'【写下你想为谁在场】')}
+
+—— 先上场，一直在场。`;
+  return md;
+}
+function buildPrompt(md){
+  const raw=v('raw');
+  return `你是一位严格、温暖的年度复盘评委兼演讲教练。下面是我的年度复盘草稿${raw?'和原始素材':''}。请你：
+1. 先按「标题吸引力、故事张力、成果说服力、学以致用、反思深度、下一步行动」六项各打 10 分，指出最弱的两项；
+2. 帮我起 3 个有悬念、有温度的标题；
+3. 把它改写成一篇约 1000 字、5 分钟的发言稿，结构是：有人为我在场 → 我为自己在场 → 我为更多人在场；开头第一句要让人想听下去，结尾落在一句好记的金句上；
+4. 只能用我提供的真实内容，不要编造任何事实、数字或人名；不确定的地方用【】标出来问我。
+
+【我的复盘草稿】
+${md}
+${raw?'\n【原始素材】\n'+raw.slice(0,6000):''}`;
+}
+function checks(){
+  const r=[
+    [v('q1').length>=30,'低谷写成了具体画面（时间、地点、发生了什么）'],
+    [!!v('q2'),'写下了拉你一把的人'],
+    [[v('a1'),v('a2'),v('a3')].join('').match(/\d/),'成果里有数字或可验证的结果'],
+    [v('q4').length>=20,'写清了「学到哪一招 → 用在哪件事 → 带来什么变化」'],
+    [v('q5').length>=40&&!/早睡早起/.test(v('q5')),'反思够深：不只是「要更自律」，而是看见了自己的模式'],
+    [!!v('step'),'有一个下周就能开始的小行动'],
+    [!!v('q7'),'说出了想为谁在场'],
+  ];
+  $('check').innerHTML=r.map(([ok,t])=>`<li><i class="${ok?'ok':'no2'}">${ok?'✓':'○'}</i><span>${t}</span></li>`).join('');
+}
+$('gen').onclick=()=>{const md=build();$('draft').textContent=md;$('prompt').textContent=buildPrompt(md);checks();$('out').classList.add('show');$('out').scrollIntoView({behavior:'smooth'})};
+$('copyDraft').onclick=()=>copy($('draft').textContent);
+$('copyPrompt').onclick=()=>copy($('prompt').textContent);
+$('dl').onclick=()=>{const b=new Blob([$('draft').textContent],{type:'text/markdown;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(v('name')||'我')+'_2026年度复盘.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('clear').onclick=()=>{if(!confirmClear())return;ids.forEach(i=>$(i).value='');save();$('out').classList.remove('show')};
+let armed=false;function confirmClear(){if(armed){armed=false;return true}armed=true;toast('再点一次「清空重来」确认');setTimeout(()=>armed=false,2500);return false}
+load();progress();
+</script>
+</body>
+</html>
