@@ -64,12 +64,13 @@ footer .serif{color:var(--green);font-size:18px}
   <div class="tag">超能班 · 年度复盘伙伴</div>
   <h1 class="serif">在场</h1>
   <div class="sub serif">七个问题，陪你把这一年好好讲一遍</div>
-  <p>复盘不是回忆一年，是认出这一年的自己。照着超能班的方法走：<b>AI 帮你收、帮你认，「理」由你来主导。</b>答完七个问题，你会得到一份复盘稿、一份 2027 梦想版，和一段可以交给任何 AI 继续打磨的提示词。全部只存在你自己的浏览器里。</p>
+  <p>复盘不是回忆一年，是认出这一年的自己。按超能班「收、认、理」的思路：<b>七个问题帮你收集素材、认出关键时刻、理清成长脉络，再交给你熟悉的 AI 继续打磨。</b>答完你会得到一份复盘稿（含 2027 梦想版和下一步行动），和一段可以贴进豆包、DeepSeek、Kimi、ChatGPT 等任何 AI 的提示词。本页不接入任何 AI，答案只保存在你自己的浏览器里。</p>
+  <p style="margin-top:10px"><a href="#example" style="color:var(--red)">先看一个示例：千百合的复盘 →</a></p>
   <div class="method"><span><b>收</b> · 把素材倒进来</span><span><b>认</b> · 认出关键时刻</span><span><b>理</b> · 理成你的故事</span></div>
 </header>
 
 <div class="progress"><div class="bar"><i id="bar"></i></div>
-<div class="steps"><span id="stepTxt">已完成 <b>0</b> / 8</span><span>答案自动保存在本机</span></div></div>
+<div class="steps"><span id="stepTxt">已完成 <b>0</b> / 7</span><span>答案自动保存在本机</span></div></div>
 
 <section class="card">
   <div class="no">00 · 你是谁</div>
@@ -80,28 +81,29 @@ footer .serif{color:var(--green);font-size:18px}
 </section>
 
 <section class="card">
-  <div class="no">01 · 收</div>
-  <h2>先把这一年的素材倒进来</h2>
+  <div class="no">选填 · 收</div>
+  <h2>先把这一年的素材倒进来（可跳过）</h2>
   <div class="hint">打卡日记、作业、朋友圈、聊天记录、照片说明……有什么贴什么，不用整理。超能班一年的每日四项打卡（心理成长、三只青蛙、身体健康、学习成长）就是最好的原料。没有也可以跳过。</div>
   <textarea id="raw" style="min-height:120px" placeholder="随手粘贴，越真实越好"></textarea>
+  <div class="tip" id="rawtip" style="color:var(--muted)">素材最多带入提示词 12000 字。贴给外部 AI 前，请先把家人、同学的私人信息隐去。</div>
 </section>
 
 <section class="card">
-  <div class="no">02 · 认 · 低谷</div>
+  <div class="no">01 · 认 · 低谷</div>
   <h2>这一年，你在哪个时刻想过放弃？</h2>
   <div class="hint">写一个具体的画面：哪一天、在哪里、发生了什么、你心里怎么想。最动人的复盘，往往从这里开始。</div>
   <textarea id="q1" placeholder="例：1 月，我在……那天我……一下子……我想过……"></textarea>
 </section>
 
 <section class="card">
-  <div class="no">03 · 认 · 那一把</div>
+  <div class="no">02 · 认 · 那一把</div>
   <h2>谁拉过你一把？他说了什么、做了什么？</h2>
   <div class="hint">可以是班长、组长、同学、家人，也可以是一句话。记下原话最好。</div>
   <textarea id="q2" placeholder="例：是……他只说了一句：「……」"></textarea>
 </section>
 
 <section class="card">
-  <div class="no">04 · 认 · 成果</div>
+  <div class="no">03 · 认 · 成果</div>
   <h2>这一年最拿得出手的 3 件事</h2>
   <div class="hint">尽量带数字或结果：做成了什么、影响了谁、从几到几。</div>
   <div class="row3">
@@ -112,7 +114,7 @@ footer .serif{color:var(--green);font-size:18px}
 </section>
 
 <section class="card">
-  <div class="no">05 · 理 · 明理与事上练</div>
+  <div class="no">04 · 理 · 明理与事上练</div>
   <h2>在超能班学到的哪一招，你真的用在了哪件事上？</h2>
   <div class="hint">明理容易，事上练才见真功。点一个你学过的主题，再写它用在了哪件具体的事上、带来了什么变化。</div>
   <div class="chips" data-target="q4">
@@ -122,7 +124,7 @@ footer .serif{color:var(--green);font-size:18px}
 </section>
 
 <section class="card">
-  <div class="no">06 · 理 · 反思</div>
+  <div class="no">05 · 理 · 反思</div>
   <h2>这一年，你最深的一条反思是什么？</h2>
   <div class="hint">不是「要早睡早起」，而是：我在哪里判断错了？付出了什么代价？以后我要怎么改？可以从这几个问题里挑一个问自己：</div>
   <div class="chips" data-target="q5">
@@ -133,7 +135,7 @@ footer .serif{color:var(--green);font-size:18px}
 </section>
 
 <section class="card">
-  <div class="no">07 · 理 · 2027 梦想版</div>
+  <div class="no">06 · 理 · 2027 梦想版</div>
   <h2>2027，你的三个梦想，和下周就能做的第一步</h2>
   <div class="row3">
     <input type="text" id="d1" placeholder="梦想一">
@@ -144,7 +146,7 @@ footer .serif{color:var(--green);font-size:18px}
 </section>
 
 <section class="card">
-  <div class="no">08 · 在场</div>
+  <div class="no">07 · 在场</div>
   <h2>明年，你想为谁在场？</h2>
   <div class="hint">被拉过一把的人，最懂得伸手。写下一个人、一群人，或者你自己。</div>
   <textarea id="q7" placeholder="例：2027，我想为……在场"></textarea>
@@ -164,13 +166,48 @@ footer .serif{color:var(--green);font-size:18px}
     <button class="ghost" id="dl">下载为 Markdown</button>
   </div>
 
-  <div class="no" style="margin-top:28px">评委视角自查</div>
+  <div class="no" style="margin-top:28px">提交前完整性自查</div>
+  <div class="hint">这几项是评委最容易扣分的地方。这里只是基础规则检查，帮你发现可能漏掉的部分，不代表 AI 或评委已经判断了内容质量；真正的打分，交给下面的提示词。</div>
   <ul class="check" id="check"></ul>
 
   <div class="no" style="margin-top:28px">交给 AI 继续打磨</div>
   <div class="hint">复制下面这段提示词（已带上你的全部答案），贴进豆包、DeepSeek、Kimi、ChatGPT、Claude 任意一个，它会像严格的评委一样帮你改成 5 分钟发言稿。</div>
   <pre id="prompt" style="max-height:260px"></pre>
   <div class="btns"><button class="main" id="copyPrompt">复制提示词</button></div>
+</section>
+
+<section class="card" id="example">
+  <div class="no">示例 · 001 号使用者</div>
+  <h2>千百合的复盘（用这个工具做的）</h2>
+  <div class="hint">怎么写才算「具体、真实、有反思」，可以参考这一份。</div>
+  <details><summary style="cursor:pointer;color:var(--green);font-weight:600">展开示例</summary>
+  <pre style="margin-top:12px"># H010 千百合 · 2026 年度复盘
+
+## 一、有人为我在场（低谷）
+1 月，我在西雅图照顾家人，自己也生了一场病。那段日子我忘了一次打卡，一下子掉进了后 20 名。组长、班长都找我谈话，有点难，也有点委屈，我认真想过退出超能班。
+
+是文亮班长拉了我一把，就四个字：「别走，继续。」
+
+## 二、我为自己在场（成果）
+1. 19.0 从后 20 名走进前 10 名
+2. 《边玩边赚》两本新书问世，三场新书首发
+3. 「边玩边赚」的作者到了 100 多位
+
+## 三、在超能班明理，在事上练（收获）
+学了「先上场」，我把它用在了 19.0：开场报名脱口秀、做开营主持，能参加的都去。也在超能班遇见了同路人：我推荐木晓进超能班，后来他做了《边玩边赚 4》的主编。
+
+## 四、最深的一条反思
+我倡导时间自由，却被自己的梦想填满了，有时还把别人的梦想扛在自己身上，累了自己，也可能累了别人，连睡眠都搭了进去。伸手，就是拉一把，路留给对方自己走。
+
+## 五、2027 梦想版（下一步行动）
+- 原则：做减法，把目标放回自己身上，有把控力，再放手
+- 梦想：人生百国第 60 国；一本自己的独著；完成《边玩边赚》八部曲
+- 下周就做的第一步：下周，我把年度计划重新过一遍，分清哪些是我自己的梦想，哪些是替别人扛的。
+
+## 六、我想为谁在场
+被拉过一把的人，最懂得伸手。2027，我想把这一把，传给更多人。
+
+—— 先上场，一直在场。</pre></details>
 </section>
 
 <footer>
@@ -189,10 +226,11 @@ function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forE
 function save(){try{const d={};ids.forEach(i=>d[i]=$(i).value);localStorage.setItem(KEY,JSON.stringify(d))}catch(e){} progress();}
 function v(i){return $(i).value.trim()}
 function progress(){
-  const groups=[['raw'],['q1'],['q2'],['a1','a2','a3'],['q4'],['q5'],['d1','d2','d3','step'],['q7']];
-  const n=groups.filter(g=>g.some(i=>v(i))).length;
-  $('bar').style.width=(n/8*100)+'%';
-  $('stepTxt').innerHTML='已完成 <b>'+n+'</b> / 8';
+  const done=[!!v('q1'),!!v('q2'),!!(v('a1')&&v('a2')&&v('a3')),!!v('q4'),!!v('q5'),!!((v('d1')||v('d2')||v('d3'))&&v('step')),!!v('q7')];
+  const n=done.filter(Boolean).length;
+  $('bar').style.width=(n/7*100)+'%';
+  $('stepTxt').innerHTML='已完成 <b>'+n+'</b> / 7';
+  const L=v('raw').length; $('rawtip').textContent=L>12000?('素材共 '+L+' 字，只有前 12000 字会带入提示词，建议挑最重要的部分。贴给外部 AI 前，请先隐去私人信息。'):'素材最多带入提示词 12000 字。贴给外部 AI 前，请先把家人、同学的私人信息隐去。';
   const r=v('q5');
   $('tip5').textContent=(r && /早睡早起|多运动|时间管理|要更努力|继续加油/.test(r) && r.length<40)?'这条有点「正确但安全」。再往下问一层：我具体哪里判断错了？代价是什么？':'';
 }
@@ -251,7 +289,7 @@ function buildPrompt(md){
 
 【我的复盘草稿】
 ${md}
-${raw?'\n【原始素材】\n'+raw.slice(0,6000):''}`;
+${raw?'\n【原始素材】\n'+raw.slice(0,12000):''}`;
 }
 function checks(){
   const r=[
