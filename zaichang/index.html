@@ -34,6 +34,7 @@ textarea{min-height:96px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
 .chips button{border:1px dashed var(--green2);background:transparent;color:var(--green);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
 .chips button:hover{background:rgba(44,106,82,.08)}
+#style button.on{background:var(--green);color:#fff;border-style:solid}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row3{display:grid;grid-template-columns:1fr;gap:8px}
 .tip{font-size:13px;color:var(--red);margin-top:8px;line-height:1.6}
@@ -118,7 +119,7 @@ footer .serif{color:var(--green);font-size:18px}
   <h2>在超能班学到的哪一招，你真的用在了哪件事上？</h2>
   <div class="hint">明理容易，事上练才见真功。点一个你学过的主题，再写它用在了哪件具体的事上、带来了什么变化。</div>
   <div class="chips" data-target="q4">
-    <button type="button">先上场</button><button type="button">教练式对话</button><button type="button">稳稳接住情绪</button><button type="button">目标落地</button><button type="button">让 AI 替你干活</button><button type="button">好习惯</button><button type="button">自主健康</button><button type="button">易经智慧</button>
+    <button type="button">三只青蛙</button><button type="button">教练式对话</button><button type="button">稳稳接住情绪</button><button type="button">目标落地</button><button type="button">让 AI 替你干活</button><button type="button">好习惯</button><button type="button">自主健康</button><button type="button">易经智慧</button>
   </div>
   <textarea id="q4" placeholder="例：学了「……」，我把它用在了……，结果……"></textarea>
 </section>
@@ -146,10 +147,23 @@ footer .serif{color:var(--green);font-size:18px}
 </section>
 
 <section class="card">
-  <div class="no">07 · 在场</div>
-  <h2>明年，你想为谁在场？</h2>
-  <div class="hint">被拉过一把的人，最懂得伸手。写下一个人、一群人，或者你自己。</div>
-  <textarea id="q7" placeholder="例：2027，我想为……在场"></textarea>
+  <div class="no">07 · 明年为谁</div>
+  <h2>明年，你最想为谁出一份力？</h2>
+  <div class="hint">写下一个人、一群人，或者你自己。可以是陪伴、帮忙，也可以只是更好地照顾自己。</div>
+  <textarea id="q7" placeholder="例：2027，我想多陪陪……"></textarea>
+</section>
+
+<section class="card">
+  <div class="no">选一种讲法</div>
+  <h2>你想怎么讲你的这一年？</h2>
+  <div class="hint">讲法不同，稿子就不会撞。拿不准就交给 AI 帮你挑。</div>
+  <div class="chips" id="style">
+    <button type="button" data-v="auto" class="on">让 AI 帮我挑</button>
+    <button type="button" data-v="三幕式：低谷 → 被拉一把 → 成长与传递">三幕式</button>
+    <button type="button" data-v="时间线：按月份或季节讲这一年的几个关键节点">时间线</button>
+    <button type="button" data-v="一个关键词：用一个词贯穿全年，每一段都回到这个词">一个关键词</button>
+    <button type="button" data-v="一件事讲透：只挑一件最重要的事，讲深讲透，其余一笔带过">一件事讲透</button>
+  </div>
 </section>
 
 <div class="btns">
@@ -183,7 +197,7 @@ footer .serif{color:var(--green);font-size:18px}
   <details><summary style="cursor:pointer;color:var(--green);font-weight:600">展开示例</summary>
   <pre style="margin-top:12px"># H010 千百合 · 2026 年度复盘
 
-## 一、有人为我在场（低谷）
+## 一、低谷：想过放弃的时刻
 1 月，我在西雅图照顾家人，自己也生了一场病。那段日子我忘了一次打卡，一下子掉进了后 20 名。组长、班长都找我谈话，有点难，也有点委屈，我认真想过退出超能班。
 
 是文亮班长拉了我一把，就四个字：「别走，继续。」
@@ -193,13 +207,13 @@ footer .serif{color:var(--green);font-size:18px}
 2. 《边玩边赚》两本新书问世，三场新书首发
 3. 「边玩边赚」的作者到了 100 多位
 
-## 三、在超能班明理，在事上练（收获）
+## 四、收获：在超能班明理，在事上练
 学了「先上场」，我把它用在了 19.0：开场报名脱口秀、做开营主持，能参加的都去。也在超能班遇见了同路人：我推荐木晓进超能班，后来他做了《边玩边赚 4》的主编。
 
-## 四、最深的一条反思
+## 五、最深的一条反思
 我倡导时间自由，却被自己的梦想填满了，有时还把别人的梦想扛在自己身上，累了自己，也可能累了别人，连睡眠都搭了进去。伸手，就是拉一把，路留给对方自己走。
 
-## 五、2027 梦想版（下一步行动）
+## 六、2027 梦想版与下一步
 - 原则：做减法，把目标放回自己身上，有把控力，再放手
 - 梦想：人生百国第 60 国；一本自己的独著；完成《边玩边赚》八部曲
 - 下周就做的第一步：下周，我把年度计划重新过一遍，分清哪些是我自己的梦想，哪些是替别人扛的。
@@ -235,7 +249,7 @@ function progress(){
   $('tip5').textContent=(r && /早睡早起|多运动|时间管理|要更努力|继续加油/.test(r) && r.length<40)?'这条有点「正确但安全」。再往下问一层：我具体哪里判断错了？代价是什么？':'';
 }
 ids.forEach(i=>$(i).addEventListener('input',save));
-document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{
+document.querySelectorAll('.chips[data-target]').forEach(c=>c.addEventListener('click',e=>{
   if(e.target.tagName!=='BUTTON')return;
   const t=$(c.dataset.target); const w=e.target.textContent;
   t.value=(t.value?t.value.replace(/\s*$/,'')+'\n':'')+(c.dataset.target==='q4'?'学了「'+w+'」，我把它用在了':w+' ');
@@ -255,28 +269,27 @@ function build(){
   const md=
 `# ${who} · 2026 年度复盘
 
-## 一、有人为我在场（低谷）
+## 一、低谷：想过放弃的时刻
 ${line(v('q1'),'【写下你想过放弃的那个时刻】')}
 
+## 二、那一把：谁拉了我
 ${line(v('q2'),'【写下谁拉了你一把，他说了什么】')}
 
-## 二、我为自己在场（成果）
+## 三、成果
 ${ach.length?ach.map((a,i)=>(i+1)+'. '+a).join('\n'):'【写下 3 件最拿得出手的事】'}
 
-## 三、在超能班明理，在事上练（收获）
+## 四、收获：在超能班明理，在事上练
 ${line(v('q4'),'【写下学到的一招，用在了哪件事上】')}
 
-## 四、最深的一条反思
+## 五、最深的一条反思
 ${line(v('q5'),'【写下真实的一条反思：哪里判断错了、代价是什么、以后怎么改】')}
 
-## 五、2027 梦想版（下一步行动）
+## 六、2027 梦想版与下一步
 ${dreams.length?dreams.map((d,i)=>'- 梦想'+'一二三'[i]+'：'+d).join('\n'):'- 【写下 2027 的三个梦想】'}
 - 下周就做的第一步：${line(v('step'),'【越小越好】')}
 
-## 六、我想为谁在场
-${line(v('q7'),'【写下你想为谁在场】')}
-
-—— 先上场，一直在场。`;
+## 七、明年我想为谁出一份力
+${line(v('q7'),'【写下你想为谁出一份力】')}`;
   return md;
 }
 function buildPrompt(md){
@@ -284,8 +297,9 @@ function buildPrompt(md){
   return `你是一位严格、温暖的年度复盘评委兼演讲教练。下面是我的年度复盘草稿${raw?'和原始素材':''}。请你：
 1. 先按「标题吸引力、故事张力、成果说服力、学以致用、反思深度、下一步行动」六项各打 10 分，指出最弱的两项；
 2. 帮我起 3 个有悬念、有温度的标题；
-3. 把它改写成一篇约 1000 字、5 分钟的发言稿，结构是：有人为我在场 → 我为自己在场 → 我为更多人在场；开头第一句要让人想听下去，结尾落在一句好记的金句上；
-4. 只能用我提供的真实内容，不要编造任何事实、数字或人名；不确定的地方用【】标出来问我。
+3. 把它改写成一篇约 1000 字、5 分钟的发言稿。讲法：${style()}；开头第一句要让人想听下去，结尾落在一句好记的话上；
+4. 保留我自己的声音：尽量用我的原话和说话方式，标题和金句要从我自己的故事里提炼，不要用「在场」「先上场」这类现成口号，也不要用空泛的套话；
+5. 只能用我提供的真实内容，不要编造任何事实、数字或人名；不确定的地方用【】标出来问我。
 
 【我的复盘草稿】
 ${md}
@@ -299,7 +313,7 @@ function checks(){
     [v('q4').length>=20,'写清了「学到哪一招 → 用在哪件事 → 带来什么变化」'],
     [v('q5').length>=40&&!/早睡早起/.test(v('q5')),'反思够深：不只是「要更自律」，而是看见了自己的模式'],
     [!!v('step'),'有一个下周就能开始的小行动'],
-    [!!v('q7'),'说出了想为谁在场'],
+    [!!v('q7'),'写下了明年想为谁出一份力'],
   ];
   $('check').innerHTML=r.map(([ok,t])=>`<li><i class="${ok?'ok':'no2'}">${ok?'✓':'○'}</i><span>${t}</span></li>`).join('');
 }
@@ -309,6 +323,10 @@ $('copyPrompt').onclick=()=>copy($('prompt').textContent);
 $('dl').onclick=()=>{const b=new Blob([$('draft').textContent],{type:'text/markdown;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(v('name')||'我')+'_2026年度复盘.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 $('clear').onclick=()=>{if(!confirmClear())return;ids.forEach(i=>$(i).value='');save();$('out').classList.remove('show')};
 let armed=false;function confirmClear(){if(armed){armed=false;return true}armed=true;toast('再点一次「清空重来」确认');setTimeout(()=>armed=false,2500);return false}
+let STYLE='auto';
+document.getElementById('style').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;document.querySelectorAll('#style button').forEach(b=>b.classList.remove('on'));e.target.classList.add('on');STYLE=e.target.dataset.v;try{localStorage.setItem(KEY+'-style',STYLE)}catch(err){}});
+function style(){return STYLE==='auto'?'请根据我的内容，从「三幕式、时间线、一个关键词贯穿、一件事讲透」里挑最适合我的一种，并说明为什么':STYLE}
+try{const st=localStorage.getItem(KEY+'-style');if(st){STYLE=st;document.querySelectorAll('#style button').forEach(b=>b.classList.toggle('on',b.dataset.v===st))}}catch(err){}
 load();progress();
 </script>
 </body>
