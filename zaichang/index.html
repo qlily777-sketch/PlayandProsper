@@ -70,6 +70,19 @@ footer .serif{color:var(--green);font-size:18px}
   <div class="method"><span><b>收</b> · 把素材倒进来</span><span><b>认</b> · 认出关键时刻</span><span><b>理</b> · 理成你的故事</span></div>
 </header>
 
+<section class="card" style="border-color:var(--green)">
+  <div class="no">快速通道</div>
+  <h2>已经写好复盘了？直接变成 5 分钟发言稿</h2>
+  <div class="hint">把你写好的复盘全文贴进来，生成一段提示词，交给你熟悉的 AI：它会先像评委一样打分、指出缺什么，再帮你压成约 1000 字、能讲出口的发言稿。贴给外部 AI 前，请先隐去家人、同学的私人信息。</div>
+  <textarea id="full" style="min-height:120px" placeholder="把你的复盘全文粘贴到这里"></textarea>
+  <div class="btns" style="margin-top:12px"><button class="main" id="fastGo">生成「改成发言稿」提示词</button></div>
+  <div id="fastOut" style="display:none;margin-top:14px">
+    <pre id="fastPrompt" style="max-height:240px;white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;line-height:1.75;font-family:inherit;overflow:auto"></pre>
+    <div class="btns"><button class="main" id="copyFast">复制提示词</button></div>
+  </div>
+  <div class="hint" style="margin-top:10px">还没写？往下走七个问题，从头理一遍。</div>
+</section>
+
 <div class="progress"><div class="bar"><i id="bar"></i></div>
 <div class="steps"><span id="stepTxt">已完成 <b>0</b> / 7</span><span>答案自动保存在本机</span></div></div>
 
@@ -90,17 +103,17 @@ footer .serif{color:var(--green);font-size:18px}
 </section>
 
 <section class="card">
-  <div class="no">01 · 认 · 低谷</div>
-  <h2>这一年，你在哪个时刻想过放弃？</h2>
-  <div class="hint">写一个具体的画面：哪一天、在哪里、发生了什么、你心里怎么想。最动人的复盘，往往从这里开始。</div>
+  <div class="no">01 · 认 · 最难的时刻</div>
+  <h2>这一年最难的一个时刻，或最大的一个挑战？</h2>
+  <div class="hint">想过放弃的时候、没做成的事、卡住的地方都算。写一个具体的画面：什么时候、发生了什么、你心里怎么想。没有低谷，就写最难啃的那块骨头。</div>
   <textarea id="q1" placeholder="例：1 月，我在……那天我……一下子……我想过……"></textarea>
 </section>
 
 <section class="card">
   <div class="no">02 · 认 · 那一把</div>
-  <h2>谁拉过你一把？他说了什么、做了什么？</h2>
-  <div class="hint">可以是班长、组长、同学、家人，也可以是一句话。记下原话最好。</div>
-  <textarea id="q2" placeholder="例：是……他只说了一句：「……」"></textarea>
+  <h2>这一年，什么帮了你一把？</h2>
+  <div class="hint">可以是一个人、一句话、一个方法、一本书、一个习惯，也可以是你自己。是人的话，记下原话最好。</div>
+  <textarea id="q2" placeholder="例：是……一句「……」；或者：是每天坚持的……"></textarea>
 </section>
 
 <section class="card">
@@ -163,6 +176,8 @@ footer .serif{color:var(--green);font-size:18px}
     <button type="button" data-v="时间线：按月份或季节讲这一年的几个关键节点">时间线</button>
     <button type="button" data-v="一个关键词：用一个词贯穿全年，每一段都回到这个词">一个关键词</button>
     <button type="button" data-v="一件事讲透：只挑一件最重要的事，讲深讲透，其余一笔带过">一件事讲透</button>
+    <button type="button" data-v="目标对账：按年初目标逐项讲完成度，只挑一两项讲成故事，再讲没完成的原因和明年怎么改">目标对账</button>
+    <button type="button" data-v="多个维度：按几个人生维度（如健康、事业、家庭、内心）各讲一个亮点，最后收在一个关键词上">多个维度</button>
   </div>
 </section>
 
@@ -197,7 +212,7 @@ footer .serif{color:var(--green);font-size:18px}
   <details><summary style="cursor:pointer;color:var(--green);font-weight:600">展开示例</summary>
   <pre style="margin-top:12px"># H010 千百合 · 2026 年度复盘
 
-## 一、低谷：想过放弃的时刻
+## 一、最难的时刻
 1 月，我在西雅图照顾家人，自己也生了一场病。那段日子我忘了一次打卡，一下子掉进了后 20 名。组长、班长都找我谈话，有点难，也有点委屈，我认真想过退出超能班。
 
 是文亮班长拉了我一把，就四个字：「别走，继续。」
@@ -269,11 +284,11 @@ function build(){
   const md=
 `# ${who} · 2026 年度复盘
 
-## 一、低谷：想过放弃的时刻
-${line(v('q1'),'【写下你想过放弃的那个时刻】')}
+## 一、最难的时刻
+${line(v('q1'),'【写下这一年最难的一个时刻】')}
 
-## 二、那一把：谁拉了我
-${line(v('q2'),'【写下谁拉了你一把，他说了什么】')}
+## 二、什么帮了我一把
+${line(v('q2'),'【写下什么帮了你一把：一个人、一句话或一个方法】')}
 
 ## 三、成果
 ${ach.length?ach.map((a,i)=>(i+1)+'. '+a).join('\n'):'【写下 3 件最拿得出手的事】'}
@@ -307,8 +322,8 @@ ${raw?'\n【原始素材】\n'+raw.slice(0,12000):''}`;
 }
 function checks(){
   const r=[
-    [v('q1').length>=30,'低谷写成了具体画面（时间、地点、发生了什么）'],
-    [!!v('q2'),'写下了拉你一把的人'],
+    [v('q1').length>=30,'最难的时刻写成了具体画面（什么时候、发生了什么）'],
+    [!!v('q2'),'写下了帮你一把的人或方法'],
     [[v('a1'),v('a2'),v('a3')].join('').match(/\d/),'成果里有数字或可验证的结果'],
     [v('q4').length>=20,'写清了「学到哪一招 → 用在哪件事 → 带来什么变化」'],
     [v('q5').length>=40&&!/早睡早起/.test(v('q5')),'反思够深：不只是「要更自律」，而是看见了自己的模式'],
@@ -325,8 +340,23 @@ $('clear').onclick=()=>{if(!confirmClear())return;ids.forEach(i=>$(i).value='');
 let armed=false;function confirmClear(){if(armed){armed=false;return true}armed=true;toast('再点一次「清空重来」确认');setTimeout(()=>armed=false,2500);return false}
 let STYLE='auto';
 document.getElementById('style').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;document.querySelectorAll('#style button').forEach(b=>b.classList.remove('on'));e.target.classList.add('on');STYLE=e.target.dataset.v;try{localStorage.setItem(KEY+'-style',STYLE)}catch(err){}});
-function style(){return STYLE==='auto'?'请根据我的内容，从「三幕式、时间线、一个关键词贯穿、一件事讲透」里挑最适合我的一种，并说明为什么':STYLE}
+function style(){return STYLE==='auto'?'请根据我的内容，从「三幕式、时间线、一个关键词贯穿、一件事讲透、目标对账、多个维度」里挑最适合我的一种，并说明为什么':STYLE}
 try{const st=localStorage.getItem(KEY+'-style');if(st){STYLE=st;document.querySelectorAll('#style button').forEach(b=>b.classList.toggle('on',b.dataset.v===st))}}catch(err){}
+
+$('fastGo').onclick=()=>{const t=$('full').value.trim(); if(!t){toast('先把复盘全文贴进来');return}
+const body=t.slice(0,15000);
+const pr=`你是一位严格、温暖的年度复盘评委兼演讲教练。下面是我已经写好的年度复盘全文。请你：
+1. 先按「标题吸引力、故事张力、成果说服力、学以致用、反思深度、下一步行动」六项各打 10 分，指出最弱的两项；
+2. 帮我检查这份复盘是否讲清了七件事：最难的时刻、什么帮了我一把、最拿得出手的成果、学到的方法用在了哪件事上、最深的一条反思、明年的目标和下周就能做的第一步、明年想为谁出一份力。缺哪件，就用【】提一个具体问题问我；
+3. 帮我起 3 个有悬念、有温度的标题；
+4. 从我的内容里挑最适合的一种讲法（三幕式、时间线、一个关键词贯穿、一件事讲透、目标对账、多个维度），说明为什么，再把它压成约 1000 字、5 分钟、口语化、能讲出口的发言稿；开头第一句要让人想听下去，结尾落在一句好记的话上；
+5. 保留我自己的声音：尽量用我的原话，标题和金句从我的故事里提炼，不要用现成口号和空泛套话；
+6. 只能用我提供的真实内容，不要编造任何事实、数字或人名。
+
+【我的复盘全文】
+${body}`;
+$('fastPrompt').textContent=pr;$('fastOut').style.display='block';if(t.length>15000)toast('全文超过 15000 字，只带入了前 15000 字')};
+$('copyFast').onclick=()=>copy($('fastPrompt').textContent);
 load();progress();
 </script>
 </body>
