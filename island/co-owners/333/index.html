@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文亮 · 云岛主页 | 边玩边赚</title>
+<meta name="claude:search" content="边玩边赚「包下一座岛」云岛主页：《边玩边赚》联合创始人文亮没有上岛，在幕后为岛上的课堂试设备、备音乐和影片。杂志式长页面，天空蓝、泻湖蓝、椰林绿、三角梅粉。也叫岛主页、云护航、人物主页。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081e27);--ink:light-dark(#13262d,#e9f1f2);--mute:light-dark(#5b6c72,#9fb4ba);--sea:#0a4d68;--sea2:#1689a8;--coral:#d8327e;--sun:#ffd65c;--sky:light-dark(#e2f2fc,#0c2f42);--palm:light-dark(#e6f3eb,#0e3226);--pink:light-dark(#fdebf3,#35142a);--leaf:light-dark(#1b7a55,#6cc59a);--white:light-dark(#fbfaf6,#091f29);--line:light-dark(#d6e6e9,#1d4a5c)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3,blockquote{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;margin:0}
+h2{font-size:clamp(28px,4.2vw,46px);line-height:1.15;letter-spacing:.01em}
+h3{font-size:clamp(21px,2.4vw,27px);line-height:1.35}
+p{margin:0 0 1em}
+.band{padding:clamp(56px,8vw,120px) max(6vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+img{max-width:100%}
+.kicker{font-size:14px;color:var(--leaf);letter-spacing:.06em;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(6vw,18px);background:color-mix(in srgb,var(--white) 90%,transparent);backdrop-filter:blur(8px);font-size:14px;border-bottom:1px solid var(--line)}
+.top b{font-family:"Noto Serif SC",serif;font-size:16px;letter-spacing:.04em}
+.top a{color:var(--ink);text-decoration:none;opacity:.8}.top a:hover{opacity:1}
+
+.hero{background:var(--sky);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(78vh,720px)}
+.hero .txt{padding:clamp(40px,6vw,96px) max(6vw,18px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero h1{font-size:clamp(44px,7vw,92px);line-height:1;font-weight:900;letter-spacing:.04em;color:light-dark(#0a4d68,#fff)}
+.hero .lead{font-family:"Noto Serif SC",serif;font-size:clamp(22px,2.6vw,32px);line-height:1.4;font-weight:500;max-width:15em}
+.roles{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.roles li{font-size:14px;background:light-dark(#fff,#123d52);border:1px solid var(--line);border-radius:99px;padding:4px 14px;line-height:1.6}
+.motto{border-left:3px solid var(--coral);padding-left:16px;font-family:"Noto Serif SC",serif;font-size:18px;line-height:1.7}
+.motto small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:13px;color:var(--mute);margin-top:4px}
+.go{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:99px;background:var(--sea);color:#fff;text-decoration:none;font-size:15px}.go:hover{background:var(--sea2)}
+.art{position:relative;overflow:hidden;min-height:420px;background:
+ radial-gradient(60% 18% at 22% 24%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),
+ radial-gradient(45% 14% at 78% 14%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),
+ radial-gradient(70% 20% at 60% 70%,rgba(255,255,255,.85),rgba(255,255,255,0) 70%),
+ linear-gradient(180deg,#7cc4ec 0%,#b9e2f6 55%,#eaf7fc 100%)}
+.art img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:94%;width:auto;max-width:none}
+@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:0}.art{height:110vw;max-height:560px;min-height:0}}
+
+.stats{background:var(--white);border-bottom:1px solid var(--line);padding:clamp(28px,4vw,48px) max(6vw,18px)}
+.stats .t{font-size:14px;color:var(--mute);margin-bottom:16px}
+.stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.stats b{display:block;font-family:"Noto Serif SC",serif;font-size:clamp(28px,3.4vw,42px);line-height:1.1;color:light-dark(#0a4d68,#fff)}
+.stats span{font-size:15px;color:var(--mute)}
+@media(max-width:700px){.stats ul{grid-template-columns:1fr 1fr}}
+
+.grp{padding:clamp(48px,7vw,104px) max(6vw,18px)}
+.gh{margin-bottom:clamp(20px,3vw,36px)}.gh .kicker{margin-bottom:8px}.gh h2{max-width:18em}
+.g-sky{background:var(--sky)}.g-white{background:var(--white)}
+.g-sea{background:var(--sea);color:#e9f1f2}.g-sea .kicker,.g-sea .ch .when{color:var(--sun)}.g-sea h2,.g-sea h3{color:#fff}.g-sea p{color:#d3e2e5}
+.ch{display:grid;grid-template-columns:9em minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:clamp(24px,3.5vw,40px) 0;border-top:1px solid var(--line)}
+.g-sea .ch{border-top-color:rgba(255,255,255,.16)}
+.ch .when{font-size:14px;color:var(--leaf);padding-top:6px;font-weight:500}
+.ch h3{margin-bottom:14px}.ch p{max-width:40em}
+.pull{font-family:"Noto Serif SC",serif;font-size:clamp(24px,3.2vw,36px);line-height:1.45;margin:24px 0 6px;padding-left:22px;border-left:3px solid var(--coral);max-width:22em}
+.g-sea .pull{color:#fff}
+.pic{margin:22px 0 0;max-width:720px}.pic img{display:block;width:100%;height:auto;max-height:540px;object-fit:cover;border-radius:6px}
+.pic figcaption{font-size:13px;color:var(--mute);margin-top:8px}.g-sea .pic figcaption{color:#a9c6cf}
+.feature{background:var(--sea);color:#fff;padding:clamp(56px,9vw,128px) max(6vw,18px);text-align:center}
+.feature blockquote{font-size:clamp(28px,4.4vw,52px);line-height:1.4;max-width:17em;margin:0 auto}
+.feature cite{display:block;margin-top:22px;font-style:normal;color:var(--sun);font-size:15px}
+@media(max-width:700px){.ch{grid-template-columns:1fr;gap:6px}}
+.album{background:var(--white);padding:clamp(48px,7vw,104px) max(6vw,18px)}.album h2{margin:8px 0 10px}.album .sub{color:var(--mute);margin-bottom:clamp(24px,4vw,40px)}
+.album .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.album figure{margin:0}.album img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}.album figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:700px){.album .grid{grid-template-columns:1fr 1fr}}
+
+.peers{background:var(--pink)}.peers h2{margin:8px 0 clamp(32px,5vw,56px)}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.qs figure{margin:0;border-top:2px solid var(--coral);padding-top:20px}
+.qs blockquote{font-size:clamp(19px,2vw,23px);line-height:1.6;font-weight:500}
+.qs cite{display:block;font-style:normal;font-family:"Noto Sans SC",sans-serif;font-size:15px;margin-top:14px;font-weight:700;color:var(--coral)}
+@media(max-width:820px){.qs{grid-template-columns:1fr}}
+
+.who{background:var(--white)}.who h2{margin:8px 0 clamp(28px,4vw,44px)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.tri p{font-size:16px}.tri .k{font-size:14px;font-weight:500;margin-bottom:8px;color:var(--coral)}.tri .g .k{color:var(--leaf)}
+.tri ul{list-style:none;margin:0;padding:0}.tri li{border-top:3px solid var(--leaf);padding:12px 0 14px;font-size:16px}.tri li b{display:block;font-family:"Noto Serif SC",serif;font-size:18px}
+@media(max-width:900px){.tri{grid-template-columns:1fr}}
+
+.books{background:var(--palm)}.books .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,6vw,96px)}
+.books ol{list-style:none;margin:0;padding:0}
+.books li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.books li b{font-family:"Noto Serif SC",serif;font-size:19px}.books li span{font-size:14px;color:var(--mute);text-align:right}
+.books .intro{margin-top:18px;color:var(--mute);font-size:16px;max-width:24em}
+@media(max-width:820px){.books .wrap{grid-template-columns:1fr}.books li{grid-template-columns:1fr}.books li span{text-align:left}}
+
+.end{background:var(--sea);color:#e9f1f2}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.end h2{color:#fff;margin:8px 0 18px}.end p{color:#b9cfd3}
+.contact{border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:24px}.contact .t{font-size:14px;color:var(--sun);margin-bottom:8px}
+.links{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.links a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding:10px 0;display:flex;justify-content:space-between;min-height:44px;align-items:center}.links a:hover{border-color:var(--coral)}
+.end .wrap.foot{display:block;font-size:13px;color:#7f9ea6;margin-top:clamp(40px,6vw,72px);padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.nw{white-space:nowrap}
+@media(max-width:820px){.end .wrap{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:760px;margin-top:24px;align-items:start}.cards figure{margin:0}.cards a{display:block}.cards img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 6px 18px rgba(10,77,104,.18)}.cards figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+@media(max-width:600px){.cards{grid-template-columns:1fr 1fr}}
+.pic.tall{max-width:380px}.pic.tall img{max-height:none}
+.covers2{display:flex;gap:14px;margin-top:24px;max-width:340px}.covers2 img{width:50%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.qs.two{grid-template-columns:minmax(0,1fr)}
+.covers{display:grid;grid-template-columns:repeat(3,minmax(0,140px));gap:12px;margin-top:26px;align-items:end}
+.covers figure{margin:0;text-align:center}
+.covers img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.covers figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.covers{display:flex!important;flex-wrap:nowrap;gap:10px;align-items:flex-end;max-width:520px}
+.covers:not(:has(figure:nth-child(3))){max-width:300px}
+.covers{align-items:flex-start!important}
+.covers figure{margin:0;text-align:center;flex:1 1 0;min-width:0}
+.covers figure:has(img[src$="book1.png"]){flex-grow:0.721}
+.covers figure:has(img[src$="book2.png"]){flex-grow:0.744}
+.covers figure:has(img[src$="book3.png"]){flex-grow:0.677}
+.covers figure:has(img[src$="book4.png"]){flex-grow:0.699}
+.covers figure:has(img[src$="book5.png"]){flex-grow:0.632}
+.covers img{width:100%!important;height:auto!important;max-width:none!important}
+.covers{align-items:flex-start!important}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="页面导航">
+  <b>边玩边赚 · 包下一座岛</b>
+  <a href="#story">他的这个 12 月 ↓</a>
+</nav>
+
+<header class="hero">
+  <div class="txt">
+    <div class="kicker">云岛主 No.333 · 包下一座岛幕后 · 2026 年 12 月</div>
+    <h1>文亮</h1>
+    <p class="lead">12 月这趟出国，本来是他今年的梦想。11 月，父亲走了。他选择留在了母亲身边，在悲痛里，从后方撑起了这趟出行。</p>
+    <ul class="roles">
+      <li>感性的理工男</li><li>『边玩边赚』联合创始人</li><li>AI 时代商业重构与产业融合教练</li><li>《边玩边赚》五部联合作者 · 第三部主编</li>
+    </ul>
+    <div class="motto">AI 能拷贝一切技巧，却拷贝不了一个人一路走来身上长出的那些痕迹。<small>写在《边玩边赚》里</small></div>
+    <a class="go" href="#story">读他的这个 12 月 ↓</a>
+  </div>
+  <div class="art"><img src="img/wl_portrait.png" alt="文亮的形象照：黑色西装，一手扶眼镜，微笑"></div>
+</header>
+
+<section class="grp g-sky" id="story">
+  <div class="wrap">
+    <div class="gh"><div class="kicker">这个 12 月</div><h2>在悲痛里，<br>他选择站在这趟出行的背后</h2></div>
+    <article class="ch">
+      <div class="when">出发前</div>
+      <div>
+        <p>出国，是他写在梦想版上的愿望。12 月这趟一起包下一座岛的出国行，本来就有他的一份。</p>
+        <p>11 月 10 日前后，他的父亲去世了。离出发不到一个月，票已经买好，他决定不去了。他选择留在了母亲身边。</p>
+        <p>他没有就此退出。父亲走后的这几周，继红老师课上的扩音器、岛上用的转接头、课上要放的音乐和影片，他一件一件试好、备好，交到上岛的人手里。</p>
+        <blockquote class="pull">虽然我没有说话算话给梦想版画上句号，但陪在妈妈身边，为妈妈做了几件小事，心里是稳稳的、踏实的。</blockquote>
+        <p style="margin-top:18px">不在现场，也免得自己在某一刻被触动，让悲伤影响到大家。他说：「这也是我的一次蜕变成长。」</p>
+        <p>人没有上岛，心一直在这趟出行里。他在复盘的最后写：感恩 Lily 姐的理解和宽容，感恩团队伙伴的用心付出和补位。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="grp g-sea" id="behind">
+  <div class="wrap">
+    <div class="gh"><div class="kicker">他在背后做的事</div><h2>继红老师想要一个小蜜蜂扩音器，<br>他买回来一台一台地试</h2></div>
+    <article class="ch">
+      <div class="when">设备选型</div>
+      <div>
+        <p>继红老师要在岛上带两天半的课，想要一个随身的小蜜蜂扩音器。岛上的课堂在面朝大海的开放式餐厅里，声音要送得出去，还不能啸叫。</p>
+        <p>他把几款扩音器买回来，挨个测试：有线的那款，线牵绊、音质干瘪，啸叫处理也差，排除；号称大功率的，防啸叫可以，音质还是偏干；带双无线麦的两台大音箱，音量最大、音质最好，可太重了，坐飞机带不了，排除。</p>
+        <p>最后留下的那一款，在室内音量已经够大，无线麦收纳和充电一体，旋钮开关、音量调节都有声音提示，还能一边连手机放背景音乐，一边扩音。</p>
+        <blockquote class="pull">除非把麦和音箱贴得很近，一般都没有啸叫，过滤啸叫时，也没让声音变得那么干瘪。</blockquote>
+      </div>
+    </article>
+    <article class="ch">
+      <div class="when">想到岛上的事</div>
+      <div>
+        <p>小蜜蜂只有一个麦，离得远时效果难说。他又试着接一套无线麦做扩展，结果不如人意：作为外接输入时扩音很差，防啸叫也跟着失效。试过了，才知道这条路走不通。</p>
+        <p>为了避免岛上的音响和麦克风接口对不上，他备好了大转小、小转大的转接头；又备了一支自带扩音的蓝牙麦克风，路上在车里也能用。</p>
+        <p>课上要用的音乐和影片，他一段段下载、检查，剪掉片子里的广告；按继红老师给的音乐版本转成通用的 mp3，防止换了播放器放不出来，按顺序命好名字，网盘和微信双保险发过去。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="grp g-white">
+  <div class="wrap">
+    <div class="gh"><div class="kicker">AI 用在家里</div><h2>让妈妈喊一声，<br>就能打通儿子们的电话</h2></div>
+    <article class="ch">
+      <div class="when">那个周末</div>
+      <div>
+        <p>岛主们上岛的那个周末，他回到老家。从火车站回家的路上，他就在想：怎么让妈妈有需要的时候，能及时打通我们的电话？</p>
+        <p>他搜了很多老年人呼叫设备，又和 AI 一来一回地聊。床头拉线的呼叫器，离开床头就够不着；能语音呼叫的，只能喊固定的话。他想起超能班讲养老的那次分享：如果能用 AI 把定制的语音呼叫和拨打手机结合起来，就完美了。AI 提到，有一款能插电话卡的小度音箱。妈妈本来就会让小度报天气、放豫剧，学起来最省事。他当晚就买到一台，周日到手，自己调试。</p>
+        <p>他发现可以把默认拨打方式改成普通手机卡电话；存兄弟三人的名字时，单字名识别率低，改成两个字，一下子就认准了。二哥回来后也很满意，把家里座机的卡换了过来。这样即使断电、断网，小度靠自带电池和卡上的流量，也能随时打通。</p>
+        <blockquote class="pull">老妈也积极练习和我们拨打电话，这下我们都安心了很多。</blockquote>
+      </div>
+    </article>
+    <article class="ch">
+      <div class="when">陪妈妈的日子</div>
+      <div>
+        <p>晚上帮妈妈压被子，早上帮她穿衣服，他想起小时候：冬天怕孩子们着凉，爸妈提前把衣服放进被窝暖热，或者在煤火炉上把棉袄里侧烤热。</p>
+        <p>和妈妈聊天，他才知道更多姥爷的故事：姥爷是私塾先生，留着白胡须，开朗儒雅，来串亲戚时背着簸箩，身板挺直；姥爷家世代都教私塾。</p>
+        <p>他在给哥哥们的微信里写：除了悲伤，也要看到老爸用生死给我们上的又一堂课，看到老爸换了另一种方式继续爱着我们。</p>
+        <p>回天津的火车上，他想起上大学放寒假回家，出发前在宿舍用 201 电话卡给爸妈打电话，说要去坐火车了。</p>
+        <blockquote class="pull">那时中途没有任何的音信，全靠思念牵挂，只有推开家门的那一刻才再次确认连线。</blockquote>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band peers">
+  <div class="wrap">
+    <div class="kicker">同岛的人</div>
+    <h2>同岛的人，这样说他</h2>
+    <div class="qs two">
+      <figure><blockquote>这幕后，确实有像小屿、文亮、木晓、机器猫，大家在一块儿护航。因为有你们，我们才有如此的圆满。</blockquote><cite>千百合</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band who">
+  <div class="wrap">
+    <div class="kicker">岛之外的他</div>
+    <h2>一名感性的理工男</h2>
+    <div class="tri">
+      <div>
+        <div class="k">他是谁</div>
+        <p>从小就喜欢电子产品和电脑，喜欢用玩的心态琢磨背后的门道。刚工作时在车企做汽车设计，入职没几个月，就被老师傅点名带去长春出差，因为软件、数据、电脑故障交给他，心里踏实。</p>
+      </div>
+      <div>
+        <div class="k">「找文亮」</div>
+        <p>在超能班学习践行快六年，担任副班长。大家遇到软件问题，第一反应是「找文亮」，给他起了外号叫「乔布斯」；分享时的幽默，又让他多了个外号「段子手」。</p>
+        <blockquote class="pull" style="font-size:22px;margin-top:12px">「一看就知道是文亮做的。」</blockquote>
+      </div>
+      <div class="g">
+        <div class="k">他在做什么</div>
+        <ul>
+          <li><b>AI 时代的商业重构</b>长期深耕传统产业转型升级与企业服务，探索科技和现实场景的融合。</li>
+          <li><b>企业培训</b>从帮嘉宾打磨 PPT，到被邀请去企业讲课。</li>
+          <li><b>边玩边赚</b>和千百合在超能班相识，一起做了这套书和这个社群。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band books">
+  <div class="wrap">
+    <div>
+      <div class="kicker">他写进书里的故事</div>
+      <h2>《边玩边赚》<br>五部，每一部都有他</h2>
+      <div class="covers" aria-label="《边玩边赚》五部封面"><figure><img src="img/book1.png" alt="《边玩边赚：AI 时代的自由人生》封面"><figcaption>第一部</figcaption></figure><figure><img src="img/book2.png" alt="《边玩边赚：人人都能做 AI 智能体》封面"><figcaption>第二部</figcaption></figure><figure><img src="img/book3.png" alt="《边玩边赚：AI 时代的财富思维》封面"><figcaption>第三部</figcaption></figure><figure><img src="img/book4.png" alt="《边玩边赚：AI 时代的个人品牌》封面"><figcaption>第四部</figcaption></figure><figure><img src="img/book5.png" alt="《边玩边赚：走遍世界，活成自己》封面"><figcaption>第五部</figcaption></figure></div>
+    </div>
+    <ol>
+      <li><b>第一部</b><span>《边玩边赚：AI 时代的自由人生》</span></li>
+      <li><b>第二部</b><span>《边玩边赚：人人都能做 AI 智能体》</span></li>
+      <li><b>财富思维不是天生的</b><span>第三部《边玩边赚：AI 时代的财富思维》· 主编</span></li>
+      <li><b>凭什么，总是先想到你</b><span>第四部《边玩边赚：AI 时代的个人品牌》</span></li>
+      <li><b>第五部</b><span>《边玩边赚：走遍世界，活成自己》</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="band end">
+  <div class="wrap">
+    <div>
+      <div class="kicker" style="color:var(--sun)">这座岛的故事</div>
+      <h2>一群写书的人，<br>包下了一座岛</h2>
+      <p>2026 年 12 月，《边玩边赚》的作者们把菲律宾巴拉望的一座私人小岛包了下来。岛上有人看日出，后方有人把每一件小事提前想好。</p>
+      <div class="links">
+        <a href="../">其他岛主的岛上五天 <span>→</span></a>
+        <a href="https://www.playandprosper.com/island/">包下一座岛 <span>→</span></a>
+      </div>
+    </div>
+    <div class="contact">
+      <div class="t">认识文亮</div>
+      <p>想聊聊 AI 时代的商业重构，或请他去企业讲课，可以通过边玩边赚联系他。</p>
+    </div>
+  </div>
+  <div class="wrap foot"><span class="nw">边玩边赚 Play and Prosper</span> · <span class="nw">一座岛，安放身心，长出品牌</span></div>
+</footer>
+
+</body>
+</html>
