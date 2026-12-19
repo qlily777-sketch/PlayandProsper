@@ -166,6 +166,22 @@ img{max-width:100%}
 .album .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.album figure{margin:0}.album img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}.album figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 @media(max-width:700px){.album .grid{grid-template-columns:1fr 1fr}}
 </style>
+<style>
+.film{background:var(--sea);color:#fff;padding:clamp(48px,7vw,104px) max(6vw,18px);text-align:center}
+.film .kicker{color:var(--sun)}
+.film h2{margin:8px 0 10px;color:#fff}
+.film p.sub{margin:0 auto clamp(20px,3vw,32px);max-width:32em;opacity:.82}
+.film video{display:block;margin:0 auto;width:min(380px,100%);aspect-ratio:9/16;background:#000;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+</style>
+<section class="film" aria-label="岛主短片">
+  <div class="wrap">
+    <div class="kicker">岛主短片 · 60 秒</div>
+    <h2>焱风的鲜花岛</h2>
+    <p class="sub">她自己的声音，讲她是谁，讲这座岛。</p>
+    <video src="film.mp4" poster="film.jpg" controls playsinline preload="none"></video>
+  </div>
+</section>
+
 <section class="album" aria-label="岛上的她">
   <div class="wrap grid">
     <figure><img src="img/yf_arms.jpg" alt="焱风穿红裙，在茅草亭里张开双臂" loading="lazy"><figcaption>12 月 7 日</figcaption></figure>
