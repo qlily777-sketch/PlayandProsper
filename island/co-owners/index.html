@@ -4,31 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>首届岛主 · 包下一座岛 | 边玩边赚</title>
+<meta name="description" content="2026 年 12 月，一群写书的人包下了菲律宾巴拉望的鲜花岛。发起人千百合讲这座岛的缘起；上岛的九位岛主和云岛主；2028 年 3 月，再回岛。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#081e27);--ink:light-dark(#13262d,#e9f1f2);--mute:light-dark(#5b6c72,#9fb4ba);--sea:#0a4d68;--coral:#d8327e;--sky:light-dark(#e2f2fc,#0c2f42);--line:light-dark(#d6e6e9,#1d4a5c)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#081e27);--ink:light-dark(#13262d,#e9f1f2);--mute:light-dark(#5b6c72,#9fb4ba);--sea:#0a4d68;--coral:#d8327e;--sun:#ffd65c;--leaf:light-dark(#1b7a55,#6cc59a);--sky:light-dark(#e2f2fc,#0c2f42);--pink:light-dark(#fdebf3,#35142a);--card:light-dark(#fff,#0c3447);--line:light-dark(#d6e6e9,#1d4a5c)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC",sans-serif}
 a{color:inherit;text-decoration:none}
+p{margin:0 0 1em}
 header{background:var(--sea);color:#fff;padding:clamp(48px,8vw,104px) max(6vw,18px)}
-header .k{color:#ffd65c;font-size:14px;letter-spacing:.06em}
+header .k{color:var(--sun);font-size:14px;letter-spacing:.06em}
 h1{font:900 clamp(36px,6vw,64px)/1.1 "Noto Serif SC",serif;margin:12px 0}
 header p{max-width:34em;color:#cfe0e4;margin:0}
-main{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,64px) max(6vw,18px)}
+section{padding:clamp(48px,7vw,96px) max(6vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kicker{font-size:14px;color:var(--leaf);letter-spacing:.06em;font-weight:500}
+h2{font:700 clamp(28px,4vw,44px)/1.2 "Noto Serif SC",serif;margin:8px 0 12px}
+.sub{color:var(--mute);margin:0 0 clamp(24px,4vw,40px);max-width:36em}
+
+/* 一 发起人｜缘起 */
+.origin{background:var(--sky)}
+.origin .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.letter{font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(18px,1.7vw,20px);line-height:1.95;max-width:30em}
+.letter p{margin:0 0 1.05em}
+.letter .big{font-size:clamp(22px,2.4vw,28px);line-height:1.5;font-weight:700;color:light-dark(var(--sea),#fff)}
+.letter strong{color:var(--coral)}
+.letter .sign{font-family:"Noto Sans SC",sans-serif;font-size:15px;color:var(--mute);margin-top:1.6em}
+.origin figure{margin:0}
+.origin figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.origin figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+@media(max-width:820px){.origin .wrap{grid-template-columns:1fr}.origin figure{max-width:420px}}
+
+/* 岛主卡片 */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
-.card{display:block;border-radius:8px;overflow:hidden;background:light-dark(#fff,#0c3447);border:1px solid var(--line);transition:transform .2s}
-.card:hover{transform:translateY(-3px)}
+.card{display:flex;flex-direction:column;border-radius:8px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .2s}
+a.card:hover{transform:translateY(-3px)}
 .pic{aspect-ratio:4/5;background:var(--sky);overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
 .pic.cut img{object-fit:contain;object-position:center bottom}
+.pic.ini{display:flex;align-items:center;justify-content:center;font:900 64px/1 "Noto Serif SC",serif;color:light-dark(#9cc3d1,#2c6a82)}
 .txt{padding:16px 18px 20px}
-.no{font-size:13px;color:var(--coral);font-weight:500}
-.txt h2{font:700 22px/1.3 "Noto Serif SC",serif;margin:4px 0 8px}
+.no{font-size:13px;color:var(--coral);font-weight:500;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.tag{font-size:12px;line-height:1.5;color:light-dark(var(--sea),#cfe6ee);background:var(--sky);border-radius:99px;padding:1px 10px}
+.txt h3{font:700 22px/1.3 "Noto Serif SC",serif;margin:6px 0 8px}
 .txt p{margin:0;color:var(--mute);font-size:15px}
+.more{display:inline-block;margin-top:10px;font-size:14px;color:var(--sea)}
+@media(prefers-color-scheme:dark){.more{color:#9fd3e6}}
+
+.crew{margin-top:clamp(32px,5vw,56px);border-top:2px solid var(--coral);padding-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.crew h3{grid-column:1/-1;font:700 20px/1.4 "Noto Serif SC",serif;margin:0}
+.crew h3 span{font-family:"Noto Sans SC",sans-serif;font-weight:500;font-size:15px;color:var(--mute)}
+.crew p{margin:0}.crew b{font-family:"Noto Serif SC",serif;font-size:18px;color:var(--coral)}
+@media(max-width:700px){.crew{grid-template-columns:1fr}}
+
+.cloud{background:var(--card)}
+@supports (color:light-dark(#000,#fff)){.cloud{background:light-dark(#f3f8fa,#0a2836)}}
+
+/* 四 为什么是 2028 年 3 月 */
+.why{background:var(--sea);color:#e9f1f2}
+.why .kicker{color:var(--sun)}.why h2{color:#fff}
+.why .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.why p{color:#d3e2e5;font-size:17px;max-width:32em}
+.why .hl{font:700 clamp(22px,2.6vw,30px)/1.5 "Noto Serif SC",serif;color:#fff;border-left:3px solid var(--coral);padding-left:18px;margin-top:22px}
+.why img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+@media(max-width:820px){.why .wrap{grid-template-columns:1fr}}
+
+/* 五 2028，云岛主上岛 */
+.next{background:var(--pink);text-align:center}
+.next .wrap{max-width:760px}
+.next p{font-size:17px}
+.next .lead{font:700 clamp(22px,2.6vw,30px)/1.5 "Noto Serif SC",serif}
+.next .crew2{margin:28px auto;padding:18px 22px;border-radius:8px;background:var(--card);text-align:left}
+.next .crew2 b{color:var(--coral)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:99px;background:var(--sea);color:#fff;font-size:16px}
+.cta.tbd{opacity:.75;cursor:default}
+
 footer{text-align:center;padding:40px 18px 56px;color:var(--mute);font-size:14px}
+footer .last{font:700 clamp(18px,2vw,22px)/1.6 "Noto Serif SC",serif;color:var(--ink);margin:0 0 14px}
+footer .last .tbd{color:var(--mute);font-weight:500}
 footer a{color:var(--sea);border-bottom:1px solid currentColor}
+@media(prefers-color-scheme:dark){footer a{color:#9fd3e6}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -36,21 +93,94 @@ footer a{color:var(--sea);border-bottom:1px solid currentColor}
 <header>
   <div class="k">边玩边赚 · 包下一座岛 · 菲律宾巴拉望鲜花岛 · 2026 年 12 月</div>
   <h1>首届岛主</h1>
-  <p>一群写书的人，包下了一座岛。每一位岛主，都有一页自己的岛上故事。</p>
+  <p>一群写书的人，包下了一座岛。每一位岛主，都有一页自己的岛上故事。2028 年 3 月，我们再回岛。</p>
 </header>
-<main>
-  <div class="grid">
-    <a class="card" href="002/"><div class="pic"><img src="002/img/zn_boat.jpg" alt="邹娜在船上扶着草帽微笑" loading="lazy"></div><div class="txt"><div class="no">岛主 No.002</div><h2>邹娜</h2><p>这趟旅程是她操盘的。在岛上，她第一次不怕夜里的海了。</p></div></a>
-    <a class="card" href="006/"><div class="pic"><img src="006/img/jrd_hero.jpg" alt="金闰迪坐在海上木板张开双臂" loading="lazy"></div><div class="txt"><div class="no">岛主 No.006</div><h2>金闰迪</h2><p>人生第一次出国，她去的是一座只属于我们的岛。</p></div></a>
-    <a class="card" href="007/"><div class="pic"><img src="007/img/mjh_pier.jpg" alt="马继红坐在海边栈桥旁" loading="lazy"></div><div class="txt"><div class="no">岛主 No.007</div><h2>马继红</h2><p>她以为自己对外面，已经没什么好奇了。</p></div></a>
-    <a class="card" href="008/"><div class="pic"><img src="008/img/yf_hero.jpg" alt="焱风光脚坐在石阶上微笑" loading="lazy"></div><div class="txt"><div class="no">岛主 No.008</div><h2>焱风</h2><p>走过戛纳的红毯，她更喜欢光着脚，坐在海边。</p></div></a>
-    <a class="card" href="009/"><div class="pic"><img src="009/img/mg_hero.jpg" alt="Margaret 坐在船边望向海面" loading="lazy"></div><div class="txt"><div class="no">岛主 No.009</div><h2>Margaret Liu</h2><p>在纽约四十年，年底最忙的时候，她转了几趟飞机，来到一座小岛。</p></div></a>
-    <a class="card" href="037/"><div class="pic"><img src="037/img/mx_hero.jpg" alt="木晓扛着船桨坐在皮划艇上" loading="lazy"></div><div class="txt"><div class="no">岛主 No.037</div><h2>木晓</h2><p>岛上大部分的照片都是他拍的。他自己，很少出现在照片里。</p></div></a>
-    <a class="card" href="120/"><div class="pic"><img src="120/img/qbh_hero.jpg" alt="千百合在码头船头张开双臂" loading="lazy"></div><div class="txt"><div class="no">岛主 No.120</div><h2>千百合</h2><p>以前，她一个人背包上岛。这一次，她带着一群写书的人。</p></div></a>
-    <a class="card" href="139/"><div class="pic cut"><img src="139/img/xy_portrait.png" alt="小屿的形象照" loading="lazy"></div><div class="txt"><div class="no">云岛主 No.139</div><h2>小屿</h2><p>她没有上岛，却把每一位岛主送上了岛，又接了回来。</p></div></a>
-    <a class="card" href="333/"><div class="pic cut"><img src="333/img/wl_portrait.png" alt="文亮的形象照" loading="lazy"></div><div class="txt"><div class="no">云岛主 No.333</div><h2>文亮</h2><p>他选择留在了母亲身边，在悲痛里，从后方撑起了这趟出行。</p></div></a>
+
+<section class="origin" aria-labelledby="h-origin">
+  <div class="wrap">
+    <div>
+      <div class="kicker">发起人｜缘起</div>
+      <h2 id="h-origin">一个念头，成了一座岛</h2>
+      <div class="letter">
+        <p>两年前，我一个人来到巴拉望，想的是下次带小家回来。</p>
+        <p>后来有了《边玩边赚》书系。我们相信，玩、旅行、学习和赚钱不用排先后，可以是同一件事。于是有了一个念头：让一群写书的人，一起包下一座岛。</p>
+        <p class="big">2026 年 12 月，鲜花岛。这座岛这 5 天，我们做主。</p>
+        <p>谢谢每一位岛主，愿意把五天交给一个还没发生过的念头。谢谢在岛上、在岛外为它出力的每一个人，让这个念头成了真。</p>
+        <p>离岛那天，在爱妮岛的 Ver de El Nido，我们宣布：<strong>2028 年 3 月，再回岛。</strong></p>
+        <p class="big">离岛不是结束。</p>
+        <p class="sign">—— <a href="120/">千百合</a>，包下一座岛发起人</p>
+      </div>
+    </div>
+    <figure><img src="../img/lily-2024.jpg" alt="2024 年千百合在巴拉望的林间" loading="lazy"><figcaption>两年前，一个人在巴拉望</figcaption></figure>
   </div>
-</main>
-<footer><a href="../">包下一座岛</a> · 边玩边赚 Play and Prosper · 一座岛，安放身心，长出品牌</footer>
+</section>
+
+<section aria-labelledby="h-on">
+  <div class="wrap">
+    <div class="kicker">上岛的岛主</div>
+    <h2 id="h-on">鲜花岛上的九位</h2>
+    <p class="sub">2026 年 12 月，一起在鲜花岛上的九位。</p>
+    <div class="grid">
+      <a class="card" href="002/"><div class="pic"><img src="002/img/zn_boat.jpg" alt="机器猫在船上扶着草帽微笑" loading="lazy"></div><div class="txt"><div class="no">No.002<span class="tag">护航队 · DISC、岛主页制作</span></div><h3>机器猫</h3><p>这趟旅程是她操盘的。在岛上，她第一次不怕夜里的海了。</p></div></a>
+      <a class="card" href="006/"><div class="pic"><img src="006/img/jrd_hero.jpg" alt="金闰迪坐在海上木板张开双臂" loading="lazy"></div><div class="txt"><div class="no">No.006<span class="tag">岛主</span></div><h3>金闰迪</h3><p>人生第一次出国，她去的是一座只属于我们的岛。</p></div></a>
+      <a class="card" href="007/"><div class="pic"><img src="007/img/mjh_pier.jpg" alt="马继红坐在海边栈桥旁" loading="lazy"></div><div class="txt"><div class="no">No.007<span class="tag">幸福导师 · 两天半的活法课</span></div><h3>马继红</h3><p>她以为自己对外面，已经没什么好奇了。</p></div></a>
+      <a class="card" href="008/"><div class="pic"><img src="008/img/yf_hero.jpg" alt="焱风光脚坐在石阶上微笑" loading="lazy"></div><div class="txt"><div class="no">No.008<span class="tag">岛主</span></div><h3>焱风</h3><p>走过戛纳的红毯，她更喜欢光着脚，坐在海边。</p></div></a>
+      <a class="card" href="009/"><div class="pic"><img src="009/img/mg_hero.jpg" alt="Margaret Liu 坐在船边望向海面" loading="lazy"></div><div class="txt"><div class="no">No.009<span class="tag">岛主</span></div><h3>Margaret Liu</h3><p>在纽约四十年，年底最忙的时候，她转了几趟飞机，来到一座小岛。</p></div></a>
+      <a class="card" href="037/"><div class="pic"><img src="037/img/mx_hero.jpg" alt="木晓扛着船桨坐在皮划艇上" loading="lazy"></div><div class="txt"><div class="no">No.037<span class="tag">护航队 · 摄影</span></div><h3>木晓</h3><p>岛上大部分的照片都是他拍的。他自己，很少出现在照片里。</p></div></a>
+      <a class="card" href="120/"><div class="pic"><img src="120/img/qbh_hero.jpg" alt="千百合在码头船头张开双臂" loading="lazy"></div><div class="txt"><div class="no">No.120<span class="tag">发起人 · AI 实战工作坊</span></div><h3>千百合</h3><p>以前，她一个人背包上岛。这一次，她带着一群写书的人。</p></div></a>
+      <div class="card"><div class="pic"><img src="../img/henry-dive.jpg" alt="Henry 许明顺在海里自由潜水" loading="lazy" style="object-position:center"></div><div class="txt"><div class="no"><span class="tag">隔壁来的岛主 · H Hospitality Group 创始人</span></div><h3>Henry 许明顺</h3><p>专程上鲜花岛，给岛主们做了一场分享。</p></div></div>
+      <div class="card"><div class="pic"><img src="../img/sylvia-turtle.jpg" alt="Sylvia 吴晏芸在沙滩上放归小海龟" loading="lazy" style="object-position:center"></div><div class="txt"><div class="no"><span class="tag">隔壁来的岛主 · 海龟女神，《边玩边赚》作者</span></div><h3>Sylvia 吴晏芸</h3><p>在爱妮岛守护海龟十年，把七万多只小海龟送回了大海。</p></div></div>
+    </div>
+
+    <div class="crew">
+      <h3>护航队 <span>｜真正干活的人</span></h3>
+      <p><b>机器猫</b>｜在岛上，给每位岛主做 DISC，读懂每一个人；离岛后，把每个人的岛上五天做成一页，按时交付。</p>
+      <p><b>木晓</b>｜海报出自木晓之手。岛上每天清晨五点半，木晓在老地方等想拍照的人，让每位岛主都带走一张理想的照片。</p>
+    </div>
+  </div>
+</section>
+
+<section class="cloud" aria-labelledby="h-cloud">
+  <div class="wrap">
+    <div class="kicker">云岛主</div>
+    <h2 id="h-cloud">这一次在岛外，和岛同在</h2>
+    <p class="sub">人不在岛上，心在。</p>
+    <div class="grid">
+      <a class="card" href="139/"><div class="pic cut"><img src="139/img/xy_portrait.png" alt="小屿的形象照" loading="lazy"></div><div class="txt"><div class="no">No.139<span class="tag">全程护航 · 玩愈岛主理人</span></div><h3>小屿</h3><p>她没有上岛，却把每一位岛主送上了岛，又接了回来。</p></div></a>
+      <a class="card" href="333/"><div class="pic cut"><img src="333/img/wl_portrait.png" alt="文亮的形象照" loading="lazy"></div><div class="txt"><div class="no">No.333<span class="tag">短片</span></div><h3>文亮</h3><p>他选择留在了母亲身边，在悲痛里，从后方撑起了这趟出行。</p></div></a>
+      <div class="card"><div class="pic"><img src="../img/tw-hero3.jpg" alt="黎天王身穿橙色西装，手持话筒在舞台上主持" loading="lazy" style="object-position:center 20%"></div><div class="txt"><div class="no"><span class="tag">本季造势顾问</span></div><h3>黎天王</h3><p>在录音室里，为「包下一座岛」打 call。</p></div></div>
+      <div class="card"><div class="pic ini" aria-hidden="true">R</div><div class="txt"><div class="no"><span class="tag">云岛主</span></div><h3>Rachel</h3></div></div>
+      <div class="card"><div class="pic ini" aria-hidden="true">杰</div><div class="txt"><div class="no"><span class="tag">云岛主</span></div><h3>杰森</h3><p>原本要上岛，临行前没能成行。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" aria-labelledby="h-why">
+  <div class="wrap">
+    <div>
+      <div class="kicker">为什么是 2028 年 3 月</div>
+      <h2 id="h-why">小海龟的放归季</h2>
+      <p>十年里，Henry 和 Sylvia 把七万六千七百一十八只小海龟送回了大海。Henry 专程上鲜花岛，给岛主们做了一场分享；离岛后，我们去了 Nacpan 海龟保育中心，每人贴了一张认养牌，选的都是没人贴过的地方。</p>
+      <p class="hl">2028 年 3 月回岛，正赶上小海龟的放归季。</p>
+    </div>
+    <img src="../img/sylvia-turtle.jpg" alt="Sylvia 在沙滩上放归小海龟" loading="lazy">
+  </div>
+</section>
+
+<section class="next" id="return-2028" aria-labelledby="h-next">
+  <div class="wrap">
+    <div class="kicker">2028，云岛主上岛</div>
+    <h2 id="h-next">这一次在云端的岛主，<br>下一次在岛上</h2>
+    <p class="lead">2028 年 3 月，我们在鲜花岛等你。</p>
+    <p class="crew2"><b>2028 护航队</b>｜机器猫、木晓继续护航，从准备到上岛，一路陪着每一位岛主。</p>
+    <p>想一起回岛的人，从这里开始：</p>
+    <span class="cta tbd" aria-disabled="true">申请入口 · 即将开放</span>
+  </div>
+</section>
+
+<footer>
+  <p class="last">离岛不是结束。<span class="tbd">→ 读《千百合游记 · 爱妮岛篇》（即将上线）</span></p>
+  <a href="../">包下一座岛</a> · 边玩边赚 Play and Prosper · 一座岛，安放身心，长出品牌
+</footer>
 </body>
 </html>
