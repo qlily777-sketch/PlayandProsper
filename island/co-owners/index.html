@@ -53,6 +53,11 @@ a.card:hover{transform:translateY(-3px)}
 .more{display:inline-block;margin-top:10px;font-size:14px;color:var(--sea)}
 @media(prefers-color-scheme:dark){.more{color:#9fd3e6}}
 
+.grid.nine{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.small{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.grid.small .txt h3{font-size:18px}.grid.small .pic.ini{font-size:48px}
+@media(max-width:820px){.grid.nine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid.nine{grid-template-columns:1fr}}
 .crew{margin-top:clamp(32px,5vw,56px);border-top:2px solid var(--coral);padding-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
 .crew h3{grid-column:1/-1;font:700 20px/1.4 "Noto Serif SC",serif;margin:0}
 .crew h3 span{font-family:"Noto Sans SC",sans-serif;font-weight:500;font-size:15px;color:var(--mute)}
@@ -120,16 +125,16 @@ footer a{color:var(--sea);border-bottom:1px solid currentColor}
     <div class="kicker">上岛的岛主</div>
     <h2 id="h-on">鲜花岛上的九位</h2>
     <p class="sub">2026 年 12 月，一起在鲜花岛上的九位。</p>
-    <div class="grid">
-      <a class="card" href="002/"><div class="pic"><img src="002/img/zn_boat.jpg" alt="机器猫在船上扶着草帽微笑" loading="lazy"></div><div class="txt"><div class="no">No.002<span class="tag">护航队 · DISC、岛主页制作</span></div><h3>机器猫</h3><p>这趟旅程是她操盘的。在岛上，她第一次不怕夜里的海了。</p></div></a>
-      <a class="card" href="006/"><div class="pic"><img src="006/img/jrd_hero.jpg" alt="金闰迪坐在海上木板张开双臂" loading="lazy"></div><div class="txt"><div class="no">No.006<span class="tag">岛主</span></div><h3>金闰迪</h3><p>人生第一次出国，她去的是一座只属于我们的岛。</p></div></a>
-      <a class="card" href="007/"><div class="pic"><img src="007/img/mjh_pier.jpg" alt="马继红坐在海边栈桥旁" loading="lazy"></div><div class="txt"><div class="no">No.007<span class="tag">幸福导师 · 两天半的活法课</span></div><h3>马继红</h3><p>她以为自己对外面，已经没什么好奇了。</p></div></a>
-      <a class="card" href="008/"><div class="pic"><img src="008/img/yf_hero.jpg" alt="焱风光脚坐在石阶上微笑" loading="lazy"></div><div class="txt"><div class="no">No.008<span class="tag">岛主</span></div><h3>焱风</h3><p>走过戛纳的红毯，她更喜欢光着脚，坐在海边。</p></div></a>
-      <a class="card" href="009/"><div class="pic"><img src="009/img/mg_hero.jpg" alt="Margaret Liu 坐在船边望向海面" loading="lazy"></div><div class="txt"><div class="no">No.009<span class="tag">岛主</span></div><h3>Margaret Liu</h3><p>在纽约四十年，年底最忙的时候，她转了几趟飞机，来到一座小岛。</p></div></a>
-      <a class="card" href="037/"><div class="pic"><img src="037/img/mx_hero.jpg" alt="木晓扛着船桨坐在皮划艇上" loading="lazy"></div><div class="txt"><div class="no">No.037<span class="tag">护航队 · 摄影</span></div><h3>木晓</h3><p>岛上大部分的照片都是他拍的。他自己，很少出现在照片里。</p></div></a>
-      <a class="card" href="120/"><div class="pic"><img src="120/img/qbh_hero.jpg" alt="千百合在码头船头张开双臂" loading="lazy"></div><div class="txt"><div class="no">No.120<span class="tag">发起人 · AI 实战工作坊</span></div><h3>千百合</h3><p>以前，她一个人背包上岛。这一次，她带着一群写书的人。</p></div></a>
-      <div class="card"><div class="pic"><img src="../img/henry-dive.jpg" alt="Henry 许明顺在海里自由潜水" loading="lazy" style="object-position:center"></div><div class="txt"><div class="no"><span class="tag">隔壁来的岛主 · H Hospitality Group 创始人</span></div><h3>Henry 许明顺</h3><p>专程上鲜花岛，给岛主们做了一场分享。</p></div></div>
-      <div class="card"><div class="pic"><img src="../img/sylvia-turtle.jpg" alt="Sylvia 吴晏芸在沙滩上放归小海龟" loading="lazy" style="object-position:center"></div><div class="txt"><div class="no"><span class="tag">隔壁来的岛主 · 海龟女神，《边玩边赚》作者</span></div><h3>Sylvia 吴晏芸</h3><p>在爱妮岛守护海龟十年，把七万多只小海龟送回了大海。</p></div></div>
+    <div class="grid nine">
+      <a class="card" href="120/"><div class="pic"><img src="120/img/qbh_hero.jpg" alt="千百合在码头船头张开双臂" loading="lazy"></div><div class="txt"><div class="no">岛主 No.120<span class="tag">发起人 · AI 实战工作坊</span></div><h3>千百合</h3><p>以前，她一个人背包上岛。这一次，她带着一群写书的人。</p></div></a>
+      <a class="card" href="007/"><div class="pic"><img src="007/img/mjh_pier.jpg" alt="马继红坐在海边栈桥旁" loading="lazy"></div><div class="txt"><div class="no">岛主 No.007<span class="tag">幸福导师 · 两天半的活法课</span></div><h3>马继红</h3><p>她以为自己对外面，已经没什么好奇了。</p></div></a>
+      <a class="card" href="002/"><div class="pic"><img src="002/img/zn_boat.jpg" alt="机器猫在船上扶着草帽微笑" loading="lazy"></div><div class="txt"><div class="no">岛主 No.002<span class="tag">护航队 · DISC、岛主页制作</span></div><h3>机器猫</h3><p>这趟旅程是她操盘的。在岛上，她第一次不怕夜里的海了。</p></div></a>
+      <a class="card" href="037/"><div class="pic"><img src="037/img/mx_hero.jpg" alt="木晓扛着船桨坐在皮划艇上" loading="lazy"></div><div class="txt"><div class="no">岛主 No.037<span class="tag">护航队 · 摄影</span></div><h3>木晓</h3><p>岛上大部分的照片都是他拍的。他自己，很少出现在照片里。</p></div></a>
+      <a class="card" href="006/"><div class="pic"><img src="006/img/jrd_hero.jpg" alt="金闰迪坐在海上木板张开双臂" loading="lazy"></div><div class="txt"><div class="no">岛主 No.006</div><h3>金闰迪</h3><p>人生第一次出国，她去的是一座只属于我们的岛。</p></div></a>
+      <a class="card" href="008/"><div class="pic"><img src="008/img/yf_hero.jpg" alt="焱风光脚坐在石阶上微笑" loading="lazy"></div><div class="txt"><div class="no">岛主 No.008</div><h3>焱风</h3><p>走过戛纳的红毯，她更喜欢光着脚，坐在海边。</p></div></a>
+      <a class="card" href="009/"><div class="pic"><img src="009/img/mg_hero.jpg" alt="Margaret Liu 坐在船边望向海面" loading="lazy"></div><div class="txt"><div class="no">岛主 No.009</div><h3>Margaret Liu</h3><p>在纽约四十年，年底最忙的时候，她转了几趟飞机，来到一座小岛。</p></div></a>
+      <div class="card"><div class="pic"><img src="../img/henry-dive.jpg" alt="Henry 许明顺在海里自由潜水" loading="lazy" style="object-position:center"></div><div class="txt"><div class="no">岛主<span class="tag">隔壁来的岛主 · H Hospitality Group 创始人</span></div><h3>Henry 许明顺</h3><p>专程上鲜花岛，给岛主们做了一场分享。</p></div></div>
+      <div class="card"><div class="pic"><img src="../img/sylvia-turtle.jpg" alt="Sylvia 吴晏芸在沙滩上放归小海龟" loading="lazy" style="object-position:center"></div><div class="txt"><div class="no">岛主<span class="tag">隔壁来的岛主 · 海龟女神，《边玩边赚》作者</span></div><h3>Sylvia 吴晏芸</h3><p>在爱妮岛守护海龟十年，把七万多只小海龟送回了大海。</p></div></div>
     </div>
 
     <div class="crew">
@@ -145,12 +150,12 @@ footer a{color:var(--sea);border-bottom:1px solid currentColor}
     <div class="kicker">云岛主</div>
     <h2 id="h-cloud">这一次在岛外，和岛同在</h2>
     <p class="sub">人不在岛上，心在。</p>
-    <div class="grid">
-      <a class="card" href="139/"><div class="pic cut"><img src="139/img/xy_portrait.png" alt="小屿的形象照" loading="lazy"></div><div class="txt"><div class="no">No.139<span class="tag">全程护航 · 玩愈岛主理人</span></div><h3>小屿</h3><p>她没有上岛，却把每一位岛主送上了岛，又接了回来。</p></div></a>
-      <a class="card" href="333/"><div class="pic cut"><img src="333/img/wl_portrait.png" alt="文亮的形象照" loading="lazy"></div><div class="txt"><div class="no">No.333<span class="tag">短片</span></div><h3>文亮</h3><p>他选择留在了母亲身边，在悲痛里，从后方撑起了这趟出行。</p></div></a>
-      <div class="card"><div class="pic"><img src="../img/tw-hero3.jpg" alt="黎天王身穿橙色西装，手持话筒在舞台上主持" loading="lazy" style="object-position:center 20%"></div><div class="txt"><div class="no"><span class="tag">本季造势顾问</span></div><h3>黎天王</h3><p>在录音室里，为「包下一座岛」打 call。</p></div></div>
-      <div class="card"><div class="pic ini" aria-hidden="true">R</div><div class="txt"><div class="no"><span class="tag">云岛主</span></div><h3>Rachel</h3></div></div>
-      <div class="card"><div class="pic ini" aria-hidden="true">杰</div><div class="txt"><div class="no"><span class="tag">云岛主</span></div><h3>杰森</h3><p>原本要上岛，临行前没能成行。</p></div></div>
+    <div class="grid small">
+      <a class="card" href="139/"><div class="pic cut"><img src="139/img/xy_portrait.png" alt="小屿的形象照" loading="lazy"></div><div class="txt"><div class="no">云岛主 No.139<span class="tag">全程护航 · 玩愈岛主理人</span></div><h3>小屿</h3><p>她没有上岛，却把每一位岛主送上了岛，又接了回来。</p></div></a>
+      <a class="card" href="333/"><div class="pic cut"><img src="333/img/wl_portrait.png" alt="文亮的形象照" loading="lazy"></div><div class="txt"><div class="no">云岛主 No.333<span class="tag">短片</span></div><h3>文亮</h3><p>他选择留在了母亲身边，在悲痛里，从后方撑起了这趟出行。</p></div></a>
+      <div class="card"><div class="pic"><img src="../img/tw-hero3.jpg" alt="黎天王身穿橙色西装，手持话筒在舞台上主持" loading="lazy" style="object-position:center 20%"></div><div class="txt"><div class="no">云岛主<span class="tag">本季造势顾问</span></div><h3>黎天王</h3><p>在录音室里，为「包下一座岛」打 call。</p></div></div>
+      <div class="card"><div class="pic ini" aria-hidden="true">R</div><div class="txt"><div class="no">云岛主</div><h3>Rachel</h3></div></div>
+      <div class="card"><div class="pic ini" aria-hidden="true">杰</div><div class="txt"><div class="no">云岛主</div><h3>杰森</h3><p>原本要上岛，临行前没能成行。</p></div></div>
     </div>
   </div>
 </section>
