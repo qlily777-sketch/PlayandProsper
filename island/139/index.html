@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小屿 · 云岛主页 | 边玩边赚</title>
+<meta name="claude:search" content="边玩边赚「包下一座岛」云岛主页：玩愈岛主理人小屿没有上岛，在线上为岛主们做云护航——跨过英语、用 AI 做岛主小贴士卡和云导游词。杂志式长页面，天空蓝、泻湖蓝、椰林绿、三角梅粉。也叫岛主页、云护航、人物主页。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081e27);--ink:light-dark(#13262d,#e9f1f2);--mute:light-dark(#5b6c72,#9fb4ba);--sea:#0a4d68;--sea2:#1689a8;--coral:#d8327e;--sun:#ffd65c;--sky:light-dark(#e2f2fc,#0c2f42);--palm:light-dark(#e6f3eb,#0e3226);--pink:light-dark(#fdebf3,#35142a);--leaf:light-dark(#1b7a55,#6cc59a);--white:light-dark(#fbfaf6,#091f29);--line:light-dark(#d6e6e9,#1d4a5c)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3,blockquote{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;margin:0}
+h2{font-size:clamp(28px,4.2vw,46px);line-height:1.15;letter-spacing:.01em}
+h3{font-size:clamp(21px,2.4vw,27px);line-height:1.35}
+p{margin:0 0 1em}
+.band{padding:clamp(56px,8vw,120px) max(6vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+img{max-width:100%}
+.kicker{font-size:14px;color:var(--leaf);letter-spacing:.06em;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(6vw,18px);background:color-mix(in srgb,var(--white) 90%,transparent);backdrop-filter:blur(8px);font-size:14px;border-bottom:1px solid var(--line)}
+.top b{font-family:"Noto Serif SC",serif;font-size:16px;letter-spacing:.04em}
+.top a{color:var(--ink);text-decoration:none;opacity:.8}.top a:hover{opacity:1}
+
+.hero{background:var(--sky);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(78vh,720px)}
+.hero .txt{padding:clamp(40px,6vw,96px) max(6vw,18px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero h1{font-size:clamp(44px,7vw,92px);line-height:1;font-weight:900;letter-spacing:.04em;color:light-dark(#0a4d68,#fff)}
+.hero .lead{font-family:"Noto Serif SC",serif;font-size:clamp(22px,2.6vw,32px);line-height:1.4;font-weight:500;max-width:15em}
+.roles{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.roles li{font-size:14px;background:light-dark(#fff,#123d52);border:1px solid var(--line);border-radius:99px;padding:4px 14px;line-height:1.6}
+.motto{border-left:3px solid var(--coral);padding-left:16px;font-family:"Noto Serif SC",serif;font-size:18px;line-height:1.7}
+.motto small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:13px;color:var(--mute);margin-top:4px}
+.go{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:99px;background:var(--sea);color:#fff;text-decoration:none;font-size:15px}.go:hover{background:var(--sea2)}
+.art{position:relative;overflow:hidden;min-height:420px;background:
+ radial-gradient(60% 18% at 22% 24%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),
+ radial-gradient(45% 14% at 78% 14%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),
+ radial-gradient(70% 20% at 60% 70%,rgba(255,255,255,.85),rgba(255,255,255,0) 70%),
+ linear-gradient(180deg,#7cc4ec 0%,#b9e2f6 55%,#eaf7fc 100%)}
+.art img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:94%;width:auto;max-width:none}
+@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:0}.art{height:110vw;max-height:560px;min-height:0}}
+
+.stats{background:var(--white);border-bottom:1px solid var(--line);padding:clamp(28px,4vw,48px) max(6vw,18px)}
+.stats .t{font-size:14px;color:var(--mute);margin-bottom:16px}
+.stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.stats b{display:block;font-family:"Noto Serif SC",serif;font-size:clamp(28px,3.4vw,42px);line-height:1.1;color:light-dark(#0a4d68,#fff)}
+.stats span{font-size:15px;color:var(--mute)}
+@media(max-width:700px){.stats ul{grid-template-columns:1fr 1fr}}
+
+.grp{padding:clamp(48px,7vw,104px) max(6vw,18px)}
+.gh{margin-bottom:clamp(20px,3vw,36px)}.gh .kicker{margin-bottom:8px}.gh h2{max-width:18em}
+.g-sky{background:var(--sky)}.g-white{background:var(--white)}
+.g-sea{background:var(--sea);color:#e9f1f2}.g-sea .kicker,.g-sea .ch .when{color:var(--sun)}.g-sea h2,.g-sea h3{color:#fff}.g-sea p{color:#d3e2e5}
+.ch{display:grid;grid-template-columns:9em minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:clamp(24px,3.5vw,40px) 0;border-top:1px solid var(--line)}
+.g-sea .ch{border-top-color:rgba(255,255,255,.16)}
+.ch .when{font-size:14px;color:var(--leaf);padding-top:6px;font-weight:500}
+.ch h3{margin-bottom:14px}.ch p{max-width:40em}
+.pull{font-family:"Noto Serif SC",serif;font-size:clamp(24px,3.2vw,36px);line-height:1.45;margin:24px 0 6px;padding-left:22px;border-left:3px solid var(--coral);max-width:22em}
+.g-sea .pull{color:#fff}
+.pic{margin:22px 0 0;max-width:720px}.pic img{display:block;width:100%;height:auto;max-height:540px;object-fit:cover;border-radius:6px}
+.pic figcaption{font-size:13px;color:var(--mute);margin-top:8px}.g-sea .pic figcaption{color:#a9c6cf}
+.feature{background:var(--sea);color:#fff;padding:clamp(56px,9vw,128px) max(6vw,18px);text-align:center}
+.feature blockquote{font-size:clamp(28px,4.4vw,52px);line-height:1.4;max-width:17em;margin:0 auto}
+.feature cite{display:block;margin-top:22px;font-style:normal;color:var(--sun);font-size:15px}
+@media(max-width:700px){.ch{grid-template-columns:1fr;gap:6px}}
+.album{background:var(--white);padding:clamp(48px,7vw,104px) max(6vw,18px)}.album h2{margin:8px 0 10px}.album .sub{color:var(--mute);margin-bottom:clamp(24px,4vw,40px)}
+.album .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.album figure{margin:0}.album img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}.album figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:700px){.album .grid{grid-template-columns:1fr 1fr}}
+
+.peers{background:var(--pink)}.peers h2{margin:8px 0 clamp(32px,5vw,56px)}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.qs figure{margin:0;border-top:2px solid var(--coral);padding-top:20px}
+.qs blockquote{font-size:clamp(19px,2vw,23px);line-height:1.6;font-weight:500}
+.qs cite{display:block;font-style:normal;font-family:"Noto Sans SC",sans-serif;font-size:15px;margin-top:14px;font-weight:700;color:var(--coral)}
+@media(max-width:820px){.qs{grid-template-columns:1fr}}
+
+.who{background:var(--white)}.who h2{margin:8px 0 clamp(28px,4vw,44px)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.tri p{font-size:16px}.tri .k{font-size:14px;font-weight:500;margin-bottom:8px;color:var(--coral)}.tri .g .k{color:var(--leaf)}
+.tri ul{list-style:none;margin:0;padding:0}.tri li{border-top:3px solid var(--leaf);padding:12px 0 14px;font-size:16px}.tri li b{display:block;font-family:"Noto Serif SC",serif;font-size:18px}
+@media(max-width:900px){.tri{grid-template-columns:1fr}}
+
+.books{background:var(--palm)}.books .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,6vw,96px)}
+.books ol{list-style:none;margin:0;padding:0}
+.books li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.books li b{font-family:"Noto Serif SC",serif;font-size:19px}.books li span{font-size:14px;color:var(--mute);text-align:right}
+.books .intro{margin-top:18px;color:var(--mute);font-size:16px;max-width:24em}
+@media(max-width:820px){.books .wrap{grid-template-columns:1fr}.books li{grid-template-columns:1fr}.books li span{text-align:left}}
+
+.end{background:var(--sea);color:#e9f1f2}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.end h2{color:#fff;margin:8px 0 18px}.end p{color:#b9cfd3}
+.contact{border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:24px}.contact .t{font-size:14px;color:var(--sun);margin-bottom:8px}
+.links{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.links a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding:10px 0;display:flex;justify-content:space-between;min-height:44px;align-items:center}.links a:hover{border-color:var(--coral)}
+.end .wrap.foot{display:block;font-size:13px;color:#7f9ea6;margin-top:clamp(40px,6vw,72px);padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.nw{white-space:nowrap}
+@media(max-width:820px){.end .wrap{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:760px;margin-top:24px;align-items:start}.cards figure{margin:0}.cards a{display:block}.cards img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 6px 18px rgba(10,77,104,.18)}.cards figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+@media(max-width:600px){.cards{grid-template-columns:1fr 1fr}}
+.pic.tall{max-width:380px}.pic.tall img{max-height:none}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="页面导航">
+  <b>边玩边赚 · 包下一座岛</b>
+  <a href="#cloud">她的云护航 ↓</a>
+</nav>
+
+<header class="hero">
+  <div class="txt">
+    <div class="kicker">云岛主 · 包下一座岛云护航 · 2026 年 12 月</div>
+    <h1>小屿</h1>
+    <p class="lead">她没有上岛，却把每一位岛主送上了岛，又接了回来。</p>
+    <ul class="roles">
+      <li>玩愈岛 IP 主理人</li><li>山野成长践行者</li><li>AI 赋能生活家</li><li>《边玩边赚》联合作者</li>
+    </ul>
+    <div class="motto">山野治愈了我，我把它开成了一座岛。<small>写在《边玩边赚》里</small></div>
+    <a class="go" href="#cloud">读她的云护航 ↓</a>
+  </div>
+  <div class="art"><img src="img/xy_portrait.png" alt="小屿的形象照：黄色无袖针织衫、白色长裙，双手环抱，微笑"></div>
+</header>
+
+<section class="grp g-sky" id="cloud">
+  <div class="wrap">
+    <div class="gh"><div class="kicker">云护航</div><h2>人去不了，<br>这件事我还是想参与</h2></div>
+    <article class="ch">
+      <div class="when">出发前</div>
+      <div>
+        <h3>我是那个没上岛的人</h3>
+        <p>10 月，千百合老师邀请我一起上岛。我当时就心动了，后来没能去成。可我心里放不下，就跟她说：我愿意在线上，给这次包岛做支持。</p>
+        <blockquote class="pull">「小屿是咱的大管家，就是不去，但你是大管家。」</blockquote>
+        <p style="font-size:14px;color:var(--mute)">千百合 · 12 月 2 日行前会</p>
+        <figure class="pic tall"><img src="img/poster_bday.jpg" alt="生日海报：小屿，生日快乐。这一路，你先替我们走了一遍" loading="lazy"><figcaption>12 月 2 日是她的生日，团队给她做了这张海报</figcaption></figure>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="grp g-sea">
+  <div class="wrap">
+    <div class="gh"><div class="kicker">跨过那一屏英文</div><h2>从「小学生水平」的 AI，<br>到「专家水平」的 AI</h2></div>
+    <article class="ch">
+      <div class="when">一屏天书</div>
+      <div>
+        <p>以前出国报的是旅行社，什么都不用操心；国内自由行，攻略都是我自己做，一般提前一个月开始看，光整理就要一个星期。这次不一样：我没自己出过国，英语也弱，打开要填的网站，满满一屏英文，就是看天书的感觉。</p>
+        <p>转折是团队给我开通了 Claude。五星机器猫在里面共享了包下一座岛的资料、之前的文章和方案，我站在她的肩膀上干活，很多东西不用从头再讲。查酒店、算账、问机场怎么换钱，一句话过去，就有答案。</p>
+        <blockquote class="pull">同样一句话，专家水平出来的东西，一眼就 OK。用着用着，我自己的审美也跟着往上走了。</blockquote>
+        <p style="margin-top:18px">没用 AI 前，做一份国内攻略要提前一个月。这次出国，提前一周，一两个小时就做完了。</p>
+      </div>
+    </article>
+    <article class="ch">
+      <div class="when">一栏一栏</div>
+      <div>
+        <p>真正让我跨过那一屏英文的，是入境要填的 eTravel。AI 能告诉我去哪个网址、准备什么资料，可真正填的时候，网页开着翻译就填不了。机器猫开着腾讯会议，在全英文的页面上一步一步带着我，我看懂一步，跟一步。</p>
+        <p>开始的时候，我还要人带着；操作了两遍以后，我也能独立帮别人填完了。还有几份要在国外网站上买的旅行险，英文条款一条条对比，付美元还专门开通了 PayPal。放在以前，看到那一屏英文，我大概就躲开了。这一次，我克服了心里的恐惧。</p>
+        <blockquote class="pull">陪我跨过英语这道坎的，是 AI，更是边玩边赚团队。</blockquote>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="grp g-white">
+  <div class="wrap">
+    <div class="gh"><div class="kicker">我得想到让它干什么活</div><h2>AI 很能干，<br>但它不会自己知道该干什么</h2></div>
+    <article class="ch">
+      <div class="when">岛主小贴士</div>
+      <div>
+        <p>倒数半个月，我们每天给岛主们送一份云攻略：天气、装备、穿搭、行李。内容是 AI 做的，我做的是给它下指令。其中一条是：做成卡片。</p>
+        <p>我做过飞书链接，密密麻麻全是字。对整理的人来说是全的，对拖着行李赶路的人来说，根本没法读。我不是设计师，就用最普通的话讲：这张卡给谁看，什么时候用。后来，一位岛主在克拉克转机，一时想不起下一班飞机，翻出手机里的卡，一下就找到了。那一刻我才知道这条指令值多少。</p>
+        <div class="cards">
+          <figure><img src="img/card_5things.jpg" alt="岛主小贴士：上岛前必看，记住这 5 件事就够了" loading="lazy"><figcaption>上岛前必看 5 件事</figcaption></figure>
+          <figure><img src="img/card_ai.jpg" alt="岛主小贴士：上岛，顺便实现 AI 自由" loading="lazy"><figcaption>上岛，顺便实现 AI 自由</figcaption></figure>
+          <figure><img src="img/card_gifts.jpg" alt="岛主小贴士：从菲律宾带回家送朋友的 8 样东西" loading="lazy"><figcaption>回国伴手礼与海关提醒</figcaption></figure>
+        </div>
+      </div>
+    </article>
+    <article class="ch">
+      <div class="when">车上的声音</div>
+      <div>
+        <p>从马尼拉到克拉克，要两三个小时的车程。机器猫想到：这一路，可以给大家放一段导游词，讲讲菲律宾、克拉克、爱妮岛，讲讲回国带什么、过关要注意什么。稿子是 Claude 根据攻略写的；声音，是 AI 采集了我的声音生成的。</p>
+        <p>那天晚上，我收到了机器猫和千百合老师发来的鼓励。那一刻我觉得，我真真正正做了一把云岛主。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="feature" aria-label="她最想说的一句话">
+  <blockquote>我虽然没去，大家在车上听到的，是我的声音。</blockquote>
+  <cite>小屿</cite>
+</section>
+
+<section class="grp g-sky">
+  <div class="wrap">
+    <div class="gh"><div class="kicker">我的心一直跟着走</div><h2>我虽然没在路上，<br>也结结实实地体验了一把</h2></div>
+    <article class="ch">
+      <div class="when">12 月 6 日 · 上岛</div>
+      <div>
+        <p>在这之前，接车的司机能不能准时到，酒店入住顺不顺利，房间舒不舒服，早餐好不好吃……一件一件，都在我心里挂着。那天大家分享这一路怎么上了岛，上了岛又像挖到了宝藏。大家都很满意，我心里那块石头才算落了地，那晚睡了沉沉的一觉。</p>
+        <p>返程那晚，爱妮岛的航班延误了，我一直盯着航班落地的消息，直到大家顺利接上。这一晚给我上了一课：转机，一定要预留充分的时间。</p>
+      </div>
+    </article>
+    <article class="ch">
+      <div class="when">好几个第一次</div>
+      <div>
+        <p>这一路，我第一次做了主持。两场空中会客厅，我用 AI 帮我搭主持的架构。第一次很紧张，第二次就自然多了，学会了用心去听、用心去感受，再把整个场串起来。</p>
+        <p>这也是我第一次真正给别人做出行的事。以前我并不觉得这有什么特别，可当我把每件事做细、很用心地服务大家的时候，我其实很开心。我担起了一份责任，我的价值也被大家看见了。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="album" aria-label="她送上岛的人">
+  <div class="wrap">
+    <div class="kicker">她在手机上，一张一张看的照片</div>
+    <h2>看着看着，也会想：我要是在就好了</h2>
+    <div class="grid">
+      <figure><img src="img/xy_g_sign.jpg" alt="岛主们穿着白色 T 恤，在鲜花岛的木牌前举手欢呼" loading="lazy"><figcaption>12 月 6 日，岛主们到了</figcaption></figure>
+      <figure><img src="img/xy_g_lunch.jpg" alt="岛主们穿白衣坐在长桌后，每人面前一只椰子" loading="lazy"><figcaption>上岛后的第一只椰子</figcaption></figure>
+      <figure><img src="img/xy_g_beach.jpg" alt="几位岛主在爱妮岛的海滩上合影" loading="lazy"><figcaption>返程前的爱妮岛</figcaption></figure>
+    </div>
+    <blockquote class="pull" style="margin-top:clamp(32px,5vw,56px)">下次再有一座岛，我两样都要：我要上岛，也要做一次升级版的云护航。</blockquote>
+  </div>
+</section>
+
+<section class="band peers">
+  <div class="wrap">
+    <div class="kicker">同岛的人</div>
+    <h2>同岛的人，这样说她</h2>
+    <div class="qs two">
+      <figure><blockquote>到了克拉克机场，我怎么也找不着航班票。后来想起小屿岛主给我发了一个文件，一查就知道航班号，很安心地去办了手续。</blockquote><cite>焱风</cite></figure>
+      <figure><blockquote>因为有你，我就是特别的安心。很多岛主都提到了这次护航队，尤其是小屿的云护航。</blockquote><cite>千百合</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band who">
+  <div class="wrap">
+    <div class="kicker">岛之外的她</div>
+    <h2>山野治愈了她，<br>她把它开成了一座岛</h2>
+    <div class="tri">
+      <div>
+        <div class="k">她是谁</div>
+        <p>在一家上市公司工作了十三年，2026 年春天离开了那个「一平方米的格子」。此前四年学习正面管教，明白了一件事：育儿先育己。</p>
+      </div>
+      <div>
+        <div class="k">她和 AI</div>
+        <p>她把经历、爱好、困惑讲给 AI 听，浮出三个词：玩耍、治愈、安全的地方。「玩愈岛」就这样有了名字。</p>
+        <blockquote class="pull" style="font-size:22px;margin-top:12px">如果说我是灵魂，AI 就是我的翅膀。</blockquote>
+      </div>
+      <div class="g">
+        <div class="k">她在做什么</div>
+        <ul>
+          <li><b>每周一座山</b>带家人和朋友爬山，走一段路，觉察一段心。</li>
+          <li><b>把觉察带进桌游</b>输赢、合作、情绪都会浮上来，那是另一种山野。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band books">
+  <div class="wrap">
+    <div>
+      <div class="kicker">她写进书里的故事</div>
+      <h2>《边玩边赚》</h2>
+      <p class="intro">「正因为是普通人，我才更知道普通人需要什么：是一个人先走一段路，回头告诉你，你也行。」</p>
+    </div>
+    <ol>
+      <li><b>山野里，我把自己找了回来</b><span>《边玩边赚》</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="band end">
+  <div class="wrap">
+    <div>
+      <div class="kicker" style="color:var(--sun)">这座岛的故事</div>
+      <h2>一群写书的人，<br>包下了一座岛</h2>
+      <p>2026 年 12 月，《边玩边赚》的作者们把菲律宾巴拉望的一座私人小岛包了下来。岛上有人看日出，云端有人一路陪着。</p>
+      <div class="links">
+        <a href="../2026/">岛主们的岛上五天 <span>→</span></a>
+                <a href="https://www.playandprosper.com/island/">包下一座岛 <span>→</span></a>
+      </div>
+    </div>
+    <div class="contact">
+      <div class="t">认识小屿</div>
+      <p>想一起爬山，或聊聊玩愈岛，可以通过边玩边赚联系她。</p>
+    </div>
+  </div>
+  <div class="wrap foot"><span class="nw">边玩边赚 Play and Prosper</span> · <span class="nw">一座岛，安放身心，长出品牌</span></div>
+</footer>
+
+</body>
+</html>
