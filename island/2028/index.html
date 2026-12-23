@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2028 回岛 · 包下一座岛 | 边玩边赚</title>
-<meta name="description" content="2028 年 3 月，边玩边赚再回菲律宾巴拉望鲜花岛，正赶上小海龟的放归季。第二届岛主名单即将公布。">
+<meta name="description" content="2028 年 3 月，边玩边赚再回菲律宾巴拉望鲜花岛，正赶上小海龟的放归季。想知道消息，留个名字。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
@@ -92,23 +92,50 @@ footer .last .tbd{color:var(--mute);font-weight:500}
 footer a{color:var(--sea);border-bottom:1px solid currentColor}
 @media(prefers-color-scheme:dark){footer a{color:#9fd3e6}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.nar{max-width:820px}
+.ppl{list-style:none;margin:24px 0;padding:0}
+.ppl li{border-top:1px solid var(--line)}.ppl li:last-child{border-bottom:1px solid var(--line)}
+.ppl a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;font:500 clamp(18px,2vw,21px)/1.6 "Noto Serif SC",serif}
+.ppl span{flex:none;font:14px/1.6 "Noto Sans SC",sans-serif;color:var(--coral)}
+.txtlink{color:light-dark(#0a4d68,#9fd3e6);border-bottom:1px solid currentColor}
+.know{background:var(--sky)}.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px)}
+.know h3{font:700 22px/1.4 "Noto Serif SC",serif;margin:0 0 10px}.know p{margin:0}
+@media(max-width:620px){.two{grid-template-columns:1fr}.ppl a{flex-direction:column;gap:2px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="k">边玩边赚 · 包下一座岛 · 菲律宾巴拉望鲜花岛 · 2028 年 3 月</div>
+  <div class="k">边玩边赚 · 包下一座岛</div>
   <h1>2028，回岛</h1>
-  <p>离岛那天，在爱妮岛的 Ver de El Nido，我们宣布：2028 年 3 月，再回鲜花岛，正赶上小海龟的放归季。</p>
+  <p>2028 年 3 月，菲律宾巴拉望，鲜花岛。正赶上小海龟的放归季。</p>
 </header>
+
+<section aria-labelledby="h-who">
+  <div class="wrap nar">
+    <h2 id="h-who">首届来的，是这样一些人</h2>
+    <ul class="ppl">
+      <li><a href="../006/">人生第一次出国的人。<span>金闰迪 →</span></a></li>
+      <li><a href="../009/">年底最忙的时候，叫了一圈朋友，最后自己来了的人。<span>Margaret Liu →</span></a></li>
+      <li><a href="../007/">以为自己对外面，已经没什么好奇了的人。<span>马继红 →</span></a></li>
+      <li><a href="../037/">喜欢独处，也愿意和大家在一起的人。<span>木晓 →</span></a></li>
+      <li><a href="../139/">看不懂英文，后来能帮别人填表的人。这次她在云端。<span>小屿 →</span></a></li>
+    </ul>
+    <p><a class="txtlink" href="../2026/">看全部岛主的故事 →</a></p>
+  </div>
+</section>
+
+<section class="know" aria-label="2028 的安排">
+  <div class="wrap nar two">
+    <div><h3>现在知道的</h3><p>时间：2028 年 3 月<br>地点：鲜花岛<br>护航：机器猫、木晓，从准备到上岛一路陪着</p></div>
+    <div><h3>还没定的</h3><p>具体日期、费用、人数。<br>定下来，会先告诉留了名字的人。</p></div>
+  </div>
+</section>
 
 <section class="next" aria-labelledby="h-next">
   <div class="wrap">
-    <div class="kicker">2028 岛主</div>
-    <h2 id="h-next">这一次在云端的岛主，<br>下一次在岛上</h2>
-    <p class="lead">2028 年 3 月，我们在鲜花岛等你。</p>
-    <p class="crew2"><b>2028 护航队</b>｜机器猫、木晓继续护航，从准备到上岛，一路陪着每一位岛主。</p>
-    <p>岛主名单，即将在这里公布。想一起回岛的人，从这里开始：</p>
-    <span class="cta tbd" aria-disabled="true">申请入口 · 即将开放</span>
+    <h2 id="h-next">想知道消息，留个名字</h2>
+    <p>这不是报名，不收费，也不占名额。</p>
+    <a class="cta" id="say" href="https://ncnpdjciqnfm.feishu.cn/share/base/form/shrcnIeBlogOl6WvSnonlzgw7vb" target="_blank" rel="noopener">有消息时告诉我</a>
   </div>
 </section>
 
@@ -116,5 +143,9 @@ footer a{color:var(--sea);border-bottom:1px solid currentColor}
   <p class="last">离岛不是结束。<a href="../2026/">看首届岛主的岛上五天 →</a></p>
   <a href="../">包下一座岛</a> · 边玩边赚 Play and Prosper · 一座岛，安放身心，长出品牌
 </footer>
+<script>
+(function(){var n={'120':'千百合','002':'邹娜','006':'金闰迪','007':'马继红','008':'焱风','009':'Margaret Liu','037':'木晓','139':'小屿','2026':'首届岛主总览','home':'包岛首页','en':'包岛首页（英文）'}[new URLSearchParams(location.search).get('from')],a=document.getElementById('say');
+if(n&&a)a.href+='?'+encodeURIComponent('prefill_从哪位岛主的主页来')+'='+encodeURIComponent(n)})();
+</script>
 </body>
 </html>
