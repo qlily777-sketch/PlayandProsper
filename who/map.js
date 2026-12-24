@@ -1,7 +1,9 @@
 // 遇见地图：每位作者一条专属链接（#m-编号），读者选个城市就点亮一盏灯
 {
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const API='api/lights';            // 官网上的存灯接口，见 functions/api/lights.js
+// 存灯接口（Cloudflare Pages + D1）。先走自己的域名，不通再走 Cloudflare 自带地址
+const APIS=['https://lights.playandprosper.com/api/lights','https://playandprosper-lights.pages.dev/api/lights'];
+let API=APIS[0];
 const PREVIEW='https://claude.ai/artifact/YNaVXFdsHX3wkoTF34abGF';
 const base=/(^|\.)playandprosper\.com$/.test(location.hostname)?location.origin+location.pathname:PREVIEW;
 const xy=c=>{const p=CITY[c];return p&&[(p[0]+30+360)%360,110-Math.log(Math.tan(Math.PI/4+p[1]*Math.PI/360))*180/Math.PI]};
@@ -18,7 +20,7 @@ const ready=(async()=>{
   const u=self.claude?.use&&await Promise.race([claude.use('db'),new Promise(r=>setTimeout(r,8000,null))]);
   if(u){db=u;mode='db';db.collection('lights').limit(1000).onSnapshot(s=>setLights(s.docs.map(d=>d.data())),()=>{});return}
  }catch(_){}
- try{const r=await fetch(API,{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j)){mode='api';setLights(j);return}}}catch(_){}
+ for(const u of APIS){const k=new AbortController(),t=setTimeout(()=>k.abort(),8000);try{const r=await fetch(u,{cache:'no-store',signal:k.signal});if(r.ok){const j=await r.json();if(Array.isArray(j)){API=u;mode='api';setLights(j);return}}}catch(_){}finally{clearTimeout(t)}}
  mode='local';setLights(local());
 })();
 async function save(a,c){
