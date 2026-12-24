@@ -220,6 +220,9 @@ const LUX=[
 {id:'exm',en:1,h:'xmas',n:'象牙花环',w:circ(385,452),bg:[[240,232,213],null,.16],inkT:'#8f1524',ink:'#1c4a38',lf:'Gv',tz:70,ty:950,arts:[['huan_w',46,-12,908,908,0,0]]},
 {id:'xue',h:'xmas',n:'酒红金雪',w:circ(408,468),bg:[[98,24,38],damask],
  foil(c,H){slim(c,468,408);cut(c,c=>{disc(c,868,120,104,'#000');disc(c,128,H>1100?850:842,82,'#000')});snow2(c,868,120,118,.2);snow2(c,112,H>1100?850:852,58,.5)}},
+{id:'chou',h:'ny',q:1,n:'红绸金焰',w:full,sc:'#7d0f18',cb:1,scr:'#7d0f18',ty:956,tz:52,sx:92,sy:96,
+ front(c,H){for(const[h,a,s,f,g]of[[112,2.4,3.4,'#d8343a','#a81a22'],[84,.5,4.2,'#b81e27','#8c121b']])wave(c,H,h,a,s,lin(c,0,H-h-30,0,H,f,g))},
+ foil(c,H){for(const[h,a,s]of[[112,2.4,3.4],[84,.5,4.2]])wave(c,H,h,a,s,'line')},arts:[['fire',704,-120,400,400,0,0],['fire',-60,712,240,240,.5,0]]},
 {id:'huan',h:'ny',q:1,n:'时间之环',w:full,sc:'#101f33',sil:1,
  front(c,H){let g=c.createRadialGradient(500,500,392,500,500,560);g.addColorStop(0,'#14263d00');g.addColorStop(.35,'#14263d8c');g.addColorStop(.7,'#122239e0');g.addColorStop(1,'#0e1d31f7');c.fillStyle=g;c.fillRect(0,0,1000,H);cut(c,c=>{g=c.createRadialGradient(1000,0,420,1000,0,660);g.addColorStop(0,'#0000');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,0,1000,H)})},
  foil(c){c.strokeStyle='#000';for(const[r,w]of[[482,9],[428,2.6]]){c.lineWidth=w;c.beginPath();c.arc(500,500,r,-T/4-.1,.16);c.stroke()}for(let i=1;i<=16;i++){const a=-T/4+i*T/60,b=i%5===0;c.lineWidth=b?8:3;c.beginPath();c.moveTo(500+Math.cos(a)*(b?432:448),500+Math.sin(a)*(b?432:448));c.lineTo(500+Math.cos(a)*474,500+Math.sin(a)*474);c.stroke()}cut(c,c=>disc(c,500,42,46,'#000'))},
@@ -229,6 +232,14 @@ const LUX=[
 {id:'guang',h:'ny',q:1,n:'第一缕光',w:full,sc:'#0c2230',arts:[['guang',0,0,1000,1000,0,0]],cb:1,ty:946,cx:300,tz:54,sx:90},
 {id:'he',h:'ny',q:1,n:'仙鹤朝阳',w:full,sc:'#1d2b33',arts:[['heri',16,22,190,124,0,0],['he',606,683,400,312,0,0]],cx:330,tz:54,sx:908,sy:96},
 {id:'yan',h:'ny',q:1,n:'一簇烟火',w:full,sc:'#111a30',arts:[['fire',692,-126,410,410,0,0],['fire',-86,776,270,270,0.5,0]]},
+{id:'hong',h:'ny',n:'鸿运烟火',w:circ(400,466),bg:[[168,26,34],(c,H)=>{for(let j=0;j*84<H+90;j++)for(let i=0;i<8;i++){const x=i*168+(j%2?84:0),y=j*84;star(c,x,y,j%2?20:26,'#000',4,.26);ring(c,x,y,40,2.4,'#000')}}],
+ foil(c,H){slim(c,466,400);if(H>1100)frame(c,H,26,5)},arts:[['fire',-92,-96,400,400,0,0],['fire',742,590,330,330,.6,0,40],['fire',830,20,190,190,1.2,0]]},
+{id:'hjin',en:1,h:'ny',n:'红金跨年',w:circ(404,478),bg:[[150,20,32],null,.7],tz:84,lf:'Gv',
+ front(c,H){for(let i=0;i<24;i++){const a=i*T/24;c.fillStyle='#ffd98a16';c.beginPath();c.moveTo(500,478);c.arc(500,478,1500,a,a+T/48);c.fill()}shine(c,500,478,760,'#ff9a6a','55');cut(c,c=>disc(c,500,478,406,'#000'))},
+ foil(c,H){for(let i=-9;i<=9;i++){if(Math.abs(i)<2)continue;const a=-T/4+i*.135,l=i%2?484:516;path(c,`M${500+Math.cos(a)*446} ${478+Math.sin(a)*446}L${500+Math.cos(a)*l} ${478+Math.sin(a)*l}`,0,'#000',i%2?3:5)}slim(c,478,404);cut(c,c=>c.fillRect(392,8,216,78));c.font='600 82px Cg,serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#000';c.fillText('2027',500,46);star(c,84,92,36,'#000',4,.26);star(c,916,92,36,'#000',4,.26);star(c,70,800,20,'#000',4,.26);star(c,930,800,20,'#000',4,.26)}},
+{id:'deng',h:'ny',n:'张灯迎新',w:circ(398,462),bg:[[246,234,212],null,.2],inkT:'#a51d22',ink:'#7a1a1c',
+ front(c,H){if(H>1100)wave(c,H,70,.6,5,lin(c,0,H-150,0,H,'#c4242c','#8e1219'));cut(c,c=>{disc(c,500,462,400,'#000')})},cb:0,
+ foil(c,H){slim(c,462,398)},arts:[['lamp',196,-14,820,820,0,0]]},
 {id:'ye',h:'ny',n:'星夜鎏金',w:circ(404,478),bg:[[24,40,78],(c,H)=>{for(let j=0;j*70<H+80;j++)for(let i=0;i<9;i++)star(c,i*140+(j%2?70:0),j*70,j%2?16:26,'#000',4,.3)}],
  foil(c,H){for(let i=-5;i<=5;i++){if(Math.abs(i)<2)continue;const a=-T/4+i*.135,l=i%2?492:530;path(c,`M${500+Math.cos(a)*446} ${478+Math.sin(a)*446}L${500+Math.cos(a)*l} ${478+Math.sin(a)*l}`,0,'#000',i%2?3:5)}slim(c,478,404);cut(c,c=>c.fillRect(400,16,200,66));c.font='600 74px Cg,serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#000';c.fillText('2027',500,44);star(c,92,96,30,'#000',4,.28);star(c,908,96,30,'#000',4,.28)}},
 {id:'xi',h:'ny',n:'旭日东升',w:circ(404,452),bg:[[222,118,72],null,.55],
@@ -279,7 +290,7 @@ const slot=s=>s.en?'te':s.q&&st.m==='av'?'tn':'tx',getT=s=>st[slot(s)][st.h],set
 const SAY={xmas:['谢谢这一年一起同行的客户、伙伴和朋友。祝你平安喜乐，家人常伴。','忙了一年，今天放慢一点。愿你身体好，心情好，事事有着落。','岁末最想说的是谢谢。祝你圣诞快乐，新的一年生意稳，日子暖。'],ny:['旧的一年谢谢你，新的一年还同行。祝你元旦快乐，万事如意。','新的一年，愿你身体硬朗，心里敞亮，想做的事都能做成。','做喜欢的事，和喜欢的人把日子过好。2027，祝你步步高升。'],chun:['感谢每一位信任我的客户和伙伴。祝你羊年生意兴隆，身体健康，家里热热闹闹。','给你拜年了。祝你三羊开泰，阖家幸福，好事一件接一件。','新春大吉。祝你心里有光，手里有活，账上有余。']};
 /* ---------- 状态 ---------- */
 const now=new Date(),nm=now.getMonth()+1,nd=now.getDate();
-let st={h:nm===12&&nd<=25||nm===11?'xmas':nm===12||nm===1&&nd<=10?'ny':'chun',m:'av',nm:'',job:'',say:{xmas:SAY.xmas[0],ny:SAY.ny[0],chun:SAY.chun[0]},s:{xmas:'xjian',ny:'huan',chun:'mei'},fx:'no',tx:{xmas:'圣诞快乐',ny:'新年快乐',chun:'新春大吉'},tn:{xmas:'',ny:'',chun:''},te:{xmas:EN.xmas[0],ny:EN.ny[0],chun:EN.chun[1]},k:{chun:[],xmas:[],ny:[]},p:{x:0,y:0,z:1},img:null};
+let st={h:nm===12&&nd<=25||nm===11?'xmas':nm===12||nm===1&&nd<=10?'ny':'chun',m:'av',nm:'',job:'',say:{xmas:SAY.xmas[0],ny:SAY.ny[0],chun:SAY.chun[0]},s:{xmas:'xjian',ny:'hong',chun:'mei'},fx:'no',tx:{xmas:'圣诞快乐',ny:'新年快乐',chun:'新春大吉'},tn:{xmas:'',ny:'',chun:''},te:{xmas:EN.xmas[0],ny:EN.ny[0],chun:EN.chun[1]},k:{chun:[],xmas:[],ny:[]},p:{x:0,y:0,z:1},img:null};
 let adj=false,src,proc,sel=-1,layers={},thumbs={},fxCache={},raf=0;
 const cur=()=>S.find(s=>s.id===st.s[st.h]),stk=()=>st.k[st.h];
 /* 示例人物 */
