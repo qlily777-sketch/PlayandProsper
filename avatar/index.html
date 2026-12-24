@@ -221,14 +221,14 @@ const LUX=[
 {id:'xue',h:'xmas',n:'酒红金雪',w:circ(408,468),bg:[[98,24,38],damask],
  foil(c,H){slim(c,468,408);cut(c,c=>{disc(c,868,120,104,'#000');disc(c,128,H>1100?850:842,82,'#000')});snow2(c,868,120,118,.2);snow2(c,112,H>1100?850:852,58,.5)}},
 {id:'huan',h:'ny',q:1,n:'时间之环',w:full,sc:'#101f33',sil:1,
- front(c,H){const g=c.createRadialGradient(1000,0,60,1000,0,640);g.addColorStop(0,'#0e1d31f7');g.addColorStop(.42,'#14263dcc');g.addColorStop(.72,'#14263d44');g.addColorStop(1,'#14263d00');c.fillStyle=g;c.fillRect(0,0,1000,H)},
+ front(c,H){let g=c.createRadialGradient(500,500,392,500,500,560);g.addColorStop(0,'#14263d00');g.addColorStop(.35,'#14263d8c');g.addColorStop(.7,'#122239e0');g.addColorStop(1,'#0e1d31f7');c.fillStyle=g;c.fillRect(0,0,1000,H);cut(c,c=>{g=c.createRadialGradient(1000,0,420,1000,0,660);g.addColorStop(0,'#0000');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,0,1000,H)})},
  foil(c){c.strokeStyle='#000';for(const[r,w]of[[482,9],[428,2.6]]){c.lineWidth=w;c.beginPath();c.arc(500,500,r,-T/4-.1,.16);c.stroke()}for(let i=1;i<=16;i++){const a=-T/4+i*T/60,b=i%5===0;c.lineWidth=b?8:3;c.beginPath();c.moveTo(500+Math.cos(a)*(b?432:448),500+Math.sin(a)*(b?432:448));c.lineTo(500+Math.cos(a)*474,500+Math.sin(a)*474);c.stroke()}cut(c,c=>disc(c,500,42,46,'#000'))},
  over(c){c.drawImage(goldBit('huan',(c)=>{star(c,500,44,44,'#000',4,.26);star(c,500,44,24,'#000',4,.4,T/8);c.font='600 58px Cg,serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#000';c.fillText('2027',918,72)}),0,0,1000,1000)}},
 {id:'yun',h:'ny',q:1,n:'云海远山',w:full,sc:'#16323f',arts:[['yun',0,0,1000,1000,0,0]],cb:1,scr:'#16323f',ty:950,tz:54,sy:780},
 {id:'shui',h:'ny',q:1,n:'水仙迎新',w:full,sc:'#183026',arts:[['shui',-2,439,330,562,0,0],['shui2',842,-2,160,213,0,0]],cx:610,tz:54},
 {id:'guang',h:'ny',q:1,n:'第一缕光',w:full,sc:'#0c2230',arts:[['guang',0,0,1000,1000,0,0]],cb:1,ty:946,cx:300,tz:54,sx:90},
 {id:'he',h:'ny',q:1,n:'仙鹤朝阳',w:full,sc:'#1d2b33',arts:[['heri',16,22,190,124,0,0],['he',606,683,400,312,0,0]],cx:330,tz:54,sx:908,sy:96},
-{id:'yan',h:'ny',q:1,n:'一簇烟火',w:full,sc:'#111a30',arts:[['fire',640,-116,460,460,0,0],['fire',-86,776,270,270,0.5,0]]},
+{id:'yan',h:'ny',q:1,n:'一簇烟火',w:full,sc:'#111a30',arts:[['fire',692,-126,410,410,0,0],['fire',-86,776,270,270,0.5,0]]},
 {id:'ye',h:'ny',n:'星夜鎏金',w:circ(404,478),bg:[[24,40,78],(c,H)=>{for(let j=0;j*70<H+80;j++)for(let i=0;i<9;i++)star(c,i*140+(j%2?70:0),j*70,j%2?16:26,'#000',4,.3)}],
  foil(c,H){for(let i=-5;i<=5;i++){if(Math.abs(i)<2)continue;const a=-T/4+i*.135,l=i%2?492:530;path(c,`M${500+Math.cos(a)*446} ${478+Math.sin(a)*446}L${500+Math.cos(a)*l} ${478+Math.sin(a)*l}`,0,'#000',i%2?3:5)}slim(c,478,404);cut(c,c=>c.fillRect(400,16,200,66));c.font='600 74px Cg,serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#000';c.fillText('2027',500,44);star(c,92,96,30,'#000',4,.28);star(c,908,96,30,'#000',4,.28)}},
 {id:'xi',h:'ny',n:'旭日东升',w:circ(404,452),bg:[[222,118,72],null,.55],
@@ -238,7 +238,7 @@ const LUX=[
  foil(c,H){slim(c,458,398)},arts:[['fire',-96,-92,370,370,0,0],['fire',776,640,290,290,0.6,0]]},
 {id:'mei',h:'chun',q:1,dyn:1,own:1,n:'一枝春',w:full,sc:'#3a1512',arts:[['mei',0,0,1000,1000,0,0]],
  top(c,H){sealMark(c,914,H-100,.95,sealOf()||'新春')}},
-{id:'lamp',h:'chun',q:1,n:'灯火可亲',w:full,sc:'#4a0d10',arts:[['lamp',0,0,1000,1000,0,0]],sx:110},
+{id:'lamp',h:'chun',q:1,n:'灯火可亲',w:full,sc:'#4a0d10',arts:[['lamp',212,-12,820,820,0,0]],sx:110},
 {id:'mudan',h:'chun',q:1,n:'金线牡丹',w:full,sc:'#3f0c14',arts:[['mudan2',12,14,96,86,0,0],['mudan',612,739,390,262,0,0]],cx:370,tz:52,sx:84},
 {id:'yu',h:'chun',q:1,n:'玉润呈祥',w:full,sc:'#40110f',arts:[['yu',770,-2,216,474,0,0],['yuyun',16,900,170,83,0,0]]},
 {id:'shang',h:'chun',q:1,n:'金框肖像',w:full,sc:'#5c1014',
@@ -315,7 +315,7 @@ function word(c,s,t){if(!t)return;const F=[...t].every(x=>CHARS.has(x))?(s.ft||(
 const geo=(s,w)=>[w.x+s.x*w.r,w.y+s.y*w.r,s.z*w.r/400];
 /* 手绘图层：缩略图用小图，选中时才加载大图 */
 const ARTD=/*ARTD*/{}/*END*/,artI={},artW={};
-const artSrc=k=>ARTD[k]||'art/'+k+'.webp?v=298d0a91';
+const artSrc=k=>ARTD[k]||'art/'+k+'.webp?v=d09fcae4';
 function artLoad(k){return artW[k]||(artW[k]=new Promise(ok=>{const im=new Image();im.onload=()=>{artI[k]=im;ok(im);if(proc)draw(k.endsWith('_s'))};im.onerror=()=>{delete artW[k];ok(null)};im.src=artSrc(k)}))}
 const artOf=(id,small)=>{const k=small?id+'_s':id;if(!artI[k]&&proc)artLoad(k);return artI[k]||artI[id]||artI[id+'_s']};
 function drawArt(c,s,H,small){for(const[k,x,y,w,h,rot,fl,dy=0]of s.arts){const im=artOf(k,small);if(!im)continue;const Y=H>1000?dy:0;c.save();c.translate(x+w/2,y+Y+h/2);if(rot)c.rotate(rot);if(fl)c.scale(-1,1);c.drawImage(im,-w/2,-h/2,w,h);c.restore()}}
@@ -387,7 +387,15 @@ new IntersectionObserver(([e])=>{$('bar').classList.toggle('on',!e.isIntersectin
 /* 上传 */
 const useImg=o=>{src=o;fxCache={};proc=getFx(st.fx)};
 function shrink(im){const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,k=Math.min(1,1100/Math.min(w,h),2200/Math.max(w,h)),o=mk(Math.round(w*k),Math.round(h*k)),c=o.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,o.width,o.height);c.imageSmoothingQuality='high';c.drawImage(im,0,0,o.width,o.height);return o}
-function load(f){if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);useImg(shrink(im));st.p={x:0,y:Math.max(0,src.height/src.width-1)*.55,z:1};lim(st.p);try{st.img=src.toDataURL('image/jpeg',.88)}catch{}$('uplbl').innerHTML=UP2;$('msg').textContent='照片已放好，只在你的浏览器里处理。用手指拖动照片，可以对准位置。';if(matchMedia('(pointer:coarse)').matches)$('msg').textContent='照片已放好，不会上传。想调位置，点「移动或放大照片」。';marks();draw()};im.onerror=()=>{URL.revokeObjectURL(u);$('msg').textContent='这张图打不开。请换成 JPG 或 PNG 格式再试一次。'};im.src=u}
+/* 自动对准人脸：pico（MIT, Nenad Markus），全程在浏览器里算，照片不上传 */
+let fcP;const faceNet=()=>fcP||(fcP=(typeof FACED==='string'?Promise.resolve(Uint8Array.from(atob(FACED),c=>c.charCodeAt(0))):fetch('art/face.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Uint8Array(b))).then(b=>{const d=new DataView(b.buffer),D=d.getInt32(8,true),N=d.getInt32(12,true),L=1<<D,C=new Int8Array(N*4*L),P=new Float32Array(N*L),H=new Float32Array(N);let p=16;for(let t=0;t<N;t++){C.set(new Int8Array(b.buffer,p,4*L-4),t*4*L+4);p+=4*L-4;for(let i=0;i<L;i++,p+=4)P[t*L+i]=d.getFloat32(p,true);H[t]=d.getFloat32(p,true);p+=4}
+ return(px,W,r,c,s)=>{r*=256;c*=256;let o=0,q=0;for(let i=0;i<N;i++){let x=1;for(let j=0;j<D;j++){const a=q+4*x;x=2*x+(px[((r+C[a]*s)>>8)*W+((c+C[a+1]*s)>>8)]<=px[((r+C[a+2]*s)>>8)*W+((c+C[a+3]*s)>>8)]?1:0)}o+=P[L*i+x-L];if(o<=H[i])return-1;q+=4*L}return o-H[N-1]}}).catch(e=>{fcP=null;throw e}));
+async function faces(im){const f=await faceNet(),k=320/Math.max(im.width,im.height),W=Math.round(im.width*k),H=Math.round(im.height*k),o=mk(W,H),c=o.getContext('2d',{willReadFrequently:true});c.imageSmoothingQuality='high';c.drawImage(im,0,0,W,H);const d=c.getImageData(0,0,W,H).data,g=new Uint8Array(W*H);for(let i=0;i<g.length;i++)g[i]=(2*d[i*4]+7*d[i*4+1]+d[i*4+2])/10;const R=[];for(let s=24;s<=Math.min(W,H);s*=1.1){const t=Math.max(1,s*.08|0),e=(s/2+1)|0;for(let r=e;r<=H-e;r+=t)for(let x=e;x<=W-e;x+=t){const q=f(g,W,r,x,s|0);if(q>0)R.push([r,x,s,q])}}
+ R.sort((a,b)=>b[3]-a[3]);const G=[];for(const a of R){const h=G.find(g=>Math.hypot(g.y/g.n-a[0],g.x/g.n-a[1])<.45*Math.max(g.s/g.n,a[2]));if(h){h.y+=a[0];h.x+=a[1];h.s+=a[2];h.q+=a[3];h.n++}else G.push({y:a[0],x:a[1],s:a[2],q:a[3],n:1})}
+ return G.map(g=>({x:g.x/g.n/k,y:g.y/g.n/k,s:g.s/g.n/k,q:g.q})).filter(g=>g.q>50).sort((a,b)=>b.q-a.q)}
+async function aim(p){let F;const im=src;try{F=await Promise.race([faces(im),new Promise((_,n)=>setTimeout(n,8000))])}catch{return}if(!F||!F.length||st.p!==p||src!==im||p.x!==p.x0||p.y!==p.y0||p.z!==1)return;const m=Math.min(im.width,im.height),a=F[0],o=F.filter(f=>f.q>a.q*.3&&f.s>a.s*.5);let x=a.x,y=a.y,z=1;if(o.length>1){x=(Math.min(...o.map(f=>f.x))+Math.max(...o.map(f=>f.x)))/2;y=(Math.min(...o.map(f=>f.y))+Math.max(...o.map(f=>f.y)))/2}else z=Math.max(1,Math.min(2.4,FACE*m/a.s));if(z<1.12)z=1;p.z=z;p.x=-(x-im.width/2)*2*z/m;p.y=-.14-(y-im.height/2)*2*z/m;lim(p);$('zoom').value=z;draw()}
+const FACE=.3;setTimeout(()=>faceNet().catch(()=>{}),2500);
+function load(f){if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);useImg(shrink(im));st.p={x:0,y:Math.max(0,src.height/src.width-1)*.55,z:1};lim(st.p);st.p.x0=st.p.x;st.p.y0=st.p.y;aim(st.p);try{st.img=src.toDataURL('image/jpeg',.88)}catch{}$('uplbl').innerHTML=UP2;$('msg').textContent='照片已放好，只在你的浏览器里处理。用手指拖动照片，可以对准位置。';if(matchMedia('(pointer:coarse)').matches)$('msg').textContent='照片已放好，不会上传。想调位置，点「移动或放大照片」。';marks();draw()};im.onerror=()=>{URL.revokeObjectURL(u);$('msg').textContent='这张图打不开。请换成 JPG 或 PNG 格式再试一次。'};im.src=u}
 $('file').addEventListener('change',e=>{load(e.target.files[0]);e.target.value=''});
 const lf=$('left');for(const t of['dragover','dragenter'])lf.addEventListener(t,e=>{e.preventDefault();lf.classList.add('drop')});for(const t of['dragleave','drop'])lf.addEventListener(t,e=>{e.preventDefault();lf.classList.remove('drop');if(t==='drop')load(e.dataTransfer.files[0])});
 addEventListener('paste',e=>{const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(f)load(f)});
