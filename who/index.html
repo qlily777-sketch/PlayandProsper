@@ -74,6 +74,7 @@ main{max-width:1080px;margin:auto;padding:14px 16px 40px}
 .buy{background:var(--sun);margin:26px -22px -26px;padding:26px 22px}
 .buy h2{font-size:27px;line-height:1.35}
 .buy h3{font-size:19px;margin-bottom:6px}.gifts{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:6px}.gifts li{margin:0;background:#fff3c9;border-radius:10px;padding:8px 12px}
+.egg{margin-top:14px;font-size:15px}.led{line-height:1.6;font-size:16px}.led img{flex:none}
 .led{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:10px}.led img{width:44px;height:44px;border-radius:50%}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:center;margin:16px 0}
 .pair img{width:100%;display:block}.pair .book{max-height:190px;object-fit:contain}
@@ -126,7 +127,7 @@ body:not(.maplive) .tomap,body:not(.maplive) footer .mapin{display:none}
  <section id="page" hidden></section>
  <footer>《边玩边赚：走遍世界，活成自己》36 位作者 · <span class="mapin"><a href="#map">遇见地图</a> · </span><a href="https://www.playandprosper.com/">playandprosper.com</a></footer>
 </main>
-<script src="authors.js"></script>
+<script src="authors.js?v=2"></script>
 <script src="authors-more.js"></script>
 <script src="map-data.js"></script>
 <script>
@@ -143,12 +144,13 @@ const BOOK={1:'边玩边赚：AI时代的自由人生',2:'边玩边赚：人人�
 // 谁带来的，就找谁买书：?by=28（或 #by-28）是木晓的专属链接
 let host=AUTHORS.find(a=>a.id===new URLSearchParams(location.search).get('by'))||null;
 const buy=a=>{const s=host||a, led=host&&host!==a, b=s.book||a.book&&!led?a.book:0;
- return `<div class="buy">${led?`<p class="led"><img src="img/f${s.id}.webp" alt="">${esc(s.name)}带你来的</p>`:''}<h2>66 元，从${esc(s.name)}手里带走这本书</h2>
+ return `<div class="buy">${led?`<p class="led"><img src="img/f${s.id}.webp" alt=""><span>${esc(a.name)}的故事，就在这本书里。<br>书是${esc(s.name)}推荐给你的，找${esc(s.name)}拿。</span></p>`:''}<h2>66 元，从${esc(s.name)}手里带走这本书</h2>
    <div class="pair"><img class="book${b?'':' flat'}" src="img/book${b||5}.webp" alt="《${BOOK[b||5]}》"><img class="qr" src="img/q${s.id}.png" alt="${esc(s.name)}的微信二维码"></div>
-   <h3>带走一本书，还送你四样</h3>
-   <ul class="gifts"><li><b>DISC 测评</b>，进群听解读</li><li><b>「今天遇见谁」共读会</b>，跟作者见面聊</li><li><b>节日头像</b>，做一张你自己的</li><li><b>遇见地图</b>，点亮你的城市</li></ul>
-   <ol><li>长按二维码，加${esc(s.name)}微信</li><li>在聊天里转 66 元，把收书地址发过去</li><li>付好了，${esc(s.name)}拉你进群，四样都在群里领</li><li>${b?'怎么寄、多久到，聊天里直接问':'新书正在预售，预计春节前寄出'}</li></ol>
-   <p class="say">${led?`你好，我从你的链接来，测出来跟${esc(a.name)}最像。想从你手里带走一本《${BOOK[b||5]}》。`:line(a)}</p><button class="go" data-copy>复制这句话，加上好友就能发</button></div>`};
+   <h3>带走一本书，还送你三样</h3>
+   <ul class="gifts"><li><b>DISC 测评</b>，进群听解读</li><li><b>「今天遇见谁」共读会</b>，跟作者见面聊</li><li><b>节日头像</b>，做一张你自己的</li></ul>
+   <ol><li>长按二维码，加${esc(s.name)}微信</li><li>在聊天里转 66 元，把收书地址发过去</li><li>付好了，${esc(s.name)}拉你进群，三样都在群里领</li><li>${b?'怎么寄、多久到，聊天里直接问':'新书正在预售，预计春节前寄出'}</li></ol>
+   <p class="say">${led?`你好，我从你的链接来，测出来跟${esc(a.name)}最像。想从你手里带走一本《${BOOK[b||5]}》。`:line(a)}</p><button class="go" data-copy>复制这句话，加上好友就能发</button><p class="egg">小彩蛋：书到了，去<a href="#m-${s.id}">${esc(s.name)}的遇见地图</a>，点亮你的城市。</p></div>`};
+self.homeLink=a=>a.home?`<a class="go" href="https://www.playandprosper.com/${a.home}/">去${esc(a.name)}的主页看看</a>`:`<a class="go" href="#a-${a.id}">读读${esc(a.name)}的故事</a>`;
 const nm=a=>`<h1 class="like${/[堃琇]/.test(a.name)?' alt':''}">${esc(a.name)}</h1>`;
 wall.innerHTML=AUTHORS.map(a=>`<button data-id="${a.id}" aria-label="${esc(a.name)}"><img src="img/f${a.id}.webp" alt=""></button>`).join('');
 wall.onclick=e=>{const b=e.target.closest('button'); if(b&&!busy) location.hash='a-'+b.dataset.id};
@@ -190,7 +192,7 @@ function result(a){
   <p class="quote hand">${esc(a.quote)}</p>
   <p class="from">${esc(a.name)}《${esc(a.title)}》</p>${host?buy(a):''}</div></article>
   <div class="acts"><p class="tip">截个图发朋友圈，问问朋友像谁</p>
-  <a class="go" href="#a-${a.id}">去${esc(a.name)}的主页看看</a>
+  ${homeLink(a)}
   <button class="link" data-again>换个心情，再测一次</button></div>`;
 }
 const line=a=>a.book?`你好，我在「今天遇见谁」里遇见了你，想带走一本《${BOOK[a.book]}》，还有书吗？`:'你好，我在「今天你跟谁最像」里遇见了你，想带走一本《走遍世界，活成自己》。';
@@ -203,7 +205,7 @@ function author(a){
   <a class="tomap" href="#m-${(host||a).id}"><b>${esc((host||a).name)}的遇见地图</b>拿到书了？来点亮你的城市</a>
   <p class="quote hand">${esc(a.quote)}</p>
   <div class="sec"><h2>${esc(a.title)}</h2><div class="cut">${a.ex.map(t=>`<p>${esc(t)}</p>`).join('')}</div><p class="from">后面的故事，在书里。</p></div>
-  ${a.home?`<p class="sec"><a href="https://www.playandprosper.com/${a.home}/">${esc(a.name)}还有一个更大的主页，去逛逛</a></p>`:''}
+  ${a.home?`<p class="sec"><a href="https://www.playandprosper.com/${a.home}/">${esc(a.name)}的主页，去逛逛</a></p>`:''}
   ${buy(a)}
   </div></article>
   <div class="acts"><button class="link" data-again>我也测一测，今天跟谁最像</button>${a.key?`<button class="link" data-mine="${a.id}">我是${esc(a.name)}，复制我的专属链接</button><p class="tip" hidden></p>`:''}</div>`;
@@ -236,7 +238,7 @@ function route(){
 addEventListener('hashchange',route); self.routeNow=route;
 }
 </script>
-<script src="map.js?v=2"></script>
+<script src="map.js?v=3"></script>
 <script>routeNow()</script>
 </body>
 </html>

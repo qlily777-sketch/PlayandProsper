@@ -54,7 +54,7 @@ self.showMap=a=>{
  $('#page').innerHTML=`<article class="sheet map"><div class="sky"><h1 class="hand${a&&/[堃琇]/.test(a.name)?' alt':''}">${a?esc(a.name)+'的遇见地图':'边玩边赚遇见地图'}</h1><div id="globe"></div><p id="sum" aria-live="polite"></p><div class="sw"><button data-v="world" aria-pressed="true">看世界</button><button data-v="china" aria-pressed="false">看中国</button></div></div>
  ${a?`<div class="in pick"><h2 id="who">你在哪座城市？</h2><p>你因为${esc(a.name)}，遇见了这本书。点一下你的城市，地图上就多一盏灯。</p>
  <input id="cityq" type="search" placeholder="输入城市名，比如 成都" autocomplete="off" enterkeyhint="search" aria-label="城市名"><div id="chips" class="chips">${chips('')}</div><p id="msg" class="say" hidden></p></div>`:`<div class="in"><div id="top" class="grid dark"></div></div>`}</article>
- <div class="acts">${a?`<a class="go" href="#a-${a.id}">去${esc(a.name)}的主页看看</a><button class="link" data-key>我是${esc(a.name)}，复制我的专属链接</button><p id="keymsg" class="tip" hidden></p><a class="link" href="#map">看看所有人的灯</a>`:'<a class="go" href="#quiz">测一测，今天跟谁最像</a>'}</div>`;
+ <div class="acts">${a?`${homeLink(a)}<button class="link" data-key>我是${esc(a.name)}，复制我的专属链接</button><p id="keymsg" class="tip" hidden></p><a class="link" href="#map">看看所有人的灯</a>`:'<a class="go" href="#quiz">测一测，今天跟谁最像</a>'}</div>`;
  paint();
  $('#cityq')?.addEventListener('input',e=>$('#chips').innerHTML=chips(e.target.value));
 };
