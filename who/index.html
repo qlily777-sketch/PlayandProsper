@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今天你跟谁最像</title>
+<meta name="claude:search" content="三道题的小测试：答完，从《走遍世界，活成自己》36 位作者里留下今天跟你最像的一位。首屏是 36 张水彩头像，每答一题就少一批，最后剩一张。每位作者有自己的小主页，含书中开头和微信二维码。橙色底、书法标题。">
+<link rel="canonical" href="https://www.playandprosper.com/who/">
+<link rel="icon" href="/img/logo-icon.png">
+<meta property="og:title" content="今天你跟谁最像">
+<meta property="og:description" content="三道题，36 个人，最后只留下一个。">
+<meta property="og:image" content="https://www.playandprosper.com/who/share.jpg">
+<meta property="og:url" content="https://www.playandprosper.com/who/">
+<meta name="description" content="三道题，36 个人，最后只留下一个。看看今天的你，跟谁最像。">
+<style>
+@font-face{font-family:Title;src:url(title.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Title2;src:url(title2.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--bg:#ee7d22;--deep:#a63d08;--ink:#3a1d0c;--paper:#fff8ec;--sun:#ffd34d;--soft:#7a5138}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,.hand{font-family:Title,"Kaiti SC",KaiTi,serif;font-weight:400}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+a{color:var(--deep)}
+main{max-width:1080px;margin:auto;padding:14px 16px 40px}
+
+/* 测试 */
+#quiz{display:grid;gap:12px}
+#quiz h1{font-size:clamp(36px,11.6vw,72px);line-height:1.1;color:#fff;text-align:center;white-space:nowrap;text-shadow:0 2px 0 #b24a0b}
+#wall{position:relative;width:100%;max-width:min(100%,37vh);min-width:min(100%,220px);margin:auto;aspect-ratio:1;border-radius:20px;overflow:hidden;background:var(--deep)}
+#wall button{position:absolute;overflow:hidden;transition:left .7s,top .7s,width .7s,height .7s,opacity .45s,transform .45s;transition-timing-function:cubic-bezier(.3,.9,.3,1)}
+#wall img{width:100%;height:100%;object-fit:cover;display:block}
+#wall .out{opacity:0;transform:scale(.3) rotate(8deg);pointer-events:none}
+#left{color:#fff;text-align:center;font-weight:600;font-size:18px}
+#left b{font-size:30px;color:#fff;margin:0 4px;font-variant-numeric:tabular-nums}
+#ask{background:var(--paper);border-radius:20px;padding:16px 16px 14px}
+#ask .four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#ask .three{display:grid;gap:8px}
+#ask h2{font-size:21px;line-height:1.35;margin-bottom:10px}
+#ask p{color:var(--soft)}
+.opt{display:block;width:100%;background:#fff;border:2px solid #f3cfa6;border-radius:14px;padding:8px 13px;font-weight:600;line-height:1.45}
+.opt small{display:block;font-size:13.5px;font-weight:400;color:var(--soft)}
+.opt:hover,.opt:active{border-color:var(--bg);background:#fff1dc}
+.go{display:block;width:100%;background:var(--ink);color:#fff;text-align:center;border-radius:999px;padding:13px 20px;font-weight:600;font-size:18px;text-decoration:none}
+.go:hover{background:#5b2c10}
+.link{min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--deep);font-size:16px}
+
+/* 结果 + 作者主页 */
+.sheet{background:var(--paper);border-radius:22px;overflow:hidden;max-width:560px;margin:auto}
+.hero{position:relative;background:#f7ead6}
+.hero img{width:100%;display:block}
+.hero::after{content:"";position:absolute;inset:auto 0 -1px;height:12%;background:linear-gradient(transparent,var(--paper))}
+.in{padding:0 22px 26px;position:relative}
+.day{font-size:18px;color:var(--soft)}
+.like{font-size:clamp(46px,14vw,66px);line-height:1.15;color:var(--deep);white-space:nowrap}
+.like.alt{font-family:Title2,KaiTi,serif}
+.like span{font-size:.52em;color:var(--ink)}
+.why{font-size:18px;margin-top:10px}
+.quote{font-size:27px;line-height:1.5;color:var(--deep);margin-top:16px;padding-top:16px;border-top:1px dashed #dca873;text-wrap:balance}
+.from{font-size:14px;color:var(--soft);margin-top:4px}
+.acts{max-width:560px;margin:18px auto 0;display:grid;gap:10px;text-align:center}
+.acts .link{color:#fff;text-align:center;font-weight:600}
+.tip{color:#fff;font-size:16px}
+.white{background:var(--paper);color:var(--ink)}.white:hover{background:#fff}
+.jump{display:inline-block;margin-top:14px;background:var(--sun);border-radius:999px;padding:9px 20px;font-weight:600}
+.tags{padding:0;margin:10px 0 0;list-style:none;color:var(--soft);line-height:1.65;font-size:16px}
+.sec{margin-top:28px}
+.sec h2{font-size:23px;line-height:1.4;margin-bottom:8px}
+.sec p+p{margin-top:12px}
+.cut{position:relative}
+.cut::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(#fff8ec00,var(--paper))}
+.buy{background:var(--sun);margin:26px -22px -26px;padding:26px 22px}
+.buy h2{font-size:27px;line-height:1.35}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:center;margin:16px 0}
+.pair img{width:100%;display:block}.pair .book{max-height:190px;object-fit:contain}
+.pair .qr{background:#fff;border-radius:12px;padding:4px}
+.book{filter:drop-shadow(0 8px 10px #8a4b0a55);mix-blend-mode:multiply}
+.flat{filter:none}
+.buy ol{margin:0 0 16px;padding-left:1.3em}
+.buy li{margin:4px 0}
+.say{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:16px;line-height:1.6}
+.all{max-width:560px;margin:34px auto 0;color:#fff}
+.grid+h2{margin-top:30px}
+.all h2{font-size:22px;margin-bottom:12px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 8px}
+.grid a{color:#fff;text-decoration:none;text-align:center;font-size:13px;line-height:1.3}
+.grid img{width:100%;border-radius:50%;display:block;margin-bottom:4px;aspect-ratio:1}
+footer{text-align:center;color:#fff;font-size:14px;padding:26px 0 0}footer a{color:#fff}
+body:not(.maplive) .tomap,body:not(.maplive) footer .mapin{display:none}
+.tomap{display:block;margin-top:22px;background:#2a1207;color:#ffe9b8;border-radius:16px;padding:14px 18px;text-decoration:none;font-size:15px}.tomap b{display:block;font-size:18px;color:var(--sun)}
+.map{max-width:760px}.sky{background:#2a1207;color:#ffe9b8;text-align:center;padding:22px 0 18px}
+.sky h1{font-size:clamp(34px,9.6vw,54px);line-height:1.2;color:var(--sun)}.sky h1.alt{font-family:Title2,Title,KaiTi,serif}
+#globe svg{display:block;width:100%;margin:12px 0}
+.land{fill:#5c2c12}.arc{fill:none;stroke:#ffb347;opacity:.75;stroke-dasharray:1}.draw{animation:draw 1.4s ease-out both}
+.lit circle{fill:#ffe27a}.home circle{fill:#ff8a3c}.halo{opacity:.25}.new{animation:pop 1.1s 1s cubic-bezier(.2,1.8,.4,1) both}
+#globe text{fill:#fff3d6;text-anchor:middle;font-weight:600}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+#sum{font-size:18px}#sum b{font-size:30px;color:var(--sun);margin:0 5px}
+.sw{display:inline-flex;margin-top:10px;border:1px solid #8a4a22;border-radius:999px;overflow:hidden}.sw button{padding:8px 20px;min-height:44px}.sw [aria-pressed=true]{background:#8a3f12;color:#fff}
+.pick{padding-top:22px}.pick h2{font-size:24px;line-height:1.35}
+#cityq{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid #f3cfa6;border-radius:14px;padding:11px 15px;margin:14px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:#fff1dc;border:2px solid #f3cfa6;border-radius:999px;padding:7px 17px;min-height:44px;font-weight:600}.chips button:hover{border-color:var(--bg)}
+.pick .say{margin:16px 0 0;font-weight:600}.grid.dark{padding-top:22px}.grid.dark a{color:var(--ink)}
+.acts a.link{display:block;padding-top:8px}
+@media(prefers-reduced-motion:reduce){.draw,.new{animation:none}}
+@media(max-width:400px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:860px){
+ #quiz{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:center;min-height:calc(100vh - 110px);grid-template-areas:"w h" "w a" "l a";grid-template-rows:auto 1fr auto}
+ #wall{grid-area:w;max-width:min(100%,76vh)}#quiz h1{grid-area:h;text-align:left;font-size:58px}#ask{grid-area:a;align-self:start;padding:28px}#ask .four{grid-template-columns:minmax(0,1fr)}#left{grid-area:l}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+ <section id="quiz">
+  <h1>今天你跟谁最像</h1>
+  <div id="wall" aria-label="36 位作者"></div>
+  <p id="left" aria-live="polite"></p>
+  <div id="ask"></div>
+ </section>
+ <section id="page" hidden></section>
+ <footer>《边玩边赚：走遍世界，活成自己》36 位作者 · <span class="mapin"><a href="#map">遇见地图</a> · </span><a href="https://www.playandprosper.com/">playandprosper.com</a></footer>
+</main>
+<script src="authors.js"></script>
+<script src="authors-more.js"></script>
+<script src="map-data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const QS=[
+ {q:'今天醒来，最先想到什么？',o:[['家里的一个人','有句话想说，还没说出口'],['手上的一件事','闹钟还没响，它先响了'],['我自己','好像好久没顾上了'],['一个没去过的地方','地图都打开过好几回了']]},
+ {q:'路走到一半不通了，你会？',o:[['先迈一步再说','路嘛，走着走着就有了'],['咬咬牙，一点一点磨','看谁耗得过谁'],['停下来，松松手','喝口茶，说不定就想通了']]},
+ {q:'今天只能带走一样，你要哪个？',o:[['时间，归我自己','谁也别给我排日程'],['心里踏实','有牵挂的人，也有盼头'],['一点光','能给后面的人照照路']]}
+];
+let ans='', busy=0;
+const wall=$('#wall'), ALL=[...AUTHORS,...MORE], by=id=>ALL.find(a=>a.id===id);
+const BOOK={1:'边玩边赚：AI时代的自由人生',2:'边玩边赚：人人都能做AI智能体',3:'边玩边赚：AI时代的财富思维',4:'边玩边赚：AI时代的个人品牌',5:'走遍世界，活成自己'};
+const nm=a=>`<h1 class="like${/[堃琇]/.test(a.name)?' alt':''}">${esc(a.name)}</h1>`;
+wall.innerHTML=AUTHORS.map(a=>`<button data-id="${a.id}" aria-label="${esc(a.name)}"><img src="img/f${a.id}.webp" alt=""></button>`).join('');
+wall.onclick=e=>{const b=e.target.closest('button'); if(b&&!busy) location.hash='a-'+b.dataset.id};
+
+// 36 → 9 → 3 → 1：头像墙重新排队
+function lay(){
+ const live=AUTHORS.filter(a=>a.key.startsWith(ans)), n=live.length, c={36:6,9:3,3:3,1:1}[n], r=n/c;
+ [...wall.children].forEach((b,i)=>{
+  const k=live.indexOf(AUTHORS[i]); b.classList.toggle('out',k<0); b.tabIndex=k<0?-1:0;
+  if(k>=0) Object.assign(b.style,{left:k%c*100/c+'%',top:Math.floor(k/c)*100/r+'%',width:100/c+.2+'%',height:100/r+.2+'%'});
+ });
+ $('#left').innerHTML=n===36?'三道题，<b>36</b>个人，最后留一个':n===1?'就是这位了':`还剩<b>${n}</b>个人像你`;
+}
+function ask(){
+ const i=ans.length, q=QS[i]; lay();
+ if(!q) return;
+ $('#ask').innerHTML=`<h2>${q.q}</h2><div class="${q.o.length===4?'four':'three'}">`+q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o[0]}<small>${o[1]}</small></button>`).join('')+'</div>'+(i?'<button class="link" data-back>回到上一题</button>':'');
+}
+$('#ask').onclick=e=>{
+ if(busy) return;
+ if(e.target.closest('[data-back]')){ans=ans.slice(0,-1);return ask()}
+ const b=e.target.closest('.opt'); if(!b) return;
+ ans+=b.dataset.j; ask(); scrollTo({top:0,behavior:'smooth'}); // 滚回顶上，别错过头像墙重排
+ if(ans.length===3){
+  const a=AUTHORS.find(x=>x.key===ans); busy=1;
+  $('#ask').innerHTML='<h2>找到了</h2><p>今天的你，跟这位有点儿像……</p>';
+  new Image().src=`img/h${a.id}.webp`;
+  setTimeout(()=>{busy=0; location.hash='r-'+a.id},1500);
+ }
+};
+
+const hero=a=>`<div class="hero"><img src="img/h${a.id}.webp" alt="${esc(a.name)}的水彩画像"></div>`;
+function result(a){
+ const d=new Date();
+ return `<article class="sheet">${hero(a)}<div class="in">
+  <p class="day">${d.getMonth()+1}月${d.getDate()}日，今天你最像</p>
+  ${nm(a)}
+  <p class="why">${esc(a.why)}</p>
+  <p class="quote hand">${esc(a.quote)}</p>
+  <p class="from">${esc(a.name)}《${esc(a.title)}》</p></div></article>
+  <div class="acts"><p class="tip">截个图发朋友圈，问问朋友像谁</p>
+  <a class="go" href="#a-${a.id}">去${esc(a.name)}的主页看看</a>
+  <button class="link" data-again>换个心情，再测一次</button></div>`;
+}
+const line=a=>a.book?`你好，我在「今天遇见谁」里遇见了你，想带走一本《${BOOK[a.book]}》，还有书吗？`:'你好，我在「今天你跟谁最像」里遇见了你，想带走一本《走遍世界，活成自己》。';
+function author(a){
+ return `<article class="sheet">${hero(a)}<div class="in">
+  ${nm(a)}
+  <ul class="tags">${a.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <button class="jump" data-buy>66 元，带走这本书</button>
+  <div class="sec">${a.intro.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+  <a class="tomap" href="#m-${a.id}"><b>${esc(a.name)}的遇见地图</b>拿到书了？来点亮你的城市</a>
+  <p class="quote hand">${esc(a.quote)}</p>
+  <div class="sec"><h2>${esc(a.title)}</h2><div class="cut">${a.ex.map(t=>`<p>${esc(t)}</p>`).join('')}</div><p class="from">后面的故事，在书里。</p></div>
+  ${a.home?`<p class="sec"><a href="https://www.playandprosper.com/${a.home}/">${esc(a.name)}还有一个更大的主页，去逛逛</a></p>`:''}
+  <div class="buy"><h2>66 元，从${esc(a.name)}手里带走这本书</h2>
+   <div class="pair"><img class="book${a.book?'':' flat'}" src="img/book${a.book||5}.webp" alt="《${BOOK[a.book||5]}》"><img class="qr" src="img/q${a.id}.png" alt="${esc(a.name)}的微信二维码"></div>
+   <ol><li>长按二维码，加${esc(a.name)}微信</li><li>在聊天里转 66 元，把收书地址发过去</li><li>${a.book?'怎么寄、多久到，聊天里直接问':'新书还没正式上架，先订上，书到了就寄'}</li></ol>
+   <p class="say">${line(a)}</p><button class="go" data-copy>复制这句话，加上好友就能发</button></div>
+  </div></article>
+  <div class="acts"><button class="link" data-again>我也测一测，今天跟谁最像</button></div>`;
+}
+const all=()=>`<div class="all">${[['走遍世界，活成自己',AUTHORS]].map(([t,l])=>`<h2>${t}</h2><div class="grid">${l.map(a=>`<a href="#a-${a.id}"><img loading="lazy" src="img/f${a.id}.webp" alt="">${esc(a.name)}</a>`).join('')}</div>`).join('')}</div>`;
+$('#page').onclick=async e=>{
+ if(e.target.closest('[data-again]')){ans='';ask();location.hash='quiz';route()}
+ if(e.target.closest('[data-buy]')) $('.buy').scrollIntoView({behavior:'smooth'});
+ const c=e.target.closest('[data-copy]');
+ if(c){
+  let ok=1; try{await navigator.clipboard.writeText(c.previousElementSibling.textContent)}catch(_){
+   const t=document.createElement('textarea');t.value=c.previousElementSibling.textContent;document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(_){ok=0}t.remove()}
+  c.textContent=ok?'复制好了，去加微信吧':'没复制上，长按上面那句话试试';
+ }
+};
+function route(){
+ const mm=location.hash.match(/^#(?:map|m-((?:\d-)?\d\d))$/);
+ if(mm){$('#quiz').hidden=true;$('#page').hidden=false;showMap(mm[1]&&by(mm[1]));return scrollTo(0,0)}
+ const m=location.hash.match(/^#([ar])-((?:\d-)?\d\d)$/), a=m&&by(m[2]);
+ $('#quiz').hidden=!!a; $('#page').hidden=!a;
+ if(a) $('#page').innerHTML=(m[1]==='r'&&a.key?result(a):author(a))+(m[1]==='a'?all():'');
+ else if(ans.length===3) ans='';
+ if(!a) ask();
+ scrollTo(0,0);
+}
+addEventListener('hashchange',route); self.routeNow=route;
+}
+</script>
+<script src="map.js"></script>
+<script>routeNow()</script>
+</body>
+</html>
