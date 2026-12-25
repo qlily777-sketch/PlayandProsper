@@ -24,7 +24,7 @@ small{display:block;font-size:15px;color:#44617f;margin-top:8px}#msg{font-weight
 <div><b class="l">传你的二维码</b><input type="file" id="file" accept="image/*"><label class="up" for="file" id="up">选图片</label><small>在微信里点「我」，点名字旁边的二维码，存成图片，传整张就行，我会自己找到码。</small><small id="msg" role="status"></small></div>
 <div><label class="l" for="name">你的名字（可以不填）</label><input type="text" id="name" maxlength="8" placeholder="比如：小林" autocomplete="off"><small>图片只在你手机里处理，不会上传。</small></div>
 </div></div>
-<div class="out" id="out"><p id="tip">传上二维码，这里就变成你的</p><img id="res" src="poster-a.jpg" alt="海报预览"><section class="say"><h2>配海报的话，也替你写好了</h2><small>把【】里换成你自己的真事，再复制。</small><div class="who" id="who"><button type="button" data-t="0" aria-pressed="true">刚报名</button><button type="button" data-t="1" aria-pressed="false">上完第一课</button><button type="button" data-t="2" aria-pressed="false">推荐给朋友</button></div><textarea id="text" aria-label="朋友圈文案"></textarea><button type="button" class="copy" id="copy">复制这段话</button><p id="said" role="status"></p></section><div class="home"><a href="https://www.playandprosper.com/partner/">做好了，回首页</a></div></div>
+<div class="out" id="out"><p id="tip">传上二维码，这里就变成你的</p><img id="res" src="poster-a.jpg" alt="海报预览"><section class="say"><h2>配海报的话，也替你写好了</h2><small>有【】的地方，换成你自己的真事，再复制。</small><div class="who" id="who"><button type="button" data-t="0" aria-pressed="true">问自己一句</button><button type="button" data-t="1" aria-pressed="false">讲件真事</button><button type="button" data-t="2" aria-pressed="false">想到一个人</button></div><textarea id="text" aria-label="朋友圈文案"></textarea><button type="button" class="copy" id="copy">复制这段话</button><p id="said" role="status"></p></section><div class="home"><a href="https://www.playandprosper.com/partner/">做好了，回首页</a></div></div>
 </main>
 <script src="jsqr.js"></script>
 <script>{
@@ -44,31 +44,34 @@ $('name').oninput=()=>draw();
 }
 {
 const $=i=>document.getElementById(i),say=[
-`我给自己报了一门课，学着请一位 AI 合伙人。
+`今天问了自己一句话：
+AI 这么能干，我怎么还这么忙？
 
-我平时最占时间的事，是【比如：写文案、回消息、排日程】。
-AI 我也用，可一直是我围着它转。
+想了想，我一直拿它当工具。
+问一句，答一句，活还是我的。
 
-这回我想换个用法：我说清楚要什么，它去干活。
+1 月 5 日，我去给自己请一位 AI 合伙人。
+先把【你最想交出去的那件事】交给它。
 
-1 月 5 日开课。你手上最想交出去的是哪件事？`,
-`第一课上完，我有了一位 AI 合伙人。
-我给它起了个名字，叫【名字】。
+你呢，最想交出去的是哪一件？`,
+`认识一位朋友，叫千百合。
 
-我请它做的第一件事，是【写你真做的那件事】。
-结果【照实说，做得好、做得不好都行】。
+有天凌晨 4:42，她睡到一半醒了，跟自己的 AI 合伙人说：
+「你去跟五星机器猫合作，我要接着睡觉。」
 
-原来差别不在 AI，在我怎么跟它说话。
+说完，她又睡了。
+等她起来，小短片的样片已经在群里了。
 
-要是你也有一位，你想给它起什么名字？`,
-`这条发给【比如：一个人开店、什么都自己扛】的朋友。
+我听完，不羡慕她有 AI。
+我羡慕她睡得着。`,
+`看到这张海报，我想到一个人。
 
-AI 这么能干，你怎么还这么忙？
+他【比如：一个人开店，什么都自己扛】。
 
-有门课，五天教你请一位 AI 合伙人，后面还有三周陪着你做。
-我推荐它，是因为【写你自己的理由】。
+不劝你，也不催你。
+哪天想歇一歇，又放不下手上的事，来找我坐坐。
 
-海报在这儿，想了解的扫码找我聊。`];
+我陪你看看，怎么给自己请一位 AI 合伙人。`];
 const keep=[...say];let n=0;const t=$('text'),fit=()=>{t.style.height='auto';t.style.height=t.scrollHeight+4+'px'};t.value=keep[0];fit();addEventListener('resize',fit);
 $('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;n=+b.dataset.t;t.value=keep[n];fit();$('said').textContent='';for(const k of $('who').children)k.setAttribute('aria-pressed',k===b)};
 t.oninput=()=>{keep[n]=t.value;fit();$('said').textContent=''};
