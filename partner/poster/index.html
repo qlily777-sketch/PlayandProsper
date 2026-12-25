@@ -23,8 +23,9 @@ small{display:block;font-size:15px;color:#44617f;margin-top:8px}#msg{font-weight
 <div><b class="l">选一张</b><div class="pick" id="pick"><button type="button" data-p="a" aria-pressed="true"><img src="poster-a.jpg" alt="千百合版海报">千百合版</button><button type="button" data-p="b" aria-pressed="false"><img src="poster-b.jpg" alt="五星机器猫版海报">五星机器猫版</button></div></div>
 <div><b class="l">传你的二维码</b><input type="file" id="file" accept="image/*"><label class="up" for="file" id="up">选图片</label><small>在微信里点「我」，点名字旁边的二维码，存成图片，传整张就行，我会自己找到码。</small><small id="msg" role="status"></small></div>
 <div><label class="l" for="name">你的名字（可以不填）</label><input type="text" id="name" maxlength="8" placeholder="比如：小林" autocomplete="off"><small>图片只在你手机里处理，不会上传。</small></div>
-</div></div>
-<div class="out" id="out"><p id="tip">传上二维码，这里就变成你的</p><img id="res" src="poster-a.jpg" alt="海报预览"><section class="say"><h2>配海报的话，也替你写好了</h2><small>有【】的地方，换成你自己的真事，再复制。</small><div class="who" id="who"><button type="button" data-t="0" aria-pressed="true">问自己一句</button><button type="button" data-t="1" aria-pressed="false">讲件真事</button><button type="button" data-t="2" aria-pressed="false">想到一个人</button></div><textarea id="text" aria-label="朋友圈文案"></textarea><button type="button" class="copy" id="copy">复制这段话</button><p id="said" role="status"></p></section><div class="home"><a href="https://www.playandprosper.com/partner/">做好了，回首页</a></div></div>
+</div>
+<section class="say"><h2>配海报的话，也替你写好了</h2><small>有【】的地方，换成你自己的真事，再复制。</small><div class="who" id="who"><button type="button" data-t="0" aria-pressed="true">问自己一句</button><button type="button" data-t="1" aria-pressed="false">讲件真事</button><button type="button" data-t="2" aria-pressed="false">想到一个人</button></div><textarea id="text" aria-label="朋友圈文案"></textarea><button type="button" class="copy" id="copy">复制这段话</button><p id="said" role="status"></p></section></div>
+<div class="out" id="out"><p id="tip">传上二维码，这里就变成你的</p><img id="res" src="poster-a.jpg" alt="海报预览"><div class="home"><a href="https://www.playandprosper.com/partner/">做好了，回首页</a></div></div>
 </main>
 <script src="jsqr.js"></script>
 <script>{
