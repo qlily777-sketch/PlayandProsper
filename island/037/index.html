@@ -2,327 +2,274 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>木晓 · 岛主页 | 边玩边赚</title>
-<meta name="claude:search" content="边玩边赚「包下一座岛」岛主页：正念摄影艺术家、边玩边赚联合创始人木晓，讲他在菲律宾巴拉望鲜花岛用镜头的两种看见：和大家在一起，和自己在一起。页面里放了他拍的照片。杂志式长页面，天空蓝、泻湖蓝、三角梅粉。也叫岛主页、人物主页、摄影师主页。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>木晓 | 边玩边赚</title>
+<meta name="description" content="岛上大部分的照片都是他拍的。他自己，很少出现在照片里。">
+<meta property="og:title" content="岛上大部分的照片都是他拍的。他自己，很少出现在照片里。">
+<meta property="og:description" content="木晓，包下一座岛">
+<meta property="og:image" content="https://www.playandprosper.com/island/037/img/share.jpg">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081e27);--ink:light-dark(#13262d,#e9f1f2);--mute:light-dark(#5b6c72,#9fb4ba);--sea:#0a4d68;--sea2:#1689a8;--coral:#d8327e;--sun:#ffd65c;--sky:light-dark(#e2f2fc,#0c2f42);--palm:light-dark(#e6f3eb,#0e3226);--pink:light-dark(#fdebf3,#35142a);--leaf:light-dark(#1b7a55,#6cc59a);--white:light-dark(#fbfaf6,#091f29);--line:light-dark(#d6e6e9,#1d4a5c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
-h1,h2,h3,blockquote{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;margin:0}
-h2{font-size:clamp(28px,4.2vw,46px);line-height:1.15;letter-spacing:.01em}
-h3{font-size:clamp(21px,2.4vw,27px);line-height:1.35}
-p{margin:0 0 1em}
-.band{padding:clamp(56px,8vw,120px) max(6vw,18px)}
-.wrap{max-width:1180px;margin:0 auto}
-img{max-width:100%}
-.kicker{font-size:14px;color:var(--leaf);letter-spacing:.06em;font-weight:500}
-.nw{white-space:nowrap}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@font-face{font-family:Kai;src:url(img/kai.woff2) format("woff2");font-display:swap}
+:root{--cloud:#c9d5da;--foam:#d9eef0;--dawn:#8fa9b3;--gold:#d98a25;--day:#0870c4;--rock:#12161c;--pool:#e4f0ee;--ember:#2b1a10;--night:#050d1c;--ink:#10262e}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:17px/1.9 -apple-system,"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--night);overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+.say{font-family:Kai,"Kaiti SC",KaiTi,serif;font-size:19px;line-height:1.95;max-width:25em;text-wrap:pretty}
+.say+.say{margin-top:1.1em}
+.big{font-family:Kai,"Kaiti SC",KaiTi,serif;font-weight:400;font-size:clamp(28px,7.6vw,52px);line-height:1.5;text-wrap:balance}
+.pad{padding:clamp(56px,14vw,130px) max(24px,calc(50vw - 560px))}
+:focus-visible{outline:3px solid #ffd65c;outline-offset:4px}
+
+/* 开场：天空就是写字的地方 */
+.hero{position:relative;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;color:#fff;background:#0b6fb4}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%}
+.hero img{object-fit:cover;object-position:34% 100%}
+.hero .sky{position:absolute;inset:0 0 auto;padding:calc(20px + env(safe-area-inset-top)) 24px 90px}
+.hero .who{font-size:15px;line-height:1.7}
+.hero h1{margin-top:clamp(20px,5svh,48px)}
+@media(min-width:800px){.hero img{object-position:60% 40%}.hero .sky{padding:48px max(48px,calc(50vw - 560px));width:100%;background:linear-gradient(90deg,rgba(4,38,62,.72),rgba(4,38,62,0) 62%);inset:0}.hero{background:#0a7fc8}.hero picture{left:auto;right:0;width:54%}.hero img{object-position:40% 82%}.hero .sky{background:none!important;width:48%!important}.hero h1{max-width:9em;font-size:min(46px,3.5vw);margin:auto 0}@media(min-width:800px){.wide img{max-height:92svh;object-fit:cover;object-position:50% 45%}}.hero .sky{display:flex;flex-direction:column}}
+
+.go{background:linear-gradient(var(--cloud) 70%,var(--foam))}
+.go .shot{position:relative}
+.go .shot img{aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.arrive{background:linear-gradient(var(--foam) 65%,var(--dawn))}
+.pair{display:grid;gap:36px}
+@media(min-width:800px){.pair{grid-template-columns:1fr 1fr;gap:72px;align-items:center}.go .shot img{aspect-ratio:3/4}}
+.full{margin:0 calc(-1*max(24px,calc(50vw - 560px)))}
+@media(min-width:800px){.pair .full{margin:0}}
+
+details.aside{margin-top:32px;border-top:1px solid rgba(16,38,46,.28);border-bottom:1px solid rgba(16,38,46,.28)}
+summary{cursor:pointer;list-style:none;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";font-weight:400;font-size:20px}
+details[open]>summary::after{content:"－"}
+details .in{padding:4px 0 24px}
+
+.over{position:relative;color:#fff;overflow:hidden}
+.over>img{height:100svh;min-height:600px;max-height:1200px;object-fit:cover}
+.over .cap{position:absolute;left:0;right:0;padding:0 max(24px,calc(50vw - 560px))}
+.dawn .cap{top:clamp(40px,9svh,100px)}
+.dawn>img{object-position:44% 60%}
+.dawn::before,.peak::before{content:"";position:absolute;inset:0;pointer-events:none}
+.dawn::before{background:linear-gradient(rgba(20,52,66,.62),rgba(20,52,66,0) 34%)}
+.peak::before{background:linear-gradient(0deg,rgba(8,12,18,.82),rgba(8,12,18,0) 46%)}
+.dawn2{background:linear-gradient(#456a79,#27424f);color:#fff}
+.sun{background:#d98a25}
+.over.sun>img{height:66svh;min-height:460px;object-position:19% 50%}
+.sun+.after{background:linear-gradient(#1c1408,#0a2f52);color:#fff}
+.peak>img{object-position:50% 0}
+.over .cap{z-index:1}
+@media(max-width:799px){.arrive,.dawn2,.pool{padding-top:0}}
+.peak .cap{bottom:clamp(40px,8svh,90px)}
+.by{display:block;margin-top:14px;font-size:15px;font-style:normal;opacity:.85}
+.by a{display:inline-block;padding:10px 0;text-underline-offset:5px;text-decoration-thickness:1px}.by a:hover{text-decoration-thickness:2px}.know .by a{color:#0870a8}
+.pool{background:var(--pool)}
+.tide{display:grid;grid-template-columns:3fr 2fr;gap:6px}
+.tide img{height:100%;object-fit:cover;aspect-ratio:3/4}
+.table{background:#0c0806;color:#fff}
+.table>img{max-height:1100px;object-fit:cover;object-position:50% 60%}
+@media(min-width:800px){.table>img{height:86svh}.over.sun>img{height:92svh;object-position:50% 40%}.over>img{object-position:50% 38%}.tide img{max-height:80svh}}
+.table .pad{background:linear-gradient(#0c0806,var(--night))}
+
+/* 夜：她说拍不出来，所以这里没有照片 */
+.stars{position:relative;background:var(--night);color:#eaf0f7}
+.stars canvas{position:absolute;inset:0;width:100%;height:100%}
+.stars>div{position:relative}
+.stars .quiet{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.again{padding-top:0;padding-bottom:clamp(90px,24vw,180px)}
+.again .big{margin-bottom:28px}
+.again p.d{max-width:26em;color:#b9c7d8}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;margin-top:28px;border-radius:4px;background:#ffd65c;color:#10262e;font-weight:600;text-decoration:none;font-size:17px}
+.btn:hover{background:#fff}
+.alt{display:block;margin-top:20px;color:#b9c7d8;text-underline-offset:5px;min-height:44px}
+
+.know{background:#eef4f5}
+.folds{margin:40px 0 52px}.folds p{max-width:36em}.folds p+p{margin-top:1em}.in{animation:o .35s ease-out}@keyframes o{from{opacity:0;transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.in{animation:none}}h3{font-size:19px;line-height:1.5;margin-bottom:14px}
+.sea{background:var(--pool);padding-top:0}
+.cols{display:grid;gap:24px;margin:52px 0 40px}.cols p{max-width:34em}.cols p+p{margin-top:1em}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr;gap:72px}}
+.covers{display:flex;gap:10px;align-items:flex-start;max-width:480px;margin-bottom:24px}.covers img{min-width:0;width:0;height:auto}
+.know h2{font-size:24px;line-height:1.5;margin-bottom:6px}
+.know .meta{color:#4d636b}
+.quotes{margin:36px 0;display:grid;gap:26px}
+@media(min-width:800px){.quotes{grid-template-columns:1.3fr 1fr 1fr;gap:48px}}
+.know details{border-color:#bccdd2}
+.know details.aside{margin-top:-1px}
+.know li{margin:0 0 12px}
+.know ul{padding:0;list-style:none}
+.know video{object-fit:cover;display:block;width:min(340px,100%);aspect-ratio:9/16;background:#000;border-radius:4px}
+
+.next{background:#eef4f5;padding-top:0;padding-bottom:48px}
+.next h2{font-size:20px;margin-bottom:18px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(24px,calc(50vw - 560px)));padding:0 max(24px,calc(50vw - 560px)) 12px}
+.strip a{flex:0 0 min(64vw,240px);scroll-snap-align:center;text-decoration:none;font-size:16px;line-height:1.65}
+.strip img{aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;margin-bottom:12px}
+.strip b{display:block;font-size:15px}
+footer{background:#eef4f5;color:#4d636b;font-size:14px;padding-top:0}
+
+/* 平板和电脑：左字右图；手机：字写在天空里 */
+@media(min-width:600px){
+.pad{padding-left:max(48px,calc(50vw - 600px));padding-right:max(48px,calc(50vw - 600px))}
+.full,.strip{margin-left:calc(-1*max(48px,calc(50vw - 600px)));margin-right:calc(-1*max(48px,calc(50vw - 600px)))}
+.strip{padding-left:max(48px,calc(50vw - 600px));padding-right:max(48px,calc(50vw - 600px))}
+.over .cap{padding-left:max(48px,calc(50vw - 600px));padding-right:max(48px,calc(50vw - 600px))}
+.hero picture{left:auto;right:0;width:54%}.hero img{object-position:40% 82%}
+.hero .sky{inset:0;width:46%!important;padding:48px 20px 48px max(48px,calc(50vw - 600px));background:none!important;display:flex;flex-direction:column}
+.hero h1{margin:auto 0;max-width:9em;font-size:clamp(26px,3.5vw,50px)}
+.pool{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(56px,8vw,110px)}
+.pool .tide{margin:0}.pool .say{margin:0!important}
+}
+@media(min-width:800px){
+.pair .full{margin:0}
+.say{font-size:clamp(20px,1.55vw,23px)}
+.after,.sea{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(40px,6vw,96px);align-items:center}
+.after .big,.sea .say{margin:0!important}
+.table .say{max-width:none;width:min(30em,100%);margin:0 auto}
+.dawn2>.say{max-width:none}
+}
+
+/* 各页共用 */
+.k{display:inline-block}
+.big,h1,h2{word-break:auto-phrase}
+@media(max-width:599px){.hero .sky{background:linear-gradient(rgba(6,22,38,.6),rgba(6,22,38,.32) 55%,rgba(6,22,38,0));padding-bottom:120px}}
+.sec{color:var(--fg)}
+.sec h2.big+*{margin-top:28px}.sec .big+.say,.sec .say+.big,.sec .say+figure,.sec figure+.say,.sec .big+figure{margin-top:28px}
+.wideimg{display:block}.wideimg img{width:100%}
+.col{max-width:25em}.col.say{max-width:25em}
+.sec details.aside{border-color:color-mix(in srgb,currentColor 32%,transparent)}
+.sec details.aside+details.aside{margin-top:-1px}
+.tag{font-size:15px;opacity:.75;margin-bottom:14px}
+figure{margin:0}figcaption{font-size:14px;line-height:1.6;margin-top:10px;opacity:.75}
+.full figcaption{padding:0 24px}
+.bottom .cap{bottom:clamp(40px,8svh,90px);z-index:1}.top_ .cap{top:clamp(40px,9svh,100px);z-index:1}
+.over::before{content:"";position:absolute;inset:0;pointer-events:none}
+.bottom::before{background:linear-gradient(0deg,rgba(6,12,20,.8),rgba(6,12,20,0) 50%)}
+.top_::before{background:linear-gradient(rgba(6,20,32,.66),rgba(6,20,32,0) 42%)}
+.album{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:4px}
+.album img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.album .w{grid-column:1/-1}.album .w img{aspect-ratio:3/2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.two img{height:100%;object-fit:cover;aspect-ratio:4/5}
+.fact b{font-weight:600;display:block}.know ul.fact li{max-width:36em}
+.qr{width:150px;height:150px;background:#fff;padding:8px;border-radius:4px;margin-top:18px}
+@media(min-width:600px){.album{grid-template-columns:repeat(3,1fr)}.album .w{grid-column:span 2}.album .w img{aspect-ratio:auto;height:100%}.full figcaption{padding:0}
+.rev>:first-child{order:2}}
+@media(min-width:800px){.pair{gap:clamp(48px,6vw,96px)}.know .say{font-size:19px}.land .full img{max-height:80svh}}
+@media(max-width:799px){.pair .full{margin-left:-24px;margin-right:-24px}}
+@media(min-width:600px) and (max-width:799px){.pair .full{margin-left:-48px;margin-right:-48px}}
+
+/* 木晓 */
+.c img{max-width:560px;margin-top:20px}.flush{padding-top:0!important;padding-bottom:0!important}.nt{padding-top:0!important}
+.ag .d,.ag .alt{color:#b9b6ae}.ag .d{max-width:26em}
+body{background:#0e0f10}
+.gal{background:#0e0f10;color:#f4f2ec;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5svh,52px);padding:32px 0}
+.gal p,.gal h1{padding:0 max(24px,calc(50vw - 600px))}.gal .who{font-size:15px}.gal h1{font-size:clamp(26px,3.4vw,44px)}
+.pic{background:#0e0f10;color:#a9a69e;padding:6px 0}.pic p{font-size:14px;padding:12px 24px 0}
+.wall{padding-top:clamp(56px,12vw,110px)!important;padding-bottom:clamp(56px,12vw,110px)!important}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:6px}.duo img{aspect-ratio:1;object-fit:cover;height:100%}
+@media(min-width:800px){.gal img{width:min(1200px,calc(100vw - 96px));margin:0 auto}.pic{width:min(1200px,calc(100vw - 96px));margin:0 auto;padding:18px 0}.pic p{padding:14px 0 0}.wall .say{margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body>
 
-<style>
-.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(6vw,18px);background:color-mix(in srgb,var(--white) 90%,transparent);backdrop-filter:blur(8px);font-size:14px;border-bottom:1px solid var(--line)}
-.top b{font-family:"Noto Serif SC",serif;font-size:16px;letter-spacing:.04em}
-.top a{color:var(--ink);text-decoration:none;opacity:.8}.top a:hover{opacity:1}
-.hero{background:var(--sky);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(80vh,740px)}
-.hero .txt{padding:clamp(40px,6vw,96px) max(6vw,18px);display:flex;flex-direction:column;justify-content:center;gap:22px}
-.hero h1{font-size:clamp(44px,7vw,92px);line-height:1;font-weight:900;letter-spacing:.04em;color:light-dark(#0a4d68,#fff)}
-.hero .lead{font-family:"Noto Serif SC",serif;font-size:clamp(22px,2.6vw,32px);line-height:1.4;font-weight:500;max-width:15em}
-.roles{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
-.roles li{font-size:14px;background:light-dark(#fff,#123d52);border:1px solid var(--line);border-radius:99px;padding:4px 14px;line-height:1.6}
-.motto{border-left:3px solid var(--coral);padding-left:16px;font-family:"Noto Serif SC",serif;font-size:18px;line-height:1.7}
-.motto small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:13px;color:var(--mute);margin-top:4px}
-.go{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:99px;background:var(--sea);color:#fff;text-decoration:none;font-size:15px}.go:hover{background:var(--sea2)}
-.art{position:relative;overflow:hidden;min-height:440px}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
-@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:0}.art{height:118vw;max-height:620px;min-height:0}}
-</style>
-<nav class="top" aria-label="页面导航">
-  <b>边玩边赚 · 包下一座岛</b>
-  <a href="#island">他的岛上五天 ↓</a>
-</nav>
-<header class="hero">
-  <div class="txt">
-    <div class="kicker">岛主 · 包下一座岛护航队 · 2026 年 12 月</div>
-    <h1>木晓</h1>
-    <p class="lead">岛上大部分的照片都是他拍的。他自己，很少出现在照片里。</p>
-    <ul class="roles">
-      <li>正念摄影艺术家</li><li>边玩边赚联合创始人</li><li>边玩边赚全球打卡发起人</li><li>《边玩边赚》联合作者</li>
-    </ul>
-    <div class="motto">我整个人都在这里。<small>写在《边玩边赚》里</small></div>
-    <a class="go" href="#island">读他的岛上五天 ↓</a>
-  </div>
-  <div class="art"><img src="img/mx_hero.jpg" alt="木晓穿着救生衣坐在皮划艇上，手握船桨，身后是石灰岩峭壁和碧绿的海水" style="object-position:center 40%"></div>
-</header>
+<header class="gal"><p class="who">木晓，正念摄影艺术家，「边玩边赚」联合创始人</p>
+<img src="img/mx_w_sun.jpg" alt="逆光的海边，几个人站在礁石上向太阳举起双臂，只看得见剪影" width="1600" height="681">
+<h1 class="big">岛上大部分的照片<br>都是他拍的。<br><span class="k">他自己，</span><span class="k">很少出现在照片里。</span></h1></header>
+<main>
 
-<style>
-.grp{padding:clamp(48px,7vw,104px) max(6vw,18px)}
-.gh{margin-bottom:clamp(20px,3vw,36px)}.gh .kicker{margin-bottom:8px}.gh h2{max-width:18em}
-.g-sky{background:var(--sky)}.g-white{background:var(--white)}
-.g-sea{background:var(--sea);color:#e9f1f2}.g-sea .kicker,.g-sea .ch .when{color:var(--sun)}.g-sea h2,.g-sea h3{color:#fff}.g-sea p{color:#d3e2e5}
-.ch{display:grid;grid-template-columns:9em minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:clamp(24px,3.5vw,40px) 0;border-top:1px solid var(--line)}
-.g-sea .ch{border-top-color:rgba(255,255,255,.16)}
-.ch .when{font-size:14px;color:var(--leaf);padding-top:6px;font-weight:500}
-.ch h3{margin-bottom:14px}.ch p{max-width:40em}
-.pull{font-family:"Noto Serif SC",serif;font-size:clamp(24px,3.2vw,36px);line-height:1.45;margin:24px 0 6px;padding-left:22px;border-left:3px solid var(--coral);max-width:22em}
-.g-sea .pull{color:#fff}
-.pic{margin:22px 0 0;max-width:720px}.pic img{display:block;width:100%;height:auto;max-height:540px;object-fit:cover;border-radius:6px}
-.pic figcaption{font-size:13px;color:var(--mute);margin-top:8px}.g-sea .pic figcaption{color:#a9c6cf}
-.pic .by{color:var(--sun)}
-@media(max-width:700px){.ch{grid-template-columns:1fr;gap:6px}}
-</style>
-<section class="grp g-sky" id="island">
-  <div class="wrap">
-    <div class="gh"><div class="kicker">出发前</div><h2>从一个人背着相机，<br>到一群人</h2></div>
-    <article class="ch">
-      <div class="when">一个人</div>
-      <div>
-        <p>我其实是一个非常喜欢一个人做事情的人。疫情之前，我一直是一个人背着相机，四处去走，拍的基本上是我喜欢的东西。直到写书之后，我才看见和我一起同行的人，他们的生命故事。我其实是从一个人，变成了一群人。</p>
-      </div>
-    </article>
-    <article class="ch">
-      <div class="when">上岛之前</div>
-      <div>
-        <p>我是一个特别享受独处的人，可以自己跟自己玩得很好。上岛前我想的是：这次怎么带大家拍照片，第二天的内容怎么让大家的体验感更好。所以有时候大家在看电影，我会一个人到外面去拍一些东西，给自己一点放空的时间，也给第二天做准备。</p>
-        <figure class="pic"><img src="img/mx_coco.jpg" alt="木晓穿浅蓝 T 恤，在茅草亭下捧着一只插着红花的椰子" loading="lazy"><figcaption>上岛的第一只椰子。难得有一张他自己</figcaption></figure>
-      </div>
-    </article>
-  </div>
+<section class="sec pad wall" style="background:#0e0f10;--fg:#e9e7e2">
+<p class="say">我其实是一个非常喜欢一个人做事情的人。疫情之前，我一直是一个人背着相机，四处去走，拍的基本上是我喜欢的东西。直到写书之后，我才看见和我一起同行的人，他们的生命故事。我其实是从一个人，变成了一群人。</p>
 </section>
 
-<section class="grp g-sea">
-  <div class="wrap">
-    <div class="gh"><div class="kicker">岛上</div><h2>两种看见</h2></div>
-    <article class="ch">
-      <div class="when">和大家在一起</div>
-      <div>
-        <p>第一种看见，是和大家在一起的看见。早上带大家去看日出，日出之后，大家自然而然地坐在某一个地方，那是一种最自然、最松弛的状态，也是大家最好的状态。那时候，我是用镜头和大家在一起。</p>
-        <p>有一天早上，继红老师在那边打坐，刚好有一束光照在她的脸上，她就安住在那里。那个画面是真实发生的，不是我去让她怎么样。在对的场景里看见它，再用合适的方式把它留下来，这是我想要的。</p>
-        <figure class="pic"><img src="img/mx_w_sit.jpg" alt="清晨的阳光照在礁石上，一位穿白衣的人盘腿静坐，远处是栈桥和海" loading="lazy"><figcaption><span class="by">木晓摄</span> · 12 月 10 日清晨</figcaption></figure>
-      </div>
-    </article>
-    <article class="ch">
-      <div class="when">和自己在一起</div>
-      <div>
-        <p>还有一种，是和自己在一起。上课的时候，我看见一位工作人员划着小船过来，刚好经过景里。大部分时间我是和大家在一起的，但我一直保持一种随时可以抽离出来的状态，留意周围发生的东西，也给自己留一些时间，去做一些不一样的记录。</p>
-        <p>那天早上，我们的科学家一个人从这边走到那块石头上。我们一群人在这里，她往那个方向去，探索她自己的未知领域。我心里想，这和科学家的身份，真的非常契合。</p>
-        <figure class="pic"><img src="img/mx_w_rock.jpg" alt="晨光里，一位穿红裙的人站在心形礁石旁的岩石上，张开双臂" loading="lazy"><figcaption><span class="by">木晓摄</span> · 走向那块石头的科学家</figcaption></figure>
-      </div>
-    </article>
-    <article class="ch">
-      <div class="when">昨天和今天</div>
-      <div>
-        <p>前一天，那条路我是一个人走过去的；第二天，是和一群人一起走的。这其实就是我日常的两种生活状态。最开始，第一种多一些；这次，第二种更多，但第一种也一直都在。</p>
-        <blockquote class="pull">这个时候，拍照对我来说不是一份工作，更多是一种享受。</blockquote>
-        <figure class="pic"><img src="img/mx_w_sun.jpg" alt="逆光的海边，几个人站在礁石上向太阳举起双臂，只看得见剪影" loading="lazy"><figcaption><span class="by">木晓摄</span> · 向着光</figcaption></figure>
-      </div>
-    </article>
-  </div>
+<section class="pic"><img src="img/n464.jpg" alt="清晨的海湾，一个人划着小船经过，崖壁前飞起一只白鸟" width="2000" height="851" loading="lazy"><p>清晨，一个人划着船经过，一只白鸟飞起来</p></section>
+
+<section class="pic"><img src="img/n119.jpg" alt="太阳从海面升起，两块礁石立在海里" width="2000" height="851" loading="lazy"><p>12 月 7 日，清晨六点多的海</p></section>
+
+<section class="sec pad wall" style="background:#0e0f10;--fg:#e9e7e2">
+<p class="say">第一种看见，是和大家在一起的看见。早上带大家去看日出，日出之后，大家自然而然地坐在某一个地方，那是一种最自然、最松弛的状态，也是大家最好的状态。那时候，我是用镜头和大家在一起。</p>
 </section>
 
-<style>
-.feature{background:var(--coral);color:#fff;padding:clamp(56px,9vw,128px) max(6vw,18px);text-align:center}
-.feature blockquote{font-size:clamp(28px,4.4vw,52px);line-height:1.4;max-width:17em;margin:0 auto}
-.feature cite{display:block;margin-top:22px;font-style:normal;color:#ffe9f3;font-size:15px}
-</style>
-<section class="feature" aria-label="他写下的一句话">
-  <blockquote>停下来，才能看见。<br>看见了，才值得拍。</blockquote>
-  <cite>木晓 ·《那个问题，我还没答完》</cite>
+<section class="pic"><img src="img/mx_w_beach.jpg" alt="清晨的沙滩上，岛主们散落在礁石间，有人站着，有人坐着" width="1600" height="1067" loading="lazy"><p>日出之后，大家自然坐下来</p></section>
+
+<section class="pic"><img src="img/n437.jpg" alt="清晨的礁石滩上，岛主们各自坐在一块石头上，迎着太阳" width="2000" height="851" loading="lazy"><p>迎着太阳，一人一块石头</p></section>
+
+<section class="sec pad wall" style="background:#0e0f10;--fg:#e9e7e2">
+<p class="say">有一天早上，继红老师在那边打坐，刚好有一束光照在她的脸上，她就安住在那里。那个画面是真实发生的，不是我去让她怎么样。在对的场景里看见它，再用合适的方式把它留下来，这是我想要的。</p>
 </section>
 
-<section class="grp g-white">
-  <div class="wrap">
-    <div class="gh"><div class="kicker">他教大家拍照，和接下来</div><h2>照片好看，<br>是专注力练好以后的事</h2></div>
-    <article class="ch">
-      <div class="when">岛上的摄影课</div>
-      <div>
-        <p>我们不是说一定要把照片拍好。通过训练，把专注力练好，照片自然而然就会变得好看。先看见：画面里有国旗、古树、蓝天，哪些要进来，哪些要舍弃，旁边那根柱子就是多余的。有了专注力，就有了观察力；能看见，再学会组织，照片就让人喜欢。</p>
-        <figure class="pic"><img src="img/mx_talk.jpg" alt="木晓穿白色 T 恤，拿着话筒在新书发布会上分享，身旁摆着《边玩边赚》新书" loading="lazy"><figcaption>岛上的新书发布会</figcaption></figure>
-      </div>
-    </article>
-    <article class="ch">
-      <div class="when">更加确信</div>
-      <div>
-        <p>看到这次相遇的所有人，让我更加相信：我做的事情是非常有意义的。</p>
-        <p>我现在在写正念摄影的内容。这次上岛让我更加确信，把这些融入摄影是非常有可能的：不只是让照片更美，而是和大家一起，提升内在的生命力。接下来，就是用摄影，把这些方式融在一起，继续往前走。</p>
-        <blockquote class="pull">提升摄影，也是提升内在生命力的一种形式。</blockquote>
-      </div>
-    </article>
-  </div>
+<section class="pic"><img src="img/mx_w_sit.jpg" alt="清晨的阳光照在礁石上，一位穿白衣的人盘腿静坐，远处是栈桥和海" width="1600" height="1067" loading="lazy"><p>12 月 10 日清晨</p></section>
+
+<section class="sec pad wall" style="background:#0e0f10;--fg:#e9e7e2">
+<p class="say">还有一种，是和自己在一起。上课的时候，我看见一位工作人员划着小船过来，刚好经过景里。大部分时间我是和大家在一起的，但我一直保持一种随时可以抽离出来的状态，留意周围发生的东西，也给自己留一些时间，去做一些不一样的记录。</p>
 </section>
 
-<style>
-.album{background:var(--white);padding:0 max(6vw,18px) clamp(48px,7vw,104px)}
-.album .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.album figure{margin:0}.album img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}.album figcaption{font-size:13px;color:var(--mute);margin-top:6px}
-@media(max-width:700px){.album .grid{grid-template-columns:1fr 1fr}}
-</style>
-<style>
-.film{background:var(--sea);color:#fff;padding:clamp(48px,7vw,104px) max(6vw,18px);text-align:center}
-.film .kicker{color:var(--sun)}
-.film h2{margin:8px 0 10px;color:#fff}
-.film p.sub{margin:0 auto clamp(20px,3vw,32px);max-width:32em;opacity:.82}
-.film video{display:block;margin:0 auto;width:min(380px,100%);aspect-ratio:9/16;background:#000;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-</style>
-<section class="film" aria-label="岛主短片">
-  <div class="wrap">
-    <div class="kicker">岛主短片 · 60 秒</div>
-    <h2>木晓的鲜花岛</h2>
-    <p class="sub">他自己的声音，讲他是谁，讲这座岛。</p>
-    <video src="film.mp4" poster="film.jpg" controls playsinline preload="none"></video>
-  </div>
+<section class="pic"><img src="img/n98.jpg" alt="紫红色的晚霞下，茅草亭和长栈桥的剪影" width="2000" height="1125" loading="lazy"><p>上岛第一天的傍晚</p></section>
+
+<section class="pic"><img src="img/n261.jpg" alt="深蓝的海面上溅起一朵水花，木板尽头还坐着一个人" width="2000" height="851" loading="lazy"><p>有人刚从木板上跳下去</p></section>
+
+<section class="sec pad wall" style="background:#0e0f10;--fg:#e9e7e2">
+<p class="say">那天早上，我们的科学家一个人从这边走到那块石头上。我们一群人在这里，她往那个方向去，探索她自己的未知领域。我心里想，这和科学家的身份，真的非常契合。</p>
 </section>
 
-<section class="album" aria-label="镜头前难得的他">
-  <div class="wrap grid">
-    <figure><img src="img/mx_w_beach.jpg" alt="清晨的沙滩上，岛主们散落在礁石间，有人站着，有人坐着" loading="lazy"><figcaption>木晓摄 · 日出之后，大家自然坐下来</figcaption></figure>
-    <figure><img src="img/mx_boat.jpg" alt="木晓穿着救生衣在船上自拍，身后坐着岛主们" loading="lazy"><figcaption>离岛的船上，他把大家也拍了进来</figcaption></figure>
-    <figure><img src="img/mx_sunset.jpg" alt="黄昏的海滩上，木晓戴着帽子、背着相机站着" loading="lazy"><figcaption>爱妮岛的黄昏</figcaption></figure>
-  </div>
+<section class="pic"><img src="img/mx_w_rock.jpg" alt="晨光里，一位穿红裙的人站在心形礁石旁的岩石上，张开双臂" width="1600" height="681" loading="lazy"><p>走向那块石头的科学家</p></section>
+
+<section class="sec pad wall" style="background:#0e0f10;--fg:#e9e7e2">
+<p class="say">前一天，那条路我是一个人走过去的；第二天，是和一群人一起走的。这其实就是我日常的两种生活状态。最开始，第一种多一些；这次，第二种更多，但第一种也一直都在。</p>
 </section>
 
-<style>
-.peers{background:var(--pink)}.peers h2{margin:8px 0 clamp(32px,5vw,56px)}
-.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
-.qs figure{margin:0;border-top:2px solid var(--coral);padding-top:20px}
-.qs blockquote{font-size:clamp(18px,1.8vw,21px);line-height:1.65;font-weight:500}
-.qs cite{display:block;font-style:normal;font-family:"Noto Sans SC",sans-serif;font-size:15px;margin-top:14px;font-weight:700;color:var(--coral)}
-@media(max-width:900px){.qs{grid-template-columns:1fr}}
-</style>
-<section class="band peers">
-  <div class="wrap">
-    <div class="kicker">同岛的人</div>
-    <h2>同岛的人，这样说他</h2>
-    <div class="qs">
-      <figure><blockquote>以前只知道他拍照拍得很好，不知道拍得这么好。他随时捕捉你最好的瞬间，还在最短的时间里教会我们怎么拍，心法相传。</blockquote><cite>马继红</cite></figure>
-      <figure><blockquote>他给我们每个人都拍了很多美美的照片。我们在玩耍，在体验，在上课，他总是默默地在那里为大家服务。</blockquote><cite>焱风</cite></figure>
-      <figure><blockquote>木晓摄影师，永远是幕后英雄。没有记录，就没有发生。</blockquote><cite>千百合</cite></figure>
-    </div>
-  </div>
+<section class="pic duo"><div><img src="img/n94.jpg" alt="椰子壳上插着一朵红色的扶桑花和一把小纸伞" width="2000" height="1333" loading="lazy"></div><div><img src="img/n459.jpg" alt="礁石里一只砗磲，张着蓝紫色的波浪形的口" width="2000" height="1333" loading="lazy"></div></section>
+
+<section class="pic"><img src="img/n592.jpg" alt="爱妮岛的海边，一个少年坐在高高翘起的船头上" width="2000" height="851" loading="lazy"><p>跳岛那天的爱妮岛</p></section>
+
+<section class="pic"><img src="img/n577.jpg" alt="船工拉着缆绳，走在细细的船舷上，身后是石灰岩的岛" width="2000" height="1125" loading="lazy"><p>船工走在船舷上</p></section>
+
+<section class="sec pad wall" style="background:#0e0f10;--fg:#e9e7e2">
+<p class="say">这个时候，拍照对我来说不是一份工作，更多是一种享受。</p>
 </section>
 
-<style>
-.who{background:var(--white)}.who h2{margin:8px 0 clamp(28px,4vw,44px)}
-.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
-.tri p{font-size:16px}.tri .k{font-size:14px;font-weight:500;margin-bottom:8px;color:var(--coral)}.tri .g .k{color:var(--leaf)}
-.tri ul{list-style:none;margin:0;padding:0}.tri li{border-top:3px solid var(--leaf);padding:12px 0 14px;font-size:16px}.tri li b{display:block;font-family:"Noto Serif SC",serif;font-size:18px}
-@media(max-width:900px){.tri{grid-template-columns:1fr}}
-</style>
-<section class="band who">
-  <div class="wrap">
-    <div class="kicker">岛之外的他</div>
-    <h2>从土木、建筑，<br>走到摄影</h2>
-    <div class="tri">
-      <div>
-        <div class="k">他是谁</div>
-        <p>大学学土木工程，常去隔壁建筑系蹭课。工作一年后转做建筑设计，参与的项目上过东方卫视《梦想改造家》。</p>
-        <p>一个秋日的午后，因为一场讲座、三张照片，他爱上了摄影。2021 年起，他以摄影为主线做自由职业。一次活动拍摄中，他遇见了千百合，后来一起写了《边玩边赚》。</p>
-      </div>
-      <div>
-        <div class="k">他和 AI</div>
-        <p>他用 AI 主要做和图片相关的事。「一件东西我不喜欢做很多，但我喜欢把它做深入一点。」</p>
-        <blockquote class="pull" style="font-size:22px;margin-top:12px">AI 改变了我们的生活。在这个历史节点上，我们可以做一件跟以前不一样的事：把它记录下来。</blockquote>
-      </div>
-      <div class="g">
-        <div class="k">他在做什么</div>
-        <ul>
-          <li><b>正念摄影</b>以摄影入道，觉察生命之美；正在写正念摄影的内容。</li>
-          <li><b>和木晓拍 100 场展览</b>带着大家在展览里发现美、记录美、传递美。</li>
-          <li><b>边玩边赚全球打卡</b>让全球各地的作者，带着同一本书，在自己的天空下合影。</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+<section class="over bottom ">
+<img src="img/n543.jpg" alt="木晓盘腿坐在海边的礁石上，双手放在膝上，身后是海和栈桥" width="2000" height="1125" style="object-position:54% 50%" loading="lazy">
+<div class="cap"><p class="big"><span class="k">停下来，</span><span class="k">才能看见。</span><br><span class="k">看见了，</span><span class="k">才值得拍。</span></p></div>
 </section>
 
-<style>
-.books{background:var(--palm)}.books .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
-.books ol{list-style:none;margin:0;padding:0}
-.books li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.books li b{font-family:"Noto Serif SC",serif;font-size:19px}.books li span{font-size:14px;color:var(--mute);text-align:right}
-.books .intro{margin-top:18px;color:var(--mute);font-size:16px;max-width:24em}
-.covers{display:grid;grid-template-columns:repeat(3,minmax(0,140px));gap:12px;margin-top:26px;align-items:end}.covers figure{margin:0;text-align:center}.covers img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}.covers figcaption{font-size:13px;color:var(--mute);margin-top:6px}
-@media(max-width:820px){.books .wrap{grid-template-columns:1fr}.books li{grid-template-columns:1fr}.books li span{text-align:left}}
-</style>
-<section class="band books">
-  <div class="wrap">
-    <div>
-      <div class="kicker">他写进书里的故事</div>
-      <h2>《边玩边赚》</h2>
-      <div class="covers">
-        <figure><img src="img/book1.png" alt="《边玩边赚：AI 时代的自由人生》封面"><figcaption>第一部</figcaption></figure>
-        <figure><img src="img/book2.png" alt="《边玩边赚：人人都能做 AI 智能体》封面"><figcaption>第二部</figcaption></figure>
-        <figure><img src="img/book3.png" alt="《边玩边赚：AI 时代的财富思维》封面"><figcaption>第三部</figcaption></figure>
-        <figure><img src="img/book4.png" alt="《边玩边赚：AI 时代的个人品牌》封面"><figcaption>第四部·主编</figcaption></figure>
-        <figure><img src="img/book5.png" alt="《边玩边赚：走遍世界，活成自己》封面"><figcaption>第五部</figcaption></figure>
-      </div>
-    </div>
-    <div>
-      <ol>
-        <li><b>六滴水</b><span>《边玩边赚：AI 时代的财富思维》</span></li>
-        <li><b>那个问题，我还没答完</b><span>《边玩边赚：AI 时代的个人品牌》</span></li>
-        <li><b>镜头之外</b><span>《边玩边赚：走遍世界，活成自己》</span></li>
-      </ol>
-      <p class="intro">「我没有答案，但我一次次试着回答。用身体，用空间，用镜头，用文字。」</p>
-    </div>
-  </div>
+<section class="sec pad wall" style="background:#0e0f10;--fg:#e9e7e2">
+<p class="say">看到这次相遇的所有人，让我更加相信：我做的事情是非常有意义的。</p>
+<p class="say">我现在在写正念摄影的内容。这次上岛让我更加确信，把这些融入摄影是非常有可能的：不只是让照片更美，而是和大家一起，提升内在的生命力。接下来，就是用摄影，把这些方式融在一起，继续往前走。</p>
+<p class="say">提升摄影，也是提升内在生命力的一种形式。</p>
 </section>
 
-<style>
-.end{background:var(--sea);color:#e9f1f2}
-.end .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
-.end h2{color:#fff;margin:8px 0 18px}.end p{color:#b9cfd3}
-.contact{border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:24px}.contact .t{font-size:14px;color:var(--sun);margin-bottom:8px}
-.links{display:flex;flex-direction:column;gap:12px;margin-top:22px}
-.links a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding:10px 0;display:flex;justify-content:space-between;min-height:44px;align-items:center}.links a:hover{border-color:var(--coral)}
-.end .wrap.foot{display:block;font-size:13px;color:#7f9ea6;margin-top:clamp(40px,6vw,72px);padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
-@media(max-width:820px){.end .wrap{grid-template-columns:1fr}}
-</style>
-<style>
-.back{background:var(--pink,#fdebf3);color:var(--ink);text-align:center;padding:clamp(48px,7vw,88px) max(6vw,18px)}
-.back .in{max-width:640px;margin:0 auto}
-.back .who1{font-size:16px;color:var(--mute);margin:0 0 12px}
-.back h2{font-size:clamp(25px,3.6vw,38px);line-height:1.35;margin:0 0 12px}
-.back p{font-size:16px}
-.back .say{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:99px;background:#0a4d68;color:#fff;text-decoration:none;font-size:16px;margin-top:8px}
-.back .say:hover{background:#1689a8}
-</style>
-<section class="back" aria-label="2028 年 3 月，再回鲜花岛">
-  <div class="in">
-    <p class="who1">下一次，他还在岛上，带着相机。</p>
-    <h2>2028 年 3 月，<br>我们再回鲜花岛</h2>
-    <p>现在不报名，也不用做决定。想知道消息，留个称呼就好。</p>
-    <a class="say" href="../2028/?from=037">看看 2028 →</a>
-  </div>
+<section class="sec pad ag" style="background:#0e0f10;--fg:#fff">
+<p class="big"><span class="k">2028 年 3 月，</span><br>我们再回鲜花岛</p>
+    <p class="d" style="margin-top:36px">2026 年 12 月，一群写书的人包下了这座岛。2028 年 3 月，我们再回鲜花岛。日期和费用还没定，定下来先告诉留了名字的人。</p>
+    <a class="btn" href="https://ncnpdjciqnfm.feishu.cn/share/base/form/shrcnIeBlogOl6WvSnonlzgw7vb?prefill_%E4%BB%8E%E5%93%AA%E4%BD%8D%E5%B2%9B%E4%B8%BB%E7%9A%84%E4%B8%BB%E9%A1%B5%E6%9D%A5=%E6%9C%A8%E6%99%93" target="_blank" rel="noopener">有消息时告诉我</a>
+    <a class="alt" href="../2028/?from=037">先看看 2028 年的安排</a>
 </section>
 
-<footer class="band end">
-  <div class="wrap">
-    <div>
-      <div class="kicker" style="color:var(--sun)">这座岛的故事</div>
-      <h2>一群写书的人，<br>包下了一座岛</h2>
-      <p>2026 年 12 月，《边玩边赚》的作者们把菲律宾巴拉望的一座私人小岛包了下来。五天里，岛上只有我们。</p>
-      <div class="links">
-        <a href="../2026/">其他岛主的岛上五天 <span>→</span></a>
-        <a href="https://www.playandprosper.com/island/">包下一座岛 <span>→</span></a>
-      </div>
-    </div>
-    <div class="contact">
-      <div class="t">认识木晓</div>
-      <p>想跟他学拍照，或者一起去看一场展览，可以通过边玩边赚联系他。</p>
-    </div>
-  </div>
-  <div class="wrap foot"><span class="nw">边玩边赚 Play and Prosper</span> · <span class="nw">一座岛，安放身心，长出品牌</span></div>
-</footer>
+<section class="know pad">
+  <h2>认识木晓</h2>
+  <p class="meta">正念摄影艺术家，边玩边赚联合创始人，边玩边赚全球打卡发起人，《边玩边赚》联合作者</p>
+  <p class="big" style="margin-top:28px"><span class="k">我整个人都在这里。</span></p>
+  <div class="folds"><details class="aside"><summary>上岛之前，他在想什么</summary><div class="in"><p>我是一个特别享受独处的人，可以自己跟自己玩得很好。上岛前我想的是：这次怎么带大家拍照片，第二天的内容怎么让大家的体验感更好。所以有时候大家在看电影，我会一个人到外面去拍一些东西，给自己一点放空的时间，也给第二天做准备。</p></div></details><details class="aside"><summary>岛上的摄影课</summary><div class="in"><p>我们不是说一定要把照片拍好。通过训练，把专注力练好，照片自然而然就会变得好看。先看见：画面里有国旗、古树、蓝天，哪些要进来，哪些要舍弃，旁边那根柱子就是多余的。有了专注力，就有了观察力；能看见，再学会组织，照片就让人喜欢。</p></div></details><details class="aside"><summary>从土木、建筑，走到摄影</summary><div class="in"><p>大学学土木工程，常去隔壁建筑系蹭课。工作一年后转做建筑设计，参与的项目上过东方卫视《梦想改造家》。</p>
+<p>一个秋日的午后，因为一场讲座、三张照片，他爱上了摄影。2021 年起，他以摄影为主线做自由职业。一次活动拍摄中，他遇见了千百合，后来一起写了《边玩边赚》。</p></div></details><details class="aside"><summary>他和 AI</summary><div class="in"><p>他用 AI 主要做和图片相关的事。「一件东西我不喜欢做很多，但我喜欢把它做深入一点。」</p>
+<p>AI 改变了我们的生活。在这个历史节点上，我们可以做一件跟以前不一样的事：把它记录下来。</p></div></details><details class="aside"><summary>他在做什么</summary><div class="in"><ul class="fact"><li>正念摄影艺术家</li><li><b>和木晓拍 100 场展览</b>带着大家在展览里发现美、记录美、传递美。</li><li><b>边玩边赚全球打卡</b>让全球各地的作者，带着同一本书，在自己的天空下合影。</li></ul></div></details><details class="aside"><summary>这几天里的他</summary><div class="in"><div class="album"><div class="w"><img src="img/mx_coco.jpg" alt="木晓穿浅蓝 T 恤，在茅草亭下捧着一只插着红花的椰子" width="1600" height="900" loading="lazy"></div><div class="w"><img src="img/mx_talk.jpg" alt="木晓穿白色 T 恤，拿着话筒在新书发布会上分享，身旁摆着《边玩边赚》新书" width="1600" height="1067" loading="lazy"></div><div class="w"><img src="img/mx_boat.jpg" alt="木晓穿着救生衣在船上自拍，身后坐着岛主们" width="1600" height="900" loading="lazy"></div><div class="w"><img src="img/mx_sunset.jpg" alt="黄昏的海滩上，木晓戴着帽子、背着相机站着" width="1600" height="900" loading="lazy"></div><div><img src="img/mx_hero.jpg" alt="木晓穿着救生衣坐在皮划艇上，手握船桨，身后是石灰岩峭壁和碧绿的海水" width="900" height="1600" loading="lazy"></div></div></div></details><details class="aside"><summary>听他自己讲，60 秒</summary><div class="in"><video src="film.mp4" poster="film.jpg" controls playsinline preload="none"></video></div></details></div>
+  <h3>同岛的人，这样说他</h3>
+  <div class="quotes q3"><blockquote class="say">以前只知道他拍照拍得很好，不知道拍得这么好。他随时捕捉你最好的瞬间，还在最短的时间里教会我们怎么拍，心法相传。<cite class="by"><a href="../007/">马继红</a></cite></blockquote><blockquote class="say">他给我们每个人都拍了很多美美的照片。我们在玩耍，在体验，在上课，他总是默默地在那里为大家服务。<cite class="by"><a href="../008/">焱风</a></cite></blockquote><blockquote class="say">木晓摄影师，永远是幕后英雄。没有记录，就没有发生。<cite class="by"><a href="../120/">千百合</a></cite></blockquote></div>
+  <div class="cols"><div><h3>他写进《边玩边赚》的故事</h3><p>「我没有答案，但我一次次试着回答。用身体，用空间，用镜头，用文字。」</p></div><div><div class="covers" style="max-width:480px"><img style="flex:0.721" src="img/book1.png" alt="《边玩边赚》第一部封面" loading="lazy"><img style="flex:0.744" src="img/book2.png" alt="《边玩边赚》第二部封面" loading="lazy"><img style="flex:0.677" src="img/book3.png" alt="《边玩边赚》第三部封面" loading="lazy"><img style="flex:0.699" src="img/book4.png" alt="《边玩边赚》第四部封面" loading="lazy"><img style="flex:0.632" src="img/book5.png" alt="《边玩边赚》第五部封面" loading="lazy"></div><ul><li>六滴水（第三部）</li><li>那个问题，我还没答完（第四部，主编）</li><li>镜头之外（第五部）</li></ul></div></div>
+  <p>想跟他学拍照，或者一起去看一场展览，可以通过边玩边赚联系他。</p>
+</section>
 
-<style>.covers{display:flex!important;flex-wrap:nowrap;gap:10px;align-items:flex-end;max-width:520px}.covers:not(:has(figure:nth-child(3))){max-width:300px}
-.covers{align-items:flex-start!important}.covers figure{margin:0;text-align:center;flex:1 1 0;min-width:0}.covers figure:has(img[src$="book1.png"]){flex-grow:0.721}.covers figure:has(img[src$="book2.png"]){flex-grow:0.744}.covers figure:has(img[src$="book3.png"]){flex-grow:0.677}.covers figure:has(img[src$="book4.png"]){flex-grow:0.699}.covers figure:has(img[src$="book5.png"]){flex-grow:0.632}.covers img{width:100%!important;height:auto!important;max-width:none!important}</style>
+<section class="next pad">
+<h2>和他一起在岛上的人</h2>
+<div class="strip"><a href="../120/"><img src="../120/img/qbh_hero.jpg" alt="" loading="lazy"><b>千百合</b>以前，她一个人背包上岛。</a>
+<a href="../007/"><img src="../007/img/mjh_pier.jpg" alt="" loading="lazy"><b>马继红</b>她以为自己对外面，已经没什么好奇了。</a>
+<a href="../002/"><img src="../002/img/zn_boat.jpg" alt="" loading="lazy"><b>五星机器猫</b>在岛上，她第一次不怕夜里的海了。</a>
+<a href="../009/"><img src="../009/img/mg_hero.jpg" alt="" loading="lazy"><b>Margaret Liu</b>她叫了一圈朋友，最后自己来了。</a>
+<a href="../008/"><img src="../008/img/yf_hero.jpg" alt="" loading="lazy"><b>焱风</b>走过戛纳的红毯，她更喜欢光着脚，坐在海边。</a>
+<a href="../006/"><img src="../006/img/jrd_hero.jpg" alt="" loading="lazy"><b>金闰迪</b>人生第一次出国，她去的是一座只属于我们的岛。</a></div>
+</section>
+</main>
+<footer class="pad"><a href="../">包下一座岛</a>，菲律宾巴拉望鲜花岛，2026 年 12 月。摄影：木晓。<br>边玩边赚 Play and Prosper</footer>
+
 </body>
 </html>
