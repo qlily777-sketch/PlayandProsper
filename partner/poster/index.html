@@ -31,7 +31,7 @@ small{display:block;font-size:15px;color:#44617f;margin-top:8px}#msg{font-weight
 <script>{
 const $=i=>document.getElementById(i),posters={};let which='a',qr=null,run=0;
 const load=s=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=s});
-const poster=k=>posters[k]??=load(`poster-${k}.jpg`);
+const poster=k=>posters[k]=posters[k]||load(`poster-${k}.jpg`);
 // 在图里找到二维码，只留下码那一块
 const find=img=>{for(const m of[1000,600,400,300,240,800,1600,500,350,200]){const s=Math.min(m>800?3:1,m/Math.max(img.width,img.height)),c=document.createElement('canvas'),G=Math.round(m*.09);c.width=img.width*s+2*G;c.height=img.height*s+2*G;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,G,G,img.width*s,img.height*s);const r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(r){const L=r.location,X=[L.topLeftCorner.x,L.topRightCorner.x,L.bottomLeftCorner.x,L.bottomRightCorner.x],Y=[L.topLeftCorner.y,L.topRightCorner.y,L.bottomLeftCorner.y,L.bottomRightCorner.y],a=Math.min(...X)-G,b=Math.min(...Y)-G,w=Math.max(Math.max(...X)-G-a,Math.max(...Y)-G-b),p=w*.03;return{x:(a-p)/s,y:(b-p)/s,w:(w+2*p)/s}}}return null};
 const draw=async()=>{const n=++run;if(!qr){$('res').src=`poster-${which}.jpg`;return}
@@ -39,7 +39,7 @@ const bg=await poster(which);if(n!==run)return;const c=document.createElement('c
 x.fillStyle='#fff';x.beginPath();x.roundRect?x.roundRect(866,2264,236,236,12):x.rect(866,2264,236,236);x.fill();x.save();x.beginPath();x.rect(874,2272,220,220);x.clip();x.imageSmoothingQuality='high';x.drawImage(qr.img,qr.x,qr.y,qr.w,qr.w,876,2274,216,216);x.restore();
 const who=$('name').value.trim();x.fillStyle='#0b3566';x.fillRect(806,2508,360,106);x.fillStyle='#FFC83D';x.textAlign='center';x.font='800 38px "PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif';x.fillText(who?`扫码找${who}`:'扫码，给自己找个',984,2551,340);x.fillText(who?'给自己找个 AI 合伙人':'AI 合伙人',984,2597,340);
 $('res').src=c.toDataURL('image/jpeg',.92);$('res').alt='你的专属海报';$('tip').textContent='做好了！手机长按图片保存，电脑点右键另存'};
-$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$('msg');m.className='';m.textContent='正在找二维码';const u=URL.createObjectURL(f);try{const img=await load(u),p=find(img);if(!p){m.className='bad';m.textContent='这张图里没找到清楚的二维码，换一张截图试试。';return}qr={img,...p};m.textContent='找到了，已经放上去。发之前，自己先扫一下。';$('up').textContent='换一张';await draw();if(innerWidth<821)$('out').scrollIntoView({behavior:'smooth'})}catch{m.className='bad';m.textContent='这张图打不开，换成截图再试试。'}finally{e.target.value=''}};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$('msg');m.className='';m.textContent='正在找二维码';const u=URL.createObjectURL(f);try{const img=await load(u),p=find(img);if(!p){m.className='bad';m.textContent='这张图里没找到清楚的二维码，换一张截图试试。';return}qr=Object.assign({img},p);m.textContent='找到了，已经放上去。发之前，自己先扫一下。';$('up').textContent='换一张';await draw();if(innerWidth<821)$('out').scrollIntoView({behavior:'smooth'})}catch(e){m.className='bad';m.textContent='这张图打不开，换成截图再试试。'}finally{e.target.value=''}};
 $('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;which=b.dataset.p;for(const k of $('pick').children)k.setAttribute('aria-pressed',k===b);draw()};
 $('name').oninput=()=>draw();
 }
@@ -76,6 +76,6 @@ AI 这么能干，我怎么还这么忙？
 const keep=[...say];let n=0;const t=$('text'),fit=()=>{t.style.height='auto';t.style.height=t.scrollHeight+4+'px'};t.value=keep[0];fit();addEventListener('resize',fit);
 $('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;n=+b.dataset.t;t.value=keep[n];fit();$('said').textContent='';for(const k of $('who').children)k.setAttribute('aria-pressed',k===b)};
 t.oninput=()=>{keep[n]=t.value;fit();$('said').textContent=''};
-$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(t.value)}catch{t.focus();t.select();try{ok=document.execCommand('copy')}catch{ok=false}}
+$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(t.value)}catch(e){t.focus();t.select();try{ok=document.execCommand('copy')}catch(e){ok=false}}
 $('said').textContent=!ok?'没复制上，长按上面的字，自己复制一下。':/【[^】]*】/.test(t.value)?'复制好了。还有【】没换成你的事，发之前记得改。':'复制好了，去朋友圈，配上海报就能发。'};
 }</script></body></html>
