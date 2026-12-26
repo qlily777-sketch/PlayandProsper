@@ -2,346 +2,278 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Margaret Liu · 岛主页 | 边玩边赚</title>
-<meta name="claude:search" content="边玩边赚「包下一座岛」岛主页：纽约 Battery Park Realty 总裁 Margaret Liu，医学出身、在纽约做地产投资和中美企业家平台四十年，讲她从曼哈顿到菲律宾巴拉望鲜花岛的五天和她眼中的纽约。深海蓝杂志式长页面，配岛上照片。也叫岛主页、人物主页、企业家主页。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Margaret Liu | 边玩边赚</title>
+<meta name="description" content="我叫了一圈朋友，没人来。我定了，我还是来了。">
+<meta property="og:title" content="我叫了一圈朋友，没人来。我定了，我还是来了。">
+<meta property="og:description" content="Margaret Liu，包下一座岛">
+<meta property="og:image" content="https://www.playandprosper.com/island/009/img/share.jpg">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081e27);--ink:light-dark(#13262d,#e9f1f2);--mute:light-dark(#5b6c72,#9fb4ba);--sea:#0a4d68;--sea2:#1689a8;--coral:#d8327e;--sun:#ffd65c;--sky:light-dark(#e2f2fc,#0c2f42);--palm:light-dark(#e6f3eb,#0e3226);--pink:light-dark(#fdebf3,#35142a);--leaf:light-dark(#1b7a55,#6cc59a);--white:light-dark(#fbfaf6,#091f29);--line:light-dark(#d6e6e9,#1d4a5c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
-h1,h2,h3,blockquote{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;margin:0}
-h2{font-size:clamp(28px,4.2vw,46px);line-height:1.15;letter-spacing:.01em}
-h3{font-size:clamp(21px,2.4vw,27px);line-height:1.35}
-p{margin:0 0 1em}
-.band{padding:clamp(56px,8vw,120px) max(6vw,18px)}
-.wrap{max-width:1180px;margin:0 auto}
-img{max-width:100%}
-.kicker{font-size:14px;color:var(--leaf);letter-spacing:.06em;font-weight:500}
-.nw{white-space:nowrap}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@font-face{font-family:Kai;src:url(img/kai.woff2) format("woff2");font-display:swap}
+:root{--cloud:#c9d5da;--foam:#d9eef0;--dawn:#8fa9b3;--gold:#d98a25;--day:#0870c4;--rock:#12161c;--pool:#e4f0ee;--ember:#2b1a10;--night:#050d1c;--ink:#10262e}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:17px/1.9 -apple-system,"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--night);overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+.say{font-family:Kai,"Kaiti SC",KaiTi,serif;font-size:19px;line-height:1.95;max-width:25em;text-wrap:pretty}
+.say+.say{margin-top:1.1em}
+.big{font-family:Kai,"Kaiti SC",KaiTi,serif;font-weight:400;font-size:clamp(28px,7.6vw,52px);line-height:1.5;text-wrap:balance}
+.pad{padding:clamp(56px,14vw,130px) max(24px,calc(50vw - 560px))}
+:focus-visible{outline:3px solid #ffd65c;outline-offset:4px}
+
+/* 开场：天空就是写字的地方 */
+.hero{position:relative;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;color:#fff;background:#0b6fb4}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%}
+.hero img{object-fit:cover;object-position:34% 100%}
+.hero .sky{position:absolute;inset:0 0 auto;padding:calc(20px + env(safe-area-inset-top)) 24px 90px}
+.hero .who{font-size:15px;line-height:1.7}
+.hero h1{margin-top:clamp(20px,5svh,48px)}
+@media(min-width:800px){.hero img{object-position:60% 40%}.hero .sky{padding:48px max(48px,calc(50vw - 560px));width:100%;background:linear-gradient(90deg,rgba(4,38,62,.72),rgba(4,38,62,0) 62%);inset:0}.hero{background:#0a7fc8}.hero picture{left:auto;right:0;width:54%}.hero img{object-position:40% 82%}.hero .sky{background:none!important;width:48%!important}.hero h1{max-width:9em;font-size:min(46px,3.5vw);margin:auto 0}@media(min-width:800px){.wide img{max-height:92svh;object-fit:cover;object-position:50% 45%}}.hero .sky{display:flex;flex-direction:column}}
+
+.go{background:linear-gradient(var(--cloud) 70%,var(--foam))}
+.go .shot{position:relative}
+.go .shot img{aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.arrive{background:linear-gradient(var(--foam) 65%,var(--dawn))}
+.pair{display:grid;gap:36px}
+@media(min-width:800px){.pair{grid-template-columns:1fr 1fr;gap:72px;align-items:center}.go .shot img{aspect-ratio:3/4}}
+.full{margin:0 calc(-1*max(24px,calc(50vw - 560px)))}
+@media(min-width:800px){.pair .full{margin:0}}
+
+details.aside{margin-top:32px;border-top:1px solid rgba(16,38,46,.28);border-bottom:1px solid rgba(16,38,46,.28)}
+summary{cursor:pointer;list-style:none;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";font-weight:400;font-size:20px}
+details[open]>summary::after{content:"－"}
+details .in{padding:4px 0 24px}
+
+.over{position:relative;color:#fff;overflow:hidden}
+.over>img{height:100svh;min-height:600px;max-height:1200px;object-fit:cover}
+.over .cap{position:absolute;left:0;right:0;padding:0 max(24px,calc(50vw - 560px))}
+.dawn .cap{top:clamp(40px,9svh,100px)}
+.dawn>img{object-position:44% 60%}
+.dawn::before,.peak::before{content:"";position:absolute;inset:0;pointer-events:none}
+.dawn::before{background:linear-gradient(rgba(20,52,66,.62),rgba(20,52,66,0) 34%)}
+.peak::before{background:linear-gradient(0deg,rgba(8,12,18,.82),rgba(8,12,18,0) 46%)}
+.dawn2{background:linear-gradient(#456a79,#27424f);color:#fff}
+.sun{background:#d98a25}
+.over.sun>img{height:66svh;min-height:460px;object-position:19% 50%}
+.sun+.after{background:linear-gradient(#1c1408,#0a2f52);color:#fff}
+.peak>img{object-position:50% 0}
+.over .cap{z-index:1}
+@media(max-width:799px){.arrive,.dawn2,.pool{padding-top:0}}
+.peak .cap{bottom:clamp(40px,8svh,90px)}
+.by{display:block;margin-top:14px;font-size:15px;font-style:normal;opacity:.85}
+.by a{display:inline-block;padding:10px 0;text-underline-offset:5px;text-decoration-thickness:1px}.by a:hover{text-decoration-thickness:2px}.know .by a{color:#0870a8}
+.pool{background:var(--pool)}
+.tide{display:grid;grid-template-columns:3fr 2fr;gap:6px}
+.tide img{height:100%;object-fit:cover;aspect-ratio:3/4}
+.table{background:#0c0806;color:#fff}
+.table>img{max-height:1100px;object-fit:cover;object-position:50% 60%}
+@media(min-width:800px){.table>img{height:86svh}.over.sun>img{height:92svh;object-position:50% 40%}.over>img{object-position:50% 38%}.tide img{max-height:80svh}}
+.table .pad{background:linear-gradient(#0c0806,var(--night))}
+
+/* 夜：她说拍不出来，所以这里没有照片 */
+.stars{position:relative;background:var(--night);color:#eaf0f7}
+.stars canvas{position:absolute;inset:0;width:100%;height:100%}
+.stars>div{position:relative}
+.stars .quiet{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.again{padding-top:0;padding-bottom:clamp(90px,24vw,180px)}
+.again .big{margin-bottom:28px}
+.again p.d{max-width:26em;color:#b9c7d8}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;margin-top:28px;border-radius:4px;background:#ffd65c;color:#10262e;font-weight:600;text-decoration:none;font-size:17px}
+.btn:hover{background:#fff}
+.alt{display:block;margin-top:20px;color:#b9c7d8;text-underline-offset:5px;min-height:44px}
+
+.know{background:#eef4f5}
+.folds{margin:40px 0 52px}.folds p{max-width:36em}.folds p+p{margin-top:1em}.in{animation:o .35s ease-out}@keyframes o{from{opacity:0;transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.in{animation:none}}h3{font-size:19px;line-height:1.5;margin-bottom:14px}
+.sea{background:var(--pool);padding-top:0}
+.cols{display:grid;gap:24px;margin:52px 0 40px}.cols p{max-width:34em}.cols p+p{margin-top:1em}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr;gap:72px}}
+.covers{display:flex;gap:10px;align-items:flex-start;max-width:480px;margin-bottom:24px}.covers img{min-width:0;width:0;height:auto}
+.know h2{font-size:24px;line-height:1.5;margin-bottom:6px}
+.know .meta{color:#4d636b}
+.quotes{margin:36px 0;display:grid;gap:26px}
+@media(min-width:800px){.quotes{grid-template-columns:1.3fr 1fr 1fr;gap:48px}}
+.know details{border-color:#bccdd2}
+.know details.aside{margin-top:-1px}
+.know li{margin:0 0 12px}
+.know ul{padding:0;list-style:none}
+.know video{object-fit:cover;display:block;width:min(340px,100%);aspect-ratio:9/16;background:#000;border-radius:4px}
+
+.next{background:#eef4f5;padding-top:0;padding-bottom:48px}
+.next h2{font-size:20px;margin-bottom:18px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(24px,calc(50vw - 560px)));padding:0 max(24px,calc(50vw - 560px)) 12px}
+.strip a{flex:0 0 min(64vw,240px);scroll-snap-align:center;text-decoration:none;font-size:16px;line-height:1.65}
+.strip img{aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;margin-bottom:12px}
+.strip b{display:block;font-size:15px}
+footer{background:#eef4f5;color:#4d636b;font-size:14px;padding-top:0}
+
+/* 平板和电脑：左字右图；手机：字写在天空里 */
+@media(min-width:600px){
+.pad{padding-left:max(48px,calc(50vw - 600px));padding-right:max(48px,calc(50vw - 600px))}
+.full,.strip{margin-left:calc(-1*max(48px,calc(50vw - 600px)));margin-right:calc(-1*max(48px,calc(50vw - 600px)))}
+.strip{padding-left:max(48px,calc(50vw - 600px));padding-right:max(48px,calc(50vw - 600px))}
+.over .cap{padding-left:max(48px,calc(50vw - 600px));padding-right:max(48px,calc(50vw - 600px))}
+.hero picture{left:auto;right:0;width:54%}.hero img{object-position:40% 82%}
+.hero .sky{inset:0;width:46%!important;padding:48px 20px 48px max(48px,calc(50vw - 600px));background:none!important;display:flex;flex-direction:column}
+.hero h1{margin:auto 0;max-width:9em;font-size:clamp(26px,3.5vw,50px)}
+.pool{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(56px,8vw,110px)}
+.pool .tide{margin:0}.pool .say{margin:0!important}
+}
+@media(min-width:800px){
+.pair .full{margin:0}
+.say{font-size:clamp(20px,1.55vw,23px)}
+.after,.sea{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(40px,6vw,96px);align-items:center}
+.after .big,.sea .say{margin:0!important}
+.table .say{max-width:none;width:min(30em,100%);margin:0 auto}
+.dawn2>.say{max-width:none}
+}
+
+/* 各页共用 */
+.k{display:inline-block}
+.big,h1,h2{word-break:auto-phrase}
+@media(max-width:599px){.hero .sky{background:linear-gradient(rgba(6,22,38,.6),rgba(6,22,38,.32) 55%,rgba(6,22,38,0));padding-bottom:120px}}
+.sec{color:var(--fg)}
+.sec h2.big+*{margin-top:28px}.sec .big+.say,.sec .say+.big,.sec .say+figure,.sec figure+.say,.sec .big+figure{margin-top:28px}
+.wideimg{display:block}.wideimg img{width:100%}
+.col{max-width:25em}.col.say{max-width:25em}
+.sec details.aside{border-color:color-mix(in srgb,currentColor 32%,transparent)}
+.sec details.aside+details.aside{margin-top:-1px}
+.tag{font-size:15px;opacity:.75;margin-bottom:14px}
+figure{margin:0}figcaption{font-size:14px;line-height:1.6;margin-top:10px;opacity:.75}
+.full figcaption{padding:0 24px}
+.bottom .cap{bottom:clamp(40px,8svh,90px);z-index:1}.top_ .cap{top:clamp(40px,9svh,100px);z-index:1}
+.over::before{content:"";position:absolute;inset:0;pointer-events:none}
+.bottom::before{background:linear-gradient(0deg,rgba(6,12,20,.8),rgba(6,12,20,0) 50%)}
+.top_::before{background:linear-gradient(rgba(6,20,32,.66),rgba(6,20,32,0) 42%)}
+.album{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:4px}
+.album img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.album .w{grid-column:1/-1}.album .w img{aspect-ratio:3/2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.two img{height:100%;object-fit:cover;aspect-ratio:4/5}
+.fact b{font-weight:600;display:block}.know ul.fact li{max-width:36em}
+.qr{width:150px;height:150px;background:#fff;padding:8px;border-radius:4px;margin-top:18px}
+@media(min-width:600px){.album{grid-template-columns:repeat(3,1fr)}.album .w{grid-column:span 2}.album .w img{aspect-ratio:auto;height:100%}.full figcaption{padding:0}
+.rev>:first-child{order:2}}
+@media(min-width:800px){.pair{gap:clamp(48px,6vw,96px)}.know .say{font-size:19px}.land .full img{max-height:80svh}}
+@media(max-width:799px){.pair .full{margin-left:-24px;margin-right:-24px}}
+@media(min-width:600px) and (max-width:799px){.pair .full{margin-left:-48px;margin-right:-48px}}
+
+/* Margaret Liu */
+.hero{background:#1f4a56}.hero img{object-position:50% 100%}@media(min-width:600px){.hero img{object-position:50% 70%}}
+@media(max-width:599px){.hero picture{top:auto;bottom:0;height:80%;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}}
+.hrs{font-family:Kai,serif;font-size:30px;line-height:1}.hrs b{font-weight:400;font-size:min(48vw,340px);letter-spacing:-.03em;line-height:.9;margin-right:.05em}.hrs+.say{margin-top:36px}.c img{max-width:560px;margin-top:20px}.flush{padding-top:0!important;padding-bottom:0!important}.nt{padding-top:0!important}
+.ag .d,.ag .alt{color:#d3cdc8}.ag .d{max-width:26em}
 </style>
 </head>
 <body>
 
-<style>
-.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(6vw,18px);background:color-mix(in srgb,var(--white) 90%,transparent);backdrop-filter:blur(8px);font-size:14px;border-bottom:1px solid var(--line)}
-.top b{font-family:"Noto Serif SC",serif;font-size:16px;letter-spacing:.04em}
-.top a{color:var(--ink);text-decoration:none;opacity:.8}.top a:hover{opacity:1}
-.hero{background:var(--sea);color:#e9f1f2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:min(82vh,760px)}
-.hero .txt{padding:clamp(40px,6vw,96px) max(6vw,18px);display:flex;flex-direction:column;justify-content:center;gap:22px}
-.hero .kicker{color:var(--sun)}
-.hero h1{font-size:clamp(44px,6.6vw,88px);line-height:1;font-weight:900;letter-spacing:.02em;color:#fff}
-.hero .title{font-size:clamp(17px,1.7vw,20px);color:#fff;font-weight:500;letter-spacing:.02em}
-.hero .lead{font-family:"Noto Serif SC",serif;font-size:clamp(21px,2.4vw,30px);line-height:1.45;font-weight:500;max-width:16em;color:#e9f1f2}
-.roles{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
-.roles li{font-size:14px;color:#e9f1f2;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 14px;line-height:1.6}
-.motto{border-left:3px solid var(--sun);padding-left:16px;font-family:"Noto Serif SC",serif;font-size:18px;line-height:1.7;color:#fff}
-.motto small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:13px;color:#a9c6cf;margin-top:4px}
-.go{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:99px;background:#fff;color:var(--sea);text-decoration:none;font-size:15px;font-weight:500}.go:hover{background:var(--sun)}
-.art{position:relative;overflow:hidden;min-height:460px}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block}
-@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:0}.art{height:120vw;max-height:640px;min-height:0}}
-</style>
-<nav class="top" aria-label="页面导航">
-  <b>边玩边赚 · 包下一座岛</b>
-  <a href="#island">她的岛上五天 ↓</a>
-</nav>
 <header class="hero">
-  <div class="txt">
-    <div class="kicker">岛主 · 包下一座岛 · 2026 年 12 月</div>
-    <div>
-      <h1>Margaret Liu</h1>
-      <div class="title" style="margin-top:14px">Battery Park Realty 总裁 · 纽约</div>
-    </div>
-    <p class="lead">年底，好几个合同等着签。她没有等，转了几次飞机，花了 25 个小时，来到这座岛。</p>
-    <ul class="roles">
-      <li>纽约商业与住宅地产</li><li>中美企业家平台</li><li>医学博士后背景</li><li>国际养生中心筹建</li>
-    </ul>
-    <div class="motto">先把自己活明白了，活得阳光。<small>她的人生体验</small></div>
-    <a class="go" href="#island">读她的岛上五天 ↓</a>
+  <picture><img src="img/n438.jpg" alt="清晨，Margaret Liu 盘腿坐在鲜花岛的礁石上，双手摊开，身后是海和栈桥" width="1300" height="1950"></picture>
+  <div class="sky">
+    <p class="who">Margaret Liu，Battery Park Realty 总裁，在纽约四十年。</p>
+    <h1 class="big">我叫了一圈朋友，<br>没人来。<br>我定了，<br>我还是来了。</h1>
   </div>
-  <div class="art"><img src="img/mg_hero2.jpg" alt="Margaret Liu 穿白色长裙、戴墨镜和蓝色珠串，站在一座茅草顶的玻璃建筑前"></div>
 </header>
+<main>
 
-<style>
-.stats{background:var(--white);border-bottom:1px solid var(--line);padding:clamp(28px,4vw,48px) max(6vw,18px)}
-.stats .t{font-size:14px;color:var(--mute);margin-bottom:16px}
-.stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
-.stats b{display:block;font-family:"Noto Serif SC",serif;font-size:clamp(28px,3.4vw,42px);line-height:1.1;color:light-dark(#0a4d68,#fff)}
-.stats span{font-size:15px;color:var(--mute)}
-@media(max-width:700px){.stats ul{grid-template-columns:1fr 1fr}}
-</style>
-<section class="stats" aria-label="岛之外，她已经走过很远的路">
-  <div class="wrap">
-    <div class="t">岛之外，她已经走过很远的路</div>
-    <ul>
-      <li><b>40 年</b><span>在纽约，扶持中美企业家</span></li>
-      <li><b>第一</b><span>炮台公园小区新楼盘销售</span></li>
-      <li><b>5 年</b><span>管理纽约律师楼</span></li>
-      <li><b>医学出身</b><span>眼科医生、西奈山医学中心博士后</span></li>
-    </ul>
-  </div>
+<section class="sec pad " style="background:linear-gradient(#0b1016,#151d28);--fg:#e8edf2">
+<h2 class="big">以前可能会，<br>现在不会了</h2><p class="say">年底了，我的助理、经理、团队，有的都不在，事情都在我一个人身上，还有好几个合同要签。客户问我：你可不可以等我签完才走？我说，我以前可能会，现在不会了。现在我承诺的事情，我就去做。</p>
+<p class="say">结果我在沙滩上的时候，合同签得更快。</p><p class="say">这次是很短的时间决定的。千百合是我修行路上一起走过来的同学，继红老师，我们也一起上过课。</p>
 </section>
 
-<style>
-.grp{padding:clamp(48px,7vw,104px) max(6vw,18px)}
-.gh{margin-bottom:clamp(20px,3vw,36px)}.gh .kicker{margin-bottom:8px}.gh h2{max-width:18em}
-.g-sky{background:var(--sky)}.g-white{background:var(--white)}
-.g-sea{background:var(--sea);color:#e9f1f2}.g-sea .kicker,.g-sea .ch .when{color:var(--sun)}.g-sea h2,.g-sea h3{color:#fff}.g-sea p{color:#d3e2e5}
-.ch{display:grid;grid-template-columns:9em minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:clamp(24px,3.5vw,40px) 0;border-top:1px solid var(--line)}
-.g-sea .ch{border-top-color:rgba(255,255,255,.16)}
-.ch .when{font-size:14px;color:var(--leaf);padding-top:6px;font-weight:500}
-.ch h3{margin-bottom:14px}.ch p{max-width:40em}
-.pull{font-family:"Noto Serif SC",serif;font-size:clamp(24px,3.2vw,36px);line-height:1.45;margin:24px 0 6px;padding-left:22px;border-left:3px solid var(--coral);max-width:22em}
-.g-sea .pull{color:#fff;border-left-color:var(--sun)}
-.pic{margin:22px 0 0;max-width:720px}.pic img{display:block;width:100%;height:auto;max-height:540px;object-fit:cover;border-radius:6px}
-.pic.tall{max-width:400px}.pic.tall img{max-height:none}
-.pic figcaption{font-size:13px;color:var(--mute);margin-top:8px}.g-sea .pic figcaption{color:#a9c6cf}
-@media(max-width:700px){.ch{grid-template-columns:1fr;gap:6px}}
-</style>
-<section class="grp g-sky" id="island">
-  <div class="wrap">
-    <div class="gh"><div class="kicker">出发前</div><h2>以前可能会，<br>现在不会了</h2></div>
-    <article class="ch">
-      <div class="when">年底</div>
-      <div>
-        <h3>好几个合同要签</h3>
-        <p>年底了，我的助理、经理、团队，有的都不在，事情都在我一个人身上，还有好几个合同要签。客户问我：你可不可以等我签完才走？我说，我以前可能会，现在不会了。现在我承诺的事情，我就去做。</p>
-        <p>结果我在沙滩上的时候，合同签得更快。</p>
-      </div>
-    </article>
-    <article class="ch">
-      <div class="when">决定</div>
-      <div>
-        <h3>「本来是不可能的，变成了可能」</h3>
-        <p>这次是很短的时间决定的。千百合是我修行路上一起走过来的同学，继红老师，我们也一起上过课。</p>
-        <blockquote class="pull">我叫了一圈朋友，没人来。<br>我定了，我还是来了。</blockquote>
-        <p style="margin-top:20px">从纽约出发，转了几次飞机，花了 25 个小时，到了菲律宾的这座小岛。</p>
-      </div>
-    </article>
-  </div>
+<section class="sec pad hr" style="background:linear-gradient(#151d28,#1f6d80);--fg:#fff">
+<p class="hrs"><b>25</b> 个小时</p><p class="say">从纽约出发，转了几次飞机，花了 25 个小时，到了菲律宾的这座小岛。</p>
 </section>
 
-<section class="grp g-sea">
-  <div class="wrap">
-    <div class="gh"><div class="kicker">岛上</div><h2>走过无数片沙滩，<br>很少这么平静</h2></div>
-    <article class="ch">
-      <div class="when">这座岛</div>
-      <div>
-        <p>这个小岛不光是鲜花美景，它有一种很平静的气场。早上可以是万里无云，云在天上飘着，微风习习。岛上的工作人员每一个都那么和善，不光带来美食和风景，还非常 peaceful。</p>
-        <p>每一个景其实都很优雅。一块很特别的石头，下面种的这棵树，这个搭配。用心去体验景，都会得到不同的加持。</p>
-        <blockquote class="pull">人的平静心，需要有环境支持。</blockquote>
-        <figure class="pic"><img src="img/mg_dusk.jpg" alt="黄昏，Margaret 穿蓝色印花外搭站在海边，身后是海和远山" loading="lazy" style="object-position:62% center"><figcaption>鲜花岛的黄昏</figcaption></figure>
-      </div>
-    </article>
-    <article class="ch">
-      <div class="when">一路的探讨</div>
-      <div>
-        <p>这一路，我一直在跟千百合探讨：边玩边赚是一个很新的主题，怎么把它做好，怎么启动更大的企业平台。不光是要去玩，要玩得有意义，活得有意义，在玩当中找出自己的火花，找出重启的生命力。</p>
-        <p>大家不同的背景、不同的性格走到一起，有摄影师，有 AI 的专家、市场的专家，都有一种生命的火花，在相互加持。整个团队，让我感觉像家人。</p>
-        <figure class="pic tall"><img src="img/mg_night.jpg" alt="夜里，Margaret 披着花披肩坐在桌边，拿着话筒分享" loading="lazy"><figcaption>结营夜，她和大家分享</figcaption></figure>
-      </div>
-    </article>
-  </div>
+<section class="over bottom ">
+<img src="img/mg_dusk.jpg" alt="黄昏，Margaret 穿蓝色印花外搭站在海边，身后是海和远山" width="1600" height="900" style="object-position:68% 50%" loading="lazy">
+<div class="cap"><p class="big">走过无数片沙滩，<br>很少这么平静</p></div>
 </section>
 
-<style>
-.feature{background:var(--white);color:var(--ink);padding:clamp(56px,9vw,128px) max(6vw,18px);text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.feature blockquote{font-size:clamp(26px,4vw,46px);line-height:1.45;max-width:18em;margin:0 auto;color:light-dark(#0a4d68,#fff)}
-.feature cite{display:block;margin-top:22px;font-style:normal;color:var(--coral);font-size:15px}
-</style>
-<section class="feature" aria-label="她说的一句话">
-  <blockquote>把自己贡献给这个社会，<br>变成这个社会的一部分，<br>这个社会才会接纳你。</blockquote>
-  <cite>Margaret Liu · 谈中国企业家在纽约</cite>
+<section class="sec pad " style="background:#eef3f1;--fg:#10262e">
+<div class="pair">
+<div><p class="say">这个小岛不光是鲜花美景，它有一种很平静的气场。早上可以是万里无云，云在天上飘着，微风习习。岛上的工作人员每一个都那么和善，不光带来美食和风景，还非常 peaceful。</p>
+<p class="say">每一个景其实都很优雅。一块很特别的石头，下面种的这棵树，这个搭配。用心去体验景，都会得到不同的加持。</p></div>
+<div><figure class="full"><img src="img/n425.jpg" alt="清晨的阳光里，Margaret 站在海边，双手合十" width="2000" height="1125" loading="lazy"></figure></div>
+</div>
 </section>
 
-<section class="grp g-white">
-  <div class="wrap">
-    <div class="gh"><div class="kicker">这五天，和接下来</div><h2>先把自己活对了，<br>再把能量带出去</h2></div>
-    <article class="ch">
-      <div class="when">这五天</div>
-      <div>
-        <p>现在我不再去追什么赢跟不赢。跟自己较劲也好，跟别人较劲也好，都没必要。</p>
-        <blockquote class="pull">能够放下多少，就是你的最大福报。</blockquote>
-        <p style="margin-top:18px">来了以后觉得非常值得，也许重启了我生命的另外一个旅程。</p>
-        <figure class="pic"><img src="img/mg_sunset.jpg" alt="日落时分，Margaret 穿白色长裙站在海滩上，远处太阳正落进海里" loading="lazy"><figcaption>离岛后，爱妮岛的日落</figcaption></figure>
-      </div>
-    </article>
-    <article class="ch">
-      <div class="when">离岛以后</div>
-      <div>
-        <p>离岛以后，我去上海，想启动一个国际养生中心的平台。我自己本来是学医的，又在地产投资里走了几十年，引领中国企业家在美国投资，很了解中国企业家的需求。</p>
-        <p>先把自己的能量弄正了，才可以跟大家活出更好的未来，把这份能量带到中国和美国，去做一些贡献。</p>
-        <figure class="pic"><img src="img/mg_balcony.jpg" alt="Margaret 穿米白色外套，倚着阳台栏杆眺望爱妮岛的海湾，海上停满了船" loading="lazy"><figcaption>爱妮岛的海湾</figcaption></figure>
-      </div>
-    </article>
-  </div>
+<section class="over bottom ">
+<img src="img/n427.jpg" alt="Margaret 迎着清晨的阳光张开双臂，身后是礁石和海" width="2000" height="851" style="object-position:78% 50%" loading="lazy">
+<div class="cap"><p class="big"><span class="k">人的平静心，</span><span class="k">需要有环境支持。</span></p></div>
 </section>
 
-<style>
-.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;max-width:720px}.tg figure{margin:0}.tg img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}.tg figcaption{font-size:13px;color:#a9c6cf;margin-top:6px}
-@media(max-width:600px){.tg{grid-template-columns:1fr}}
-.film{background:var(--sea);color:#fff;padding:clamp(48px,7vw,104px) max(6vw,18px);text-align:center}
-.film .kicker{color:var(--sun)}
-.film h2{margin:8px 0 10px;color:#fff}
-.film p.sub{margin:0 auto clamp(20px,3vw,32px);max-width:32em;opacity:.82}
-.film video{display:block;margin:0 auto;width:min(380px,100%);aspect-ratio:9/16;background:#000;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-</style>
-<section class="grp g-sea" id="turtle">
-  <div class="wrap">
-    <div class="gh"><div class="kicker">她在意的事</div><h2>一只小海龟，<br>和一代年轻人</h2></div>
-    <article class="ch">
-      <div class="when">12 月 9 日</div>
-      <div>
-        <h3>「这不仅仅是钱的问题」</h3>
-        <p>这一天，海龟女神 Sylvia 来到鲜花岛，讲她在爱妮岛做了十年的海龟保育。Margaret 听完说：</p>
-        <p>「这次非常打动我的一件事，是你救了海龟。你可以扎根在这个小岛上，再走向世界。这不仅仅是钱的问题，是一个人可以扎根在这样一个国家。」</p>
-      </div>
-    </article>
-    <article class="ch">
-      <div class="when">年轻一代</div>
-      <div>
-        <h3>给二代一个平台</h3>
-        <p>在纽约这些年，她帮过很多二代走出国门、投资世界。她知道这些孩子不好教，也知道他们大多喜欢动物，都想做一点自己觉得是贡献、是付出的事。</p>
-        <blockquote class="pull">一个二代需要有一个平台。</blockquote>
-        <p style="margin-top:18px">「年轻人都很单纯，不管是不是二代，天性里都有对动物的爱。给他们一件可以去做的事，让他们在里面成长。」</p>
-        <p>她当场就说，可以启动成千上百个二代年轻人和他们的父母一起参与：「把这件事当做一个慈善，同时也是一个对大自然的回归。」</p>
-      </div>
-    </article>
-    <article class="ch">
-      <div class="when">12 月 13 日</div>
-      <div>
-        <h3>去了海龟保育中心</h3>
-        <p>离开鲜花岛后，她和岛主们来到爱妮岛 Nacpan 海龟保育中心。十年里，这里已经野放了七万六千多只小海龟。</p>
-        <div class="tg">
-          <figure><img src="img/mg_turtle.jpg" alt="Margaret 穿白色长裙，站在 Nacpan 海龟保育中心的茅草顶建筑前" loading="lazy"><figcaption>Nacpan 海龟保育中心</figcaption></figure>
-          <figure><img src="img/mg_palm.jpg" alt="Margaret 穿白色长裙站在棕榈树旁的海滩上，张开手臂" loading="lazy"><figcaption>Nacpan 海滩</figcaption></figure>
-        </div>
-      </div>
-    </article>
-  </div>
+<section class="sec pad " style="background:#eef3f1;--fg:#10262e">
+<div class="pair">
+<div><figure class="full"><img src="img/n586.jpg" alt="Margaret 戴着草帽，笑着从船上走下来，踩进浅浅的海水里" width="2000" height="1333" loading="lazy"></figure></div>
+<div><p class="say">大家不同的背景、不同的性格走到一起，有摄影师，有 AI 的专家、市场的专家，都有一种生命的火花，在相互加持。整个团队，让我感觉像家人。</p>
+<p class="say">这一路，我一直在跟千百合探讨：边玩边赚是一个很新的主题，怎么把它做好，怎么启动更大的企业平台。不光是要去玩，要玩得有意义，活得有意义，在玩当中找出自己的火花，找出重启的生命力。</p></div>
+</div>
 </section>
 
-<section class="film" aria-label="岛主短片">
-  <div class="wrap">
-    <div class="kicker">岛主短片 · 60 秒</div>
-    <h2>Margaret Liu的鲜花岛</h2>
-    <p class="sub">她自己的声音，讲她是谁，讲这座岛。</p>
-    <video src="film.mp4" poster="film.jpg" controls playsinline preload="none"></video>
-  </div>
+<section class="sec pad nt" style="background:#eef3f1;--fg:#10262e">
+<div class="pair">
+<div><p class="say">现在我不再去追什么赢跟不赢。跟自己较劲也好，跟别人较劲也好，都没必要。</p><p class="big"><span class="k">能够放下多少，</span><span class="k">就是你的最大福报。</span></p></div>
+<div><figure class="full"><img src="img/n578.jpg" alt="跳岛的船上，Margaret 躺在船边的网上，笑着晒太阳" width="2000" height="1333" loading="lazy"></figure></div>
+</div>
 </section>
 
-<style>
-.peers{background:var(--pink)}.peers h2{margin:8px 0 clamp(32px,5vw,56px)}
-.qs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
-.qs figure{margin:0;border-top:2px solid var(--coral);padding-top:20px}
-.qs blockquote{font-size:clamp(19px,2vw,23px);line-height:1.6;font-weight:500}
-.qs cite{display:block;font-style:normal;font-family:"Noto Sans SC",sans-serif;font-size:15px;margin-top:14px;font-weight:700;color:var(--coral)}
-@media(max-width:820px){.qs{grid-template-columns:1fr}}
-</style>
-<section class="band peers">
-  <div class="wrap">
-    <div class="kicker">同岛的人</div>
-    <h2>同岛的人，这样说她</h2>
-    <div class="qs">
-      <figure><blockquote>她是华尔街叱咤风云的地产企业家。她永远都不吝指教，有人提到一个问题，她马上就能给到商业方面的指点。她是不藏私的。</blockquote><cite>焱风</cite></figure>
-      <figure><blockquote>她恨不得把这一生宝贵的商业智慧灌溉给每个人。听不懂，再讲一遍；到处给我们搭台牵线。</blockquote><cite>马继红</cite></figure>
-    </div>
-  </div>
+<section class="over bottom ">
+<img src="img/mg_palm.jpg" alt="Margaret 穿白色长裙站在棕榈树旁的海滩上，张开手臂" width="1600" height="1067" style="object-position:62% 50%" loading="lazy">
+<div class="cap"><p class="big">一只小海龟，<br>和一代年轻人</p></div>
 </section>
 
-<style>
-.who{background:var(--white)}.who h2{margin:8px 0 clamp(28px,4vw,44px)}
-.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
-.tri p{font-size:16px}.tri .k{font-size:14px;font-weight:500;margin-bottom:8px;color:var(--coral)}.tri .g .k{color:var(--leaf)}
-.tri ul{list-style:none;margin:0;padding:0}.tri li{border-top:3px solid var(--leaf);padding:12px 0 14px;font-size:16px}.tri li b{display:block;font-family:"Noto Serif SC",serif;font-size:18px}
-.ny{margin-top:clamp(40px,6vw,72px);padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--line);max-width:46em}.ny .k{font-size:14px;font-weight:500;color:var(--coral);margin-bottom:12px}.ny blockquote{font-size:clamp(20px,2.2vw,26px);line-height:1.55;color:light-dark(#0a4d68,#fff);margin:0 0 14px}.ny p{font-size:16px;margin:0}
-@media(max-width:900px){.tri{grid-template-columns:1fr}}
-</style>
-<section class="band who">
-  <div class="wrap">
-    <div class="kicker">岛之外的她</div>
-    <h2>从眼科医生，<br>到华尔街后花园的地产人</h2>
-    <div class="tri">
-      <div>
-        <div class="k">她是谁</div>
-        <p>上海第二医学院毕业，做过眼科医生。到纽约后，在西奈山医学中心做了两年肝癌研究的博士后。</p>
-        <p>后来她管理律师楼五年，接触医学法律和市场，由此走进投资，从零开始做地产。在纽约，至今四十年。</p>
-      </div>
-      <div>
-        <div class="k">她的专业</div>
-        <p>Battery Park Realty 总裁。业务覆盖办公楼、地产开发、酒店、住宅和商住混合项目，以及高级公寓与豪宅的投资或自用。</p>
-        <blockquote class="pull" style="font-size:22px;margin-top:12px">当你舍得给，你一定会得到。</blockquote>
-      </div>
-      <div class="g">
-        <div class="k">她在做什么</div>
-        <ul>
-          <li><b>炮台公园的地产公司</b>在华尔街的后花园创办，曾做到小区新楼盘的第一销售。</li>
-          <li><b>中美企业家的平台</b>几十年扶持中国企业家走进纽约的主流平台，也帮很多中国孩子找到实习和工作机会。</li>
-          <li><b>国际养生中心</b>想把东方和西方最好的养生与身心灵资源组合在一起。</li>
-        </ul>
-      </div>
-    </div>
-    <div class="ny">
-      <div class="k">她眼中的纽约</div>
-      <blockquote>纽约是世界之最的都市，它包容世界，用世界的资产、世界的精英组成。</blockquote>
-      <p>她见过太多来纽约上个市就走的企业家，也见过另一种人：在这里住下来，在华尔街开了办公室，真正进去了，就开花结果，成了这个社会的一部分。</p>
-    </div>
-    </div>
-  </div>
+<section class="sec pad " style="background:#fff7e8;--fg:#10262e">
+<div class="pair">
+<div><p>这一天，海龟女神 Sylvia 来到鲜花岛，讲她在爱妮岛做了十年的海龟保育。Margaret 听完说：</p>
+<p>「这次非常打动我的一件事，是你救了海龟。你可以扎根在这个小岛上，再走向世界。这不仅仅是钱的问题，是一个人可以扎根在这样一个国家。」</p><div style="margin-top:24px"><details class="aside"><summary>给二代一个平台</summary><div class="in"><p>在纽约这些年，她帮过很多二代走出国门、投资世界。她知道这些孩子不好教，也知道他们大多喜欢动物，都想做一点自己觉得是贡献、是付出的事。</p>
+<p>一个二代需要有一个平台。</p>
+<p>「年轻人都很单纯，不管是不是二代，天性里都有对动物的爱。给他们一件可以去做的事，让他们在里面成长。」</p>
+<p>她当场就说，可以启动成千上百个二代年轻人和他们的父母一起参与：「把这件事当做一个慈善，同时也是一个对大自然的回归。」</p></div></details></div></div>
+<div><figure class="full"><img src="img/n651.jpg" alt="Margaret 在海龟保育中心，把写了祝福的小海龟卡片贴上墙" width="2000" height="1333" loading="lazy"></figure><div style="margin-top:24px"><p>离开鲜花岛后，她和岛主们来到爱妮岛 Nacpan 海龟保育中心。十年里，这里已经野放了七万六千多只小海龟。</p></div></div>
+</div>
 </section>
 
-<style>
-.end{background:var(--sea);color:#e9f1f2}
-.end .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
-.end h2{color:#fff;margin:8px 0 18px}.end p{color:#b9cfd3}
-.contact{border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:24px}.contact .t{font-size:14px;color:var(--sun);margin-bottom:8px}
-.links{display:flex;flex-direction:column;gap:12px;margin-top:22px}
-.links a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding:10px 0;display:flex;justify-content:space-between;min-height:44px;align-items:center}.links a:hover{border-color:var(--coral)}
-.end .wrap.foot{display:block;font-size:13px;color:#7f9ea6;margin-top:clamp(40px,6vw,72px);padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
-@media(max-width:820px){.end .wrap{grid-template-columns:1fr}}
-</style>
-<style>
-.back{background:var(--pink,#fdebf3);color:var(--ink);text-align:center;padding:clamp(48px,7vw,88px) max(6vw,18px)}
-.back .in{max-width:640px;margin:0 auto}
-.back .who1{font-size:16px;color:var(--mute);margin:0 0 12px}
-.back h2{font-size:clamp(25px,3.6vw,38px);line-height:1.35;margin:0 0 12px}
-.back p{font-size:16px}
-.back .say{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:99px;background:#0a4d68;color:#fff;text-decoration:none;font-size:16px;margin-top:8px}
-.back .say:hover{background:#1689a8}
-</style>
-<section class="back" aria-label="2028 年 3 月，再回鲜花岛">
-  <div class="in">
-    <p class="who1">她叫了一圈朋友，最后自己来了。</p>
-    <h2>2028 年 3 月，<br>我们再回鲜花岛</h2>
-    <p>现在不报名，也不用做决定。想知道消息，留个称呼就好。</p>
-    <a class="say" href="../2028/?from=009">看看 2028 →</a>
-  </div>
+<section class="over bottom ">
+<img src="img/mg_sunset.jpg" alt="日落时分，Margaret 穿白色长裙站在海滩上，远处太阳正落进海里" width="1600" height="1066" style="object-position:38% 50%" loading="lazy">
+<div class="cap"><p class="big"><span class="k">来了以后觉得非常值得，</span><span class="k">也许重启了我生命的另外一个旅程。</span></p></div>
 </section>
 
-<footer class="band end">
-  <div class="wrap">
-    <div>
-      <div class="kicker" style="color:var(--sun)">这座岛的故事</div>
-      <h2>一群写书的人，<br>包下了一座岛</h2>
-      <p>2026 年 12 月，《边玩边赚》的作者们和朋友们把菲律宾巴拉望的一座私人小岛包了下来。五天里，岛上只有我们。</p>
-      <div class="links">
-        <a href="../2026/">其他岛主的岛上五天 <span>→</span></a>
-        <a href="https://www.playandprosper.com/island/">包下一座岛 <span>→</span></a>
-      </div>
-    </div>
-    <div class="contact">
-      <div class="t">认识 Margaret Liu</div>
-      <p>Battery Park Realty 总裁。想聊纽约商业与住宅地产、中美企业家平台，可以通过边玩边赚联系她。</p>
-    </div>
-  </div>
-  <div class="wrap foot"><span class="nw">边玩边赚 Play and Prosper</span> · <span class="nw">一座岛，安放身心，长出品牌</span></div>
-</footer>
+<section class="sec pad ag" style="background:linear-gradient(#2a1c14,#0a1420);--fg:#fff">
+<p class="big"><span class="k">2028 年 3 月，</span><br>我们再回鲜花岛</p>
+    <p class="d" style="margin-top:36px">2026 年 12 月，一群写书的人和朋友们包下了这座岛。2028 年 3 月，我们再回鲜花岛。日期和费用还没定，定下来先告诉留了名字的人。</p>
+    <a class="btn" href="https://ncnpdjciqnfm.feishu.cn/share/base/form/shrcnIeBlogOl6WvSnonlzgw7vb?prefill_%E4%BB%8E%E5%93%AA%E4%BD%8D%E5%B2%9B%E4%B8%BB%E7%9A%84%E4%B8%BB%E9%A1%B5%E6%9D%A5=Margaret%20Liu" target="_blank" rel="noopener">有消息时告诉我</a>
+    <a class="alt" href="../2028/?from=009">先看看 2028 年的安排</a>
+</section>
+
+<section class="know pad">
+  <h2>认识 Margaret Liu</h2>
+  <p class="meta">Battery Park Realty 总裁，纽约商业与住宅地产，中美企业家平台，医学博士后背景，国际养生中心筹建</p>
+  <p class="big" style="margin-top:28px"><span class="k">先把自己活明白了，</span><span class="k">活得阳光。</span></p>
+  <div class="folds"><details class="aside"><summary>从眼科医生，到华尔街后花园的地产人</summary><div class="in"><p>上海第二医学院毕业，做过眼科医生。到纽约后，在西奈山医学中心做了两年肝癌研究的博士后。</p>
+<p>后来她管理律师楼五年，接触医学法律和市场，由此走进投资，从零开始做地产。在纽约，至今四十年。</p><ul class="fact"><li><b>40 年</b>在纽约，扶持中美企业家</li><li><b>第一</b>炮台公园小区新楼盘销售</li><li><b>5 年</b>管理纽约律师楼</li><li><b>医学出身</b>眼科医生、西奈山医学中心博士后</li></ul></div></details><details class="aside"><summary>离岛以后</summary><div class="in"><p>离岛以后，我去上海，想启动一个国际养生中心的平台。我自己本来是学医的，又在地产投资里走了几十年，引领中国企业家在美国投资，很了解中国企业家的需求。</p>
+<p>先把自己的能量弄正了，才可以跟大家活出更好的未来，把这份能量带到中国和美国，去做一些贡献。</p><figure class="c"><img src="img/mg_balcony.jpg" alt="Margaret 穿米白色外套，倚着阳台栏杆眺望爱妮岛的海湾，海上停满了船" width="1600" height="1067" loading="lazy"><figcaption>爱妮岛的海湾</figcaption></figure></div></details><details class="aside"><summary>她在做什么</summary><div class="in"><p>Battery Park Realty 总裁。业务覆盖办公楼、地产开发、酒店、住宅和商住混合项目，以及高级公寓与豪宅的投资或自用。</p>
+<p>当你舍得给，你一定会得到。</p><ul class="fact"><li><b>炮台公园的地产公司</b>在华尔街的后花园创办，曾做到小区新楼盘的第一销售。</li><li><b>中美企业家的平台</b>几十年扶持中国企业家走进纽约的主流平台，也帮很多中国孩子找到实习和工作机会。</li><li>国际养生中心筹建</li></ul></div></details><details class="aside"><summary>她眼中的纽约</summary><div class="in"><p>纽约是世界之最的都市，它包容世界，用世界的资产、世界的精英组成。</p>
+<p>她见过太多来纽约上个市就走的企业家，也见过另一种人：在这里住下来，在华尔街开了办公室，真正进去了，就开花结果，成了这个社会的一部分。</p>
+<p>把自己贡献给这个社会，<br>变成这个社会的一部分，<br>这个社会才会接纳你。</p></div></details><details class="aside"><summary>这几天里的她</summary><div class="in"><div class="album"><div class="w"><img src="img/mg_turtle.jpg" alt="Margaret 穿白色长裙，站在 Nacpan 海龟保育中心的茅草顶建筑前" width="1600" height="1067" loading="lazy"></div><div><img src="img/mg_hero2.jpg" alt="Margaret Liu 穿白色长裙、戴墨镜和蓝色珠串，站在一座茅草顶的玻璃建筑前" width="1300" height="2000" loading="lazy"></div><div><img src="img/mg_night.jpg" alt="夜里，Margaret 披着花披肩坐在桌边，拿着话筒分享" width="1067" height="1600" loading="lazy"></div></div></div></details><details class="aside"><summary>听她自己讲，60 秒</summary><div class="in"><video src="film.mp4" poster="film.jpg" controls playsinline preload="none"></video></div></details></div>
+  <h3>同岛的人，这样说她</h3>
+  <div class="quotes q2"><blockquote class="say">她是华尔街叱咤风云的地产企业家。她永远都不吝指教，有人提到一个问题，她马上就能给到商业方面的指点。她是不藏私的。<cite class="by"><a href="../008/">焱风</a></cite></blockquote><blockquote class="say">她恨不得把这一生宝贵的商业智慧灌溉给每个人。听不懂，再讲一遍；到处给我们搭台牵线。<cite class="by"><a href="../007/">马继红</a></cite></blockquote></div>
+  
+  <p>Battery Park Realty 总裁。想聊纽约商业与住宅地产、中美企业家平台，可以通过边玩边赚联系她。</p>
+</section>
+
+<section class="next pad">
+<h2>和她一起在岛上的人</h2>
+<div class="strip"><a href="../120/"><img src="../120/img/qbh_hero.jpg" alt="" loading="lazy"><b>千百合</b>以前，她一个人背包上岛。</a>
+<a href="../007/"><img src="../007/img/mjh_pier.jpg" alt="" loading="lazy"><b>马继红</b>她以为自己对外面，已经没什么好奇了。</a>
+<a href="../002/"><img src="../002/img/zn_boat.jpg" alt="" loading="lazy"><b>五星机器猫</b>在岛上，她第一次不怕夜里的海了。</a>
+<a href="../008/"><img src="../008/img/yf_hero.jpg" alt="" loading="lazy"><b>焱风</b>走过戛纳的红毯，她更喜欢光着脚，坐在海边。</a>
+<a href="../037/"><img src="../037/img/mx_hero.jpg" alt="" loading="lazy"><b>木晓</b>岛上大部分的照片都是他拍的。</a>
+<a href="../006/"><img src="../006/img/jrd_hero.jpg" alt="" loading="lazy"><b>金闰迪</b>人生第一次出国，她去的是一座只属于我们的岛。</a></div>
+</section>
+</main>
+<footer class="pad"><a href="../">包下一座岛</a>，菲律宾巴拉望鲜花岛，2026 年 12 月。摄影：木晓。<br>边玩边赚 Play and Prosper</footer>
 
 </body>
 </html>
