@@ -106,6 +106,15 @@ h2{font:700 clamp(28px,4.6vw,44px)/1.3 var(--serif);letter-spacing:.04em}
   .cue{display:none}
 }
 
+/* 最新一篇：一个故事，走了十个地方 */
+.maile a{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#35244a;color:#fbeed6;text-decoration:none}
+.maile .mt{padding:44px 5vw 44px max(24px,calc((100vw - 1100px)/2 + 24px))}
+.maile small{display:block;font-size:15px;color:#d3c1e4}
+.maile b{display:block;margin-top:12px;font:900 clamp(32px,4.8vw,60px)/1.3 var(--serif)}
+.maile i{display:block;margin-top:14px;font-style:normal;font-size:clamp(17px,1.8vw,21px)}
+.maile em{display:inline-block;margin-top:22px;padding:11px 26px;border-radius:999px;background:#f4bb3a;color:#33210a;font-style:normal;font-weight:700}
+.maile img{width:100%;height:100%;max-height:520px;object-fit:cover}
+@media(max-width:860px){.maile a{grid-template-columns:1fr}.maile .mt{padding:34px 24px 30px}.maile img{order:-1}}
 /* ===== 十八般武艺（已上线的那几样） ===== */
 .seven{background:var(--paper);padding:70px 0 40px}
 .seven .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
@@ -474,6 +483,13 @@ footer a{color:#E3EEE9;text-decoration:none}
     <div class="pic"><img src="portrait.webp" alt="千百合" fetchpriority="high"></div>
   </div>
   <a class="cue" href="#seven">往下看</a>
+</section>
+
+<section class="maile" id="maile" aria-label="最新一篇：一个故事，走了十个地方">
+  <a href="maile/">
+    <span class="mt"><small>最新一篇 · 千百合和 AI 合伙人麦乐</small><b>一个故事，<br>走了十个地方</b><i>杂事，可以交给 AI。拥抱，得你自己来。</i><em>进去看看</em></span>
+    <img src="maile/hug-w.jpg" alt="千百合抱着家人，麦乐在一旁笑着看" loading="lazy">
+  </a>
 </section>
 
 <section class="seven" id="seven">
