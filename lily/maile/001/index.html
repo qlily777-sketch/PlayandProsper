@@ -99,9 +99,9 @@ const P=[['朋友圈','三张图，一段话','w-pyq','0 0',''],
 ['Instagram','短片，中英文','w-ig','0 0','https://www.instagram.com/playandprosper.ai/reel/DhcmfOlA1c_/'],
 ['X','短片，英文','w-x','0 0','https://x.com/playnprosperai/status/2137122418846269804'],
 ['LinkedIn','一张画，英文','w-in','50% 0','https://www.linkedin.com/feed/update/urn:li:activity:7542889432065159168/']];
-$('wall').innerHTML=P.map(([n,w,f,o],i)=>`<li style="--i:${i}"><button id="p${i}" data-w="${i}"><img src="${/ig|xhs/.test(f)?f.replace('w','t'):f}.jpg" alt="${n}原帖截图" style="object-position:${o}"><b><i>${i+1}</i>${n}</b><span>${w}</span></button></li>`).join('');
+$('wall').innerHTML=P.map(([n,w,f,o],i)=>`<li style="--i:${i}"><button id="p${i}" data-w="${i}"><img src="${/ig|xhs/.test(f)?f.replace('w','t'):f}.jpg?2" alt="${n}原帖截图" style="object-position:${o}"><b><i>${i+1}</i>${n}</b><span>${w}</span></button></li>`).join('');
 const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){$('wall').classList.add('go1');io.disconnect()}},{threshold:.12});io.observe($('wall'));
-const dlg=$('dlg'),big=i=>{const [n,,f,,u]=P[i];$('big').innerHTML=`<img src="${f}.jpg" alt="${n}原帖截图">`;$('dn').textContent=n;$('da').hidden=!u;if(u)$('da').href=u;dlg.showModal()};
+const dlg=$('dlg'),big=i=>{const [n,,f,,u]=P[i];$('big').innerHTML=`<img src="${f}.jpg?2" alt="${n}原帖截图">`;$('dn').textContent=n;$('da').hidden=!u;if(u)$('da').href=u;dlg.showModal()};
 dlg.addEventListener('click',e=>{if(e.target==dlg||e.target.id=='dx')dlg.close()});
 const q=$('q'),say=()=>{$('say').textContent=q.value.trim()||'省下来的时间，\n你想留给谁？'};
 q.addEventListener('input',()=>{say();window.claude?.hot?.snapshot(()=>({q:q.value}))});
