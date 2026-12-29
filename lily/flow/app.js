@@ -5,7 +5,7 @@ const store={get:k=>{try{return JSON.parse(localStorage[k]||'null')}catch{return
 const to=(new URLSearchParams(location.search).get('to')||'').replace(/[<>\s]+/g,' ').trim().slice(0,12);
 if(to){$('to').textContent=to+'，';document.title=to+'，送你一条河';$('nm').value=to}
 // 十八个
-const I=[['会动的画','拨一拨河水','top'],['短片','40 秒看完','film'],['漫画','六格，一件真事','story'],['一张图','看你在不在河里','pic'],['自测','三个开关','test'],['小游戏','追着光点，猜时间','game'],['专注钟','25 分钟，只做一件','focus'],['音乐','三分多钟，像水一样走','music'],['短文','读三分钟','read'],['小册子','十页，能印','read'],['讲给别人听','十页，带讲稿','read'],['英文版','给远方的朋友','read'],['封面','新年特刊','keepit'],['金句卡','六张','keepit'],['壁纸','四张','keepit'],['你的卡','写一句，变成图','mineit'],['七天练习','一天一小步','week'],['请 AI 陪你','一段话，复制就能用','coach']];
+const I=[['会动的画','拨一拨河水','top'],['短片','40 秒看完','film'],['漫画','六格，一件真事','story'],['一张图','看你在不在河里','pic'],['自测','三个开关','test'],['小游戏','追着光点，猜时间','game'],['专注钟','25 分钟，有音乐陪着','focus'],['播客','15 分钟，听懂这本书','cast'],['短文','读三分钟','read'],['小册子','十页，能印','read'],['讲给别人听','十页，带讲稿','read'],['英文版','给远方的朋友','read'],['封面','新年特刊','keepit'],['金句卡','六张','keepit'],['壁纸','四张','keepit'],['你的卡','写一句，变成图','mineit'],['七天练习','一天一小步','week'],['请 AI 陪你','一段话，复制就能用','coach']];
 {const T=['短片','小游戏','你的卡'],li=([n,s,h])=>`<li><a href="#${h}"><b>${n}</b><span>${s}</span></a></li>`;$('top3').innerHTML=T.map(t=>li(I.find(i=>i[0]==t))).join('');$('idx').innerHTML=I.filter(i=>!T.includes(i[0])).map(li).join('')}
 
 // 会动的画：光点沿着小河走，手一拨就散开

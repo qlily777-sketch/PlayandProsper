@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>送你一条河：心流，十八般玩法</title>
-<meta name="claude:search" content="一份中文新年礼物网页《送你一条河》，把心流做成十八种玩法：短片、漫画、小游戏、自测、专注钟、音乐、小册子、金句卡、壁纸和七天练习。暖金、墨绿和朱红，手机上从上往下翻。">
+<meta name="claude:search" content="一份中文新年礼物网页《送你一条河》，把心流做成十八种玩法：短片、漫画、小游戏、自测、专注钟、播客、小册子、金句卡、壁纸和七天练习。暖金、墨绿和朱红，手机上从上往下翻。">
 <meta name="description" content="做一件事，投入得连时间都忘了，你可能就在心流里。">
 <meta property="og:title" content="送你一条河"><meta property="og:description" content="做一件事，投入得连时间都忘了，你可能就在心流里。"><meta property="og:image" content="https://www.playandprosper.com/lily/flow/share.jpg">
 <link rel="icon" href="https://www.playandprosper.com/img/logo-icon.png">
 <style>
-@font-face{font-family:Flow;src:url(flow.woff2?v=5) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Flow;src:url(flow.woff2?v=6) format("woff2");font-weight:900;font-display:swap}
 :root{color-scheme:light;--jade:#174f42;--deep:#0d332b;--ivory:#f8f3e4;--leaf:#dfe8cf;--gold:#efc765;--red:#b5301b;--ink:#14322b;--se:Flow,"Noto Serif SC","Songti SC","Noto Serif CJK SC",SimSun,serif}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
 body{margin:0;background:var(--deep);color:var(--ink);font:18px/1.8 "PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;overflow-x:clip}
@@ -57,6 +57,7 @@ dialog{border:0;padding:0;margin:auto;width:min(94vw,760px);max-height:94svh;bac
 /* 书 */
 #bkh{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}#bk{margin:0;justify-self:center;text-align:center}#bk img{display:block;width:min(250px,56vw);height:auto;margin:auto;filter:drop-shadow(0 18px 22px #06231c99)}#bk figcaption{margin-top:14px;font-size:15px;line-height:1.7;color:#cfe0cf}@media(max-width:760px){#bkh{grid-template-columns:minmax(0,1fr)}}
 #book h3{font-size:clamp(25px,3vw,34px);line-height:1.4;margin-top:clamp(44px,6vw,72px)}#book h3+p{margin-top:10px;max-width:33em}
+#cast h3{margin-top:clamp(36px,5vw,56px)}#cast audio{display:block;width:min(560px,100%)}
 #who{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;list-style:none;margin-top:30px}#who li{border-top:4px solid var(--gold);padding-top:14px;line-height:1.75}#who b{display:block;font:900 30px/1.3 var(--se);color:var(--gold)}
 #look{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}#look button{background:none;color:#fdf8e9;box-shadow:inset 0 0 0 2px #fdf8e966;font:900 20px/1.4 var(--se);min-height:76px;padding:10px 12px}#look button[aria-pressed=true]{background:var(--gold);color:#2b2206;box-shadow:none}#lookr{margin-top:18px;font:900 clamp(21px,2.4vw,27px)/1.5 var(--se);color:var(--gold);min-height:3em}
 #says{list-style:none;margin-top:18px}#says li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:6px 40px;padding:20px 0;border-bottom:1px solid #fdf8e94d}#says b{text-wrap:balance;font:900 23px/1.45 var(--se)}
@@ -77,6 +78,7 @@ p,#who li,#folk div,#shelf span,figcaption{text-wrap:pretty}#ai{text-wrap:wrap}.
 <section id="mineit" class="iv"><div class="in two"><div><h2>写一句，变成你的卡</h2><p class="lead">你做什么事，会忘了时间？写下来，这张卡就是你的。</p><label for="q">我一做这件事，就忘了时间<input class="field" id="q" maxlength="30" placeholder="比如：揉面，等它醒"></label><label for="nm">我是<input class="field" id="nm" maxlength="10" placeholder="你的名字"></label><div class="row"><button id="mk">做成图片</button></div></div><div id="mine"><canvas id="cv" width="900" height="1200" role="img" aria-label="你的心流卡"></canvas></div></div></section>
 
 <section id="book" class="jd"><div class="in"><div id="bkh"><div><h2>这条河，<br>是从一本书里流出来的</h2><p class="lead">《心流：最优体验心理学》，米哈里·契克森米哈赖写的。名字难念，没关系，记住他是给「心流」起名字的人就行。</p></div><figure id="bk"><img src="flowbook2.webp" width="557" height="830" loading="lazy" alt="《心流：最优体验心理学》的封面"><figcaption>《心流：最优体验心理学》<br>米哈里·契克森米哈赖 著，张定绮 译<br>中信出版集团</figcaption></figure></div>
+<div id="cast"><h3>眼睛累了，就用耳朵听</h3><p>两位 AI 主持人，用 15 分钟把这本书聊给你听。开车、走路、做饭的时候，点开就行。</p><audio id="pod" controls preload="none" src="podcast.mp3" aria-label="播客：心流的三个开关，15 分 29 秒"></audio></div>
 <ol id="who"><li><b>一盘棋</b>他小时候赶上二战。大人都慌了神，他一下棋，外面的事就都忘了。</li><li><b>一场讲座</b>十六岁在瑞士，没钱滑雪，也没钱看电影，去蹭一场讲飞碟的免费讲座。台上的人是荣格。他从此迷上了心理学。</li><li><b>一条河</b>他去问攀岩的、下棋的、跳舞的、开刀的：最投入时是什么感觉？好些人说，像被水带着走。「心流」就这么来的。</li><li><b>一本书</b>1990 年，他把这些写成《心流：最优体验心理学》。2021 年他走了，八十七岁，书还在带人下水。</li></ol>
 <h3>心流长什么样？书里说，有八样</h3><p>想想你最投入的那一回，有过哪样，就点哪样。</p><div id="look"></div><p id="lookr" aria-live="polite">不用八样都有，有几样就算。</p>
 <h3>这本书，五句话带走</h3><ul id="says"><li><b>幸福追不着</b><span>越盯着它，它越躲。你投进一件值得做的事，它自己就跟来了。</span></li><li><b>累，有时候是心乱</b><span>活儿还没干多少，心里已经忙了一整天，书里叫「精神熵」。把心收到一件事上，乱就停了。</span></li><li><b>舒服和乐趣，是两回事</b><span>躺着、吃着，舒服，过去就过去了。乐趣要费点劲，可做完了，你比昨天多会一点。</span></li><li><b>上班比闲着，更容易有心流</b><span>书里有个调查，跟了一百多位上班的人一个星期。干活时，一半以上的时候够得上心流；看电视、下馆子时，不到两成。有意思的是，大家还是更想歇着。</span></li><li><b>不用等运气</b><span>差事不好，可以自己给它加玩法；日子难，也可以先定一个够得着的小目标。心流能自己造。</span></li></ul>
@@ -110,6 +112,6 @@ p,#who li,#folk div,#shelf span,figcaption{text-wrap:pretty}#ai{text-wrap:wrap}.
 <section id="coach" class="iv"><div class="in"><h2>请 AI 陪你下水</h2><p class="lead">把这段话发给你常用的 AI，它就会一句一句陪你，把手上那件事调到刚刚好。</p><p id="ai"></p><div class="row"><button id="cp">复制这段话</button></div></div></section></details>
 
 <section id="end"><img src="p8.webp" loading="lazy" alt="新年清晨，千百合和麦乐沿着发光的小河往前走，远处有很多人也走在自己的河边"><div class="t"><h2>进入心流<span class="hang">，</span><br>活成自己</h2><p>新的一年，愿你常常有件事，<br>做着做着，就忘了时间。<br>也别忘了吃饭。</p><p style="margin-top:22px;font-weight:700">想起谁了？<br><span class="ph">点右上角，把这条河也送给他。</span><span class="pc2">把这条河也送给他。</span></p><button id="cl" class="pc2">复制网址</button></div></section>
-<footer><p>心流理论出自米哈里·契克森米哈赖《心流：最优体验心理学》。这一页是读书分享，照着原书核对过，用自己的话讲，想细读请买正版。米哈里的生平，参考了芝加哥大学和克莱蒙特研究生大学的介绍。</p><p>故事是真的，出自千百合 2026 年 10 月 22 日的头雁传书分享。画是 AI 画的，音乐是用 Suno 做的。2027 新年</p></footer>
+<footer><p>心流理论出自米哈里·契克森米哈赖《心流：最优体验心理学》。这一页是读书分享，照着原书核对过，用自己的话讲，想细读请买正版。米哈里的生平，参考了芝加哥大学和克莱蒙特研究生大学的介绍。</p><p>故事是真的，出自千百合 2026 年 10 月 22 日的头雁传书分享。画是 AI 画的，音乐是用 Suno 做的，播客是用谷歌 Gemini Notebook 做的。2027 新年</p></footer>
 <dialog id="dlg"><div id="box"></div><div class="bar"><span id="bt"></span><button id="bx" autofocus>回来</button></div></dialog>
-<script src="app.js?v=5"></script></body></html>
+<script src="app.js?v=6"></script></body></html>
