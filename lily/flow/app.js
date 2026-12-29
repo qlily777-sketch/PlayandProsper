@@ -83,3 +83,9 @@ $('ai').textContent=`我想在一件事里进入心流，请你陪我。一次�
 $('cp').onclick=async()=>{const b=$('cp');try{await navigator.clipboard.writeText($('ai').textContent);b.textContent='复制好了'}catch{getSelection().selectAllChildren($('ai'));let ok=false;try{ok=document.execCommand('copy')}catch{}b.textContent=ok?'复制好了':'选好了，点复制'}setTimeout(()=>b.textContent='复制这段话',2600)};
 document.addEventListener('play',e=>document.querySelectorAll('video,audio').forEach(m=>m!=e.target&&m.pause()),true);
 }
+
+{const $=i=>document.getElementById(i);
+// 目录直达：收起来的先打开；封面、金句、壁纸各跳到自己那张
+const goTo=id=>{const t=$(id);if(t&&t.closest('#more'))$('more').open=true;return t};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;goTo(a.getAttribute('href').slice(1));const n=a.querySelector('b')?.textContent,i={'封面':0,'金句卡':1,'壁纸':7}[n];if(i!=null){const k=$('keep'),im=[...k.querySelectorAll('img')];im.forEach(x=>x.loading='eager');Promise.all(im.map(x=>x.decode().catch(()=>{}))).then(()=>{const b=k.children[i];if(b)k.scrollTo({left:b.offsetLeft-k.children[0].offsetLeft})})}});
+if(location.hash)goTo(location.hash.slice(1))?.scrollIntoView();}

@@ -6,7 +6,7 @@
 <meta property="og:title" content="送你一条河"><meta property="og:description" content="做一件事，投入得连时间都忘了，你可能就在心流里。"><meta property="og:image" content="https://www.playandprosper.com/lily/flow/share.jpg">
 <link rel="icon" href="https://www.playandprosper.com/img/logo-icon.png">
 <style>
-@font-face{font-family:Flow;src:url(flow.woff2?v=2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Flow;src:url(flow.woff2?v=3) format("woff2");font-weight:900;font-display:swap}
 :root{color-scheme:light;--jade:#174f42;--deep:#0d332b;--ivory:#f8f3e4;--leaf:#dfe8cf;--gold:#efc765;--red:#b5301b;--ink:#14322b;--se:Flow,"Noto Serif SC","Songti SC","Noto Serif CJK SC",SimSun,serif}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
 body{margin:0;background:var(--deep);color:var(--ink);font:18px/1.8 "PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;overflow-x:clip}
@@ -61,19 +61,21 @@ dialog{border:0;padding:0;margin:auto;width:min(94vw,760px);max-height:94svh;bac
 #says{list-style:none;margin-top:18px}#says li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 40px;padding:20px 0;border-bottom:1px solid #fdf8e94d}#says b{font:900 23px/1.45 var(--se)}
 #folk{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}#folk div{background:var(--deep);border-radius:10px;padding:26px 26px 28px}#folk b{display:block;font:900 24px/1.45 var(--se);color:var(--gold);margin-bottom:8px}
 @media(max-width:820px){#who,#look{grid-template-columns:1fr 1fr}#who{gap:26px 18px}#says li,#folk{grid-template-columns:minmax(0,1fr)}#look button{font-size:18px}}
-@media(max-width:760px){#focus #clock{order:2}}</style></head><body>
+@media(max-width:760px){#focus #clock{order:2}}#more>summary{cursor:pointer;background:var(--jade);color:#fdf8e9;padding:34px max(5vw,20px);font:900 clamp(21px,2.6vw,30px)/1.5 var(--se);text-align:center}#more>summary:hover{color:var(--gold)}</style></head><body>
 <header id="top"><div class="pc"><img src="p1.webp" width="1536" height="1024" alt="清晨的书桌前，千百合专心写字，一条发光的小河从笔尖流出窗外，小机器人麦乐坐在桌角"><canvas id="river" aria-hidden="true"></canvas></div>
-<div class="t"><h1><small id="to">朋友，</small>送你<br>一条河</h1><p>新年好。做一件事，做到忘了时间，这就叫心流。十八样小玩意儿，挑一样玩玩。</p><a class="go" href="#film">先看 40 秒</a></div></header>
+<div class="t"><h1><small id="to">朋友，</small>送你<br>一条河</h1><p>新年好。有没有一件事，有点难，可越做越来劲，一抬头，饭都凉了？那可能就是心流。</p><a class="go" href="#film">先看 40 秒</a></div></header>
 
 <section id="all" class="dp"><div class="in"><h2>先玩哪一样？</h2><ol id="top3"></ol><details><summary>还有十五样，慢慢玩</summary><ol id="idx"></ol></details></div></section>
 
 <section id="film" class="iv"><div class="in two"><video controls playsinline preload="metadata" poster="film.jpg" src="film.mp4" aria-label="40 秒短片"></video>
 <div><h2>上一次忘了时间，<br>你在干什么？</h2><p class="big">心理学家米哈里请人随身带着呼叫器，一天响八次，响了就记下：正在干什么，心情怎样。</p><p class="big">记录攒了厚厚一摞，他看到：人回想起来最好的时刻，往往不是躺着，是整个人投进一件事里。</p><p class="big">这种状态，他早先听许多人讲过，起名叫心流。</p><p class="big"><a href="#book" style="color:var(--red);font-weight:700;text-underline-offset:6px">这本书讲了什么？往下看</a></p></div></div></section>
 
+<section id="mineit" class="iv"><div class="in two"><div><h2>写一句，变成你的卡</h2><p class="lead">你做什么事，会忘了时间？写下来，这张卡就是你的。</p><label for="q">我一做这件事，就忘了时间<input class="field" id="q" maxlength="22" placeholder="比如：揉面，等它醒"></label><label for="nm">我是<input class="field" id="nm" maxlength="10" placeholder="你的名字"></label><div class="row"><button id="mk">做成图片</button></div></div><div id="mine"><canvas id="cv" width="900" height="1200" role="img" aria-label="你的心流卡"></canvas></div></div></section>
+
 <section id="book" class="jd"><div class="in"><h2>这条河，<br>是从一本书里流出来的</h2><p class="lead">《心流：最优体验心理学》，米哈里·契克森米哈赖写的。名字难念，没关系，记住他是给「心流」起名字的人就行。</p>
 <ol id="who"><li><b>一盘棋</b>他小时候赶上二战。大人都慌了神，他一下棋，外面的事就都忘了。</li><li><b>一场讲座</b>十六岁在瑞士，没钱滑雪，也没钱看电影，去蹭一场讲飞碟的免费讲座。台上的人是荣格。他从此迷上了心理学。</li><li><b>一条河</b>他去问攀岩的、下棋的、跳舞的、开刀的：最投入时是什么感觉？好些人说，像被水带着走。「心流」就这么来的。</li><li><b>一本书</b>1990 年，他把这些写成《心流：最优体验心理学》。2021 年他走了，八十七岁，书还在带人下水。</li></ol>
 <h3>心流长什么样？书里说，有八样</h3><p>想想你最投入的那一回，有过哪样，就点哪样。</p><div id="look"></div><p id="lookr" aria-live="polite">不用八样都有，有几样就算。</p>
-<h3>这本书，五句话带走</h3><ul id="says"><li><b>幸福追不着</b><span>越盯着它，它越躲。你投进一件值得做的事，它自己就跟来了。</span></li><li><b>累，常常是心乱</b><span>东想一下，西想一下，力气就散了，书里叫「精神熵」。把心收到一件事上，乱就停了。</span></li><li><b>舒服和乐趣，是两回事</b><span>躺着、吃着，舒服，过去就过去了。乐趣要费点劲，可做完了，你比昨天多会一点。</span></li><li><b>上班比闲着，更容易有心流</b><span>书里跟了一百多位上班的人一个星期。干活时，一半以上的时候够得上心流；看电视、下馆子时，不到两成。有意思的是，大家还是更想歇着。</span></li><li><b>不用等运气</b><span>差事不好，可以自己给它加玩法；日子难，也可以先定一个够得着的小目标。心流能自己造。</span></li></ul>
+<h3>这本书，五句话带走</h3><ul id="says"><li><b>幸福追不着</b><span>越盯着它，它越躲。你投进一件值得做的事，它自己就跟来了。</span></li><li><b>累，有时候是心乱</b><span>活儿还没干多少，心里已经忙了一整天，书里叫「精神熵」。把心收到一件事上，乱就停了。</span></li><li><b>舒服和乐趣，是两回事</b><span>躺着、吃着，舒服，过去就过去了。乐趣要费点劲，可做完了，你比昨天多会一点。</span></li><li><b>上班比闲着，更容易有心流</b><span>书里跟了一百多位上班的人一个星期。干活时，一半以上的时候够得上心流；看电视、下馆子时，不到两成。有意思的是，大家还是更想歇着。</span></li><li><b>不用等运气</b><span>差事不好，可以自己给它加玩法；日子难，也可以先定一个够得着的小目标。心流能自己造。</span></li></ul>
 <h3>书里的四个人</h3><div id="folk"><div><b>流水线上的里柯</b>一个动作限时 43 秒，一天要做 600 遍左右，他做了五年多还不烦。他跟自己比，最快做到过 28 秒。他说，这比看电视有意思多了。</div><div><b>山村里的莎拉菲娜</b>七十六岁，天天早上五点起来给牛挤奶。问她，要是全世界的时间和钱都给你，你想干什么？她笑了，把每天干的活又说了一遍。</div><div><b>坐轮椅的鲁吉奥</b>二十岁骑摩托车出事，腰以下不能动了。从前他说自己没有目标，后来他去念大学，开了业，还坐着轮椅拿了射箭冠军。</div><div><b>咱们的老熟人庖丁</b>没想到吧，《庄子》里那位解牛的厨子也在书里。两千多年前的中国人，早就知道这条河。</div></div></section>
 
 <section id="story" class="lf"><div class="in"><h2>最好的那一句，<br>差点剪丢了</h2><p class="lead">我是千百合。2026 年 10 月，我访谈一位茶人，录了 36 分钟，想剪成一条短片。我不会剪，请 AI 来剪，结果差点把最好的一句剪没了。</p><div id="comic"></div><p class="lead" style="margin-top:30px">丢了又找回来的，是茶人的这一句：</p><p class="se" style="font-size:clamp(25px,3.4vw,40px);line-height:1.5;color:var(--red);margin-top:8px">「第一会死在沙滩上，<br>唯一才不会消亡。」</p><p class="lead">AI 剪得快，可它不知道这一句最要紧。我知道。这个「知道」，就是我该留在手里的活。</p></div></section>
@@ -98,13 +100,12 @@ dialog{border:0;padding:0;margin:auto;width:min(94vw,760px);max-height:94svh;bac
 
 <section id="keepit" class="lf"><div class="in"><h2>喜欢哪张，就带走</h2><p class="lead">一张封面，六张金句，四张手机壁纸。左右滑，先点开大图，再长按存到手机。</p><div id="keep" tabindex="0" aria-label="可以带走的图"></div></div></section>
 
-<section id="mineit" class="iv"><div class="in two"><div><h2>写一句，变成你的卡</h2><p class="lead">你做什么事，会忘了时间？写下来，这张卡就是你的。</p><label for="q">我一做这件事，就忘了时间<input class="field" id="q" maxlength="22" placeholder="比如：揉面，等它醒"></label><label for="nm">我是<input class="field" id="nm" maxlength="10" placeholder="你的名字"></label><div class="row"><button id="mk">做成图片</button></div></div><div id="mine"><canvas id="cv" width="900" height="1200" role="img" aria-label="你的心流卡"></canvas></div></div></section>
-
+<details id="more"><summary>想接着玩？点这里<small style="display:block;font:500 16px/1.7 sans-serif;margin-top:6px">七天小练习，还能请 AI 陪你</small></summary>
 <section id="week" class="lf"><div class="in"><h2>新年头七天，一天一小步</h2><p class="lead">做完打个勾，记在你自己的手机里。</p><ul id="days"></ul></div></section>
 
-<section id="coach" class="iv"><div class="in"><h2>请 AI 陪你下水</h2><p class="lead">把这段话发给你常用的 AI，它就会一句一句陪你，把手上那件事调到刚刚好。</p><p id="ai"></p><div class="row"><button id="cp">复制这段话</button></div></div></section>
+<section id="coach" class="iv"><div class="in"><h2>请 AI 陪你下水</h2><p class="lead">把这段话发给你常用的 AI，它就会一句一句陪你，把手上那件事调到刚刚好。</p><p id="ai"></p><div class="row"><button id="cp">复制这段话</button></div></div></section></details>
 
-<section id="end"><img src="p8.webp" loading="lazy" alt="新年清晨，千百合和麦乐沿着发光的小河往前走，远处有很多人也走在自己的河边"><div class="t"><h2>进入心流，<br>活成自己</h2><p>想起谁了？<br>点右上角，把这条河也送给他。</p></div></section>
+<section id="end"><img src="p8.webp" loading="lazy" alt="新年清晨，千百合和麦乐沿着发光的小河往前走，远处有很多人也走在自己的河边"><div class="t"><h2>进入心流，<br>活成自己</h2><p>新的一年，愿你常常有件事，<br>做着做着，就忘了时间。<br>也别忘了吃饭。</p><p style="margin-top:22px;font-weight:700">想起谁了？<br>点右上角，把这条河也送给他。</p></div></section>
 <footer><p>心流理论出自米哈里·契克森米哈赖《心流：最优体验心理学》。这一页是读书分享，照着原书核对过，用自己的话讲，想细读请买正版。米哈里的生平，参考了芝加哥大学和克莱蒙特研究生大学的介绍。</p><p>故事是真的，出自千百合 2026 年 10 月 22 日的头雁传书分享。画是 AI 画的，音乐是用 Suno 做的。2027 新年</p></footer>
 <dialog id="dlg"><div id="box"></div><div class="bar"><span id="bt"></span><button id="bx" autofocus>回来</button></div></dialog>
-<script src="app.js?v=2"></script></body></html>
+<script src="app.js?v=3"></script></body></html>
