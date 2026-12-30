@@ -65,8 +65,8 @@ en:`<div lang="en"><h3>I looked up, and it was almost dawn</h3><p>Has this happe
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>open_(T[b.dataset.r],''));
 // 带走
 const K=[['cover','封面'],...[1,2,3,4,5,6].map(i=>['card'+i,'金句卡']),...[1,2,3,4].map(i=>['wall'+i,'手机壁纸'])];
-$('keep').innerHTML=K.map(([f,n],i)=>`<button data-k="${i}"><img src="${f}_s.webp" loading="lazy" alt="${n}"></button>`).join('');
-$('keep').onclick=e=>{const b=e.target.closest('button');if(b){const[f,n]=K[+b.dataset.k];open_(`<img src="${f}.jpg" alt="${n}">`,(matchMedia('(hover:hover) and (pointer:fine)').matches?'右键点图片，存下来':'长按图片，存到手机'),1)}};
+$('keep').innerHTML=K.map(([f,n],i)=>`<button data-k="${i}"><img src="${f}_s.webp?v=2" loading="lazy" alt="${n}"></button>`).join('');
+$('keep').onclick=e=>{const b=e.target.closest('button');if(b){const[f,n]=K[+b.dataset.k];open_(`<img src="${f}.jpg?v=2" alt="${n}">`,(matchMedia('(hover:hover) and (pointer:fine)').matches?'右键点图片，存下来':'长按图片，存到手机'),1)}};
 // 你的卡
 {const c=$('cv'),x=c.getContext('2d'),im=new Image();const F='FlowAll,Flow,"Noto Serif SC","Songti SC","Noto Serif CJK SC",SimSun,serif';
 const wrap=(t,w)=>{const L=[];let l='';for(const ch of t){if(x.measureText(l+ch).width>w&&!/[，。、！？；：]/.test(ch)){L.push(l);l=ch}else l+=ch}L.push(l);return L};
