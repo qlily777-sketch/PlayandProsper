@@ -96,7 +96,7 @@ figcaption{margin-top:14px;font-size:22px;font-weight:600;text-align:center}
 <figure>
 <img id="out" src="bg1.jpg" alt="贴好春联的大门，门上写着你的名字和拜年话">
 <figcaption id="tip" aria-live="polite">正在准备笔墨，稍等一下</figcaption>
-<button id="share" type="button">复制一句话，发给朋友</button>
+<button id="share" type="button">叫朋友也来玩</button>
 </figure>
 <details>
 <summary>想打印出来</summary>
@@ -319,10 +319,10 @@ ${RULE}
   }));
   // 分享：微信里网页不能直接弹转发，所以复制一段话。放到自己网站后，会自动带上网址
   $('share').addEventListener('click', async () => {
-    const text = `${now.name ? '我用自己的名字写了副春联' : '我的羊年春联'}：\n上联：${cut(now.shang)}\n下联：${cut(now.xia)}\n横批：${now.heng}\n你也来写一副${site ? '：' + site : '吧'}`;
+    const text = `${now.name ? '我用自己的名字写了副春联' : '我的羊年春联'}：\n上联：${cut(now.shang)}\n下联：${cut(now.xia)}\n横批：${now.heng}\n你也来玩，写上名字就有一副${site ? '：' + site : ''}`;
     const ok = await copy(text);
-    $('share').textContent = ok ? '复制好了，去微信粘贴' : '没复制上，再点一次';
-    setTimeout(() => { $('share').textContent = '复制一句话，发给朋友'; }, 3000);
+    $('share').textContent = ok ? '邀请复制好了，去微信粘贴给朋友' : '没复制上，再点一次';
+    setTimeout(() => { $('share').textContent = '叫朋友也来玩'; }, 3000);
   });
   document.addEventListener('change', e => {
     const t = e.target;
