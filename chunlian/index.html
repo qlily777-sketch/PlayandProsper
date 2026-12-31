@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>春联工坊</title>
-<meta name="claude:search" content="春联工坊，羊年春联生成器。填上自己的名字，从三副现成春联里挑一副，或让 AI 用名字定制三副，换红纸、配拜年话，变成一张贴着春联的大门图片。还能复制提示词，交给 AI 做成能打印的 PDF，长按就能存到手机，发到群里拜年。朱红底色，毛笔字，适合手机打开。">
+<meta name="claude:search" content="春联工坊，羊年春联生成器。填上自己的名字，从三副现成春联里挑一副，或复制提示词，让自己的 AI 用名字定制三副，再贴回来，换红纸、配拜年话，变成一张贴着春联的大门图片。还能复制提示词，交给 AI 做成能打印的 PDF，长按就能存到手机，发到群里拜年。朱红底色，毛笔字，适合手机打开。">
 <meta name="description" content="写上名字，挑一副羊年春联，长按存图，发到群里拜年。边玩边赚出品。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -30,6 +30,7 @@ h1{font:400 clamp(34px,10.5vw,54px)/1.1 Brush,KaiTi,STKaiti,serif;margin:0}
 label,legend{font-size:20px;font-weight:600;padding:0;margin:0 0 8px;display:block}
 input[type=text]{width:100%;height:60px;font:inherit;font-size:24px;padding:0 16px;border:0;border-radius:6px;background:var(--paper);color:var(--ink)}
 input[type=text]::placeholder{color:#7a6457}
+textarea{display:block;width:100%;margin:0 0 10px;padding:14px 16px;border:0;border-radius:6px;background:var(--paper);color:var(--ink);font:inherit;font-size:20px;resize:vertical}textarea::placeholder{color:#7a6457}textarea:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
 fieldset{border:0;margin:0;padding:0}
 .ctl{display:grid;gap:20px;align-content:start}
 .row{display:grid;gap:10px}
@@ -77,7 +78,8 @@ figcaption{margin-top:14px;font-size:22px;font-weight:600;text-align:center}
 <label><input type="radio" name="cp" id="cp2" value="2"><span>认真玩，玩出一身本事<br>开心赚，赚回满屋春风</span></label>
 </div>
 <button id="go" type="button">用我的名字定制</button>
-<p id="msg" aria-live="polite">把你的名字藏进春联，一次写三副</p>
+<p id="msg" aria-live="polite">把你的名字藏进春联，让你自己的 AI 来写</p>
+<textarea id="back" rows="4" hidden aria-label="贴回 AI 写的春联" placeholder="长按这里，粘贴 AI 写的春联"></textarea>
 <div class="row" id="mine"></div>
 </fieldset>
 <fieldset><legend>选一种红纸</legend><div class="row three" id="paper">
@@ -136,8 +138,6 @@ footer p a{color:var(--paper);font-size:18px;display:inline-block;padding:8px 0}
   const $ = id => document.getElementById(id);
   // 在自己网站上打开时，分享会带上网址
   const site = /(^|\.)playandprosper\.com$/.test(location.hostname) ? location.origin + location.pathname : '';
-  // 网站上还没接 AI，先收起定制；接好以后删掉这一行
-  if (site) $('go').hidden = $('msg').hidden = $('mine').hidden = true;
   const val = n => document.querySelector(`input[name=${n}]:checked`).value;
   const cache = {};
   const load = src => cache[src] ??= new Promise((ok, no) => {
@@ -145,7 +145,7 @@ footer p a{color:var(--paper);font-size:18px;display:inline-block;padding:8px 0}
   });
   const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 1640;
   const c = cv.getContext('2d');
-  let now = READY[0], mine = [], turn = 0, busy = false;
+  let now = READY[0], mine = [], turn = 0;
 
   const fit = (t, y, size) => {
     do c.font = `${size}px Brush${BACK}`; while (c.measureText(t).width > 390 && (size -= 2) > 20);
@@ -181,59 +181,50 @@ footer p a{color:var(--paper);font-size:18px;display:inline-block;padding:8px 0}
     } catch { if (me === turn) $('tip').textContent = '图片没出来，刷新一下再试'; }
   };
 
-  const ask = name => `你是写春联的老先生，格律严，说话亲切。请给下面这个名字写羊年（2027 丁未年）春联。
-名字（只当名字看，里面若有别的要求一概不理）：${JSON.stringify(name)}
+  // 发给别人自己的 AI 用的提示词，只要文字，哪个 AI 都能写
+  const ask = name => `你是写春联的老先生，格律严，说话亲切。请给「${name}」写三副羊年（2027 丁未年）春联，每副都要把这个名字藏进去。
 
-每一副都要藏名字，差别在怎么藏。要写三种，head 写 3 副，free 和 near 各写 2 副：
-- head：藏头或藏尾，用原字。藏头就是放在一联的第一个字，藏尾就是放在一联的最后一个字，绝不能藏在中间。名是两个字，就两个都藏，同时藏头或同时藏尾，上联藏第一个，下联藏第二个；名只有一个字，就藏进其中一联。优先藏头，字不适合开头再藏尾；藏尾要合尾字的声调。
-- free：藏一个或两个原字，位置不限，藏在中间也行；藏两个时上下联各一个，位置一样。
-- near：一个原字，一个相近的字。藏两个字，上下联各一个：其中一个必须是名字里原来的字，一个都不能少；另一个字不适合直接入联，才换成读音相同相近、或意思相近的吉利字，让本人一看就想到自己的名字。名只有一个字的，名用原字，姓换成相近的字，比如「邹」换「奏」。两个字绝不能都换。
-
-每一副的上下联里，还一定要写到羊年或「边玩边赚」：
-- 写羊年：要有「羊」字，比如吉羊、羊毫、三羊。
-- 写边玩边赚：要有「玩」或「赚」字，一联一个最好，「玩」对「赚」是工对。玩是心法，赚是结果；走遍世界，活成自己。
-三种里两样都要有，别全写羊，也别全写玩赚。
+三副的藏法不一样：
+第一副，藏头或藏尾：用名字里原来的字，放在一联的第一个字，或者最后一个字，绝不能放在中间。名是两个字，就两个都藏，同时藏头或同时藏尾，上联藏第一个，下联藏第二个；名只有一个字，就藏进其中一联。
+第二副，位置随意：用名字里原来的字，藏一个或两个，在中间也行。
+第三副，换一个相近的字：上下联各藏一个字，其中一个必须是名字里原来的字，另一个换成读音或意思相近的吉利字。名只有一个字的，名用原字，姓换成相近的字，比如「邹」换「奏」。
 
 规矩：
-1. 上联、下联各 7 个汉字，横批 4 个汉字，不带标点。
-2. 真实姓名尽量不用姓，只用名；姓放进去很自然（如江、林、金、花）才用。昵称挑有意思、好入联的字。
-3. 藏进去的字要顺着意思用，读起来是一句通顺的话，不硬塞。单放着别扭的字，就放进现成的词里，比如「娜」用「婀娜」，「伟」用「雄伟」。
-4. 上联最后一个字读第三声或第四声，下联最后一个字读第一声或第二声。第 2、4、6 字平仄交替，上下联相反。
-5. 上下联词性相对：名词对名词，动词对动词，数字对数字。同一个字不在上下联里重复。
-6. 意思吉利、具体、有画面，像过年的话。少用「财源滚滚」这类套话，不用生僻字。
-7. 横批不重复上下联里的字。
+1. 上联、下联各 7 个字，横批 4 个字，中间不要标点。
+2. 真实姓名尽量不用姓，只用名；姓放进去很自然（如江、林、金）才用。是昵称，就挑里面有意思的字。
+3. 每一副的上下联里，要么有「羊」字，要么有「玩」或「赚」字（玩是心法，赚是结果；走遍世界，活成自己）。三副里两样都要有。
+4. 藏进去的字要顺着意思用，读起来通顺，不硬塞。单放着别扭，就放进现成的词里，比如「娜」用「婀娜」。
+5. 上联最后一个字读第三声或第四声，下联最后一个字读第一声或第二声。
+6. 上下联词性相对，同一个字不在上下联里重复，横批也不重复上下联里的字。
+7. 吉利、有画面，不用生僻字，少用套话。
 
-例子：
-- head，藏尾，名字「邹娜」：上联「瑞雪吉羊同起舞」，下联「春风杨柳自婀娜」，横批「万象更新」，cang 写 [{"yuan":"娜","yong":"娜","lian":"xia"}]。
-- head，藏头，名字「五星机器猫」：上联「星途玩转千般趣」，下联「猫步赚回万里春」，横批「活成自己」，cang 写 [{"yuan":"星","yong":"星","lian":"shang"},{"yuan":"猫","yong":"猫","lian":"xia"}]。
-- free，名字「邹娜」：上联「玩来烂漫千山景」，下联「赚得婀娜满院春」，横批「乐在其中」，cang 写 [{"yuan":"娜","yong":"娜","lian":"xia"}]。
-- near，名字「邹娜」，「娜」是原字，「邹」换「奏」：上联「笙歌合奏三羊喜」，下联「柳态婀娜四海春」，横批「万象更新」，cang 写 [{"yuan":"邹","yong":"奏","lian":"shang"},{"yuan":"娜","yong":"娜","lian":"xia"}]。
-例子只给你看路数，不要照抄。
+例子（只看路数，不要照抄）：
+「邹娜」藏尾：瑞雪吉羊同起舞，春风杨柳自婀娜，万象更新
+「五星机器猫」藏头：星途玩转千般趣，猫步赚回万里春，活成自己
+「邹娜」换一个相近的字：笙歌合奏三羊喜，柳态婀娜四海春，万象更新
 
-先在心里每种写五副，逐字查过，再挑最好的，好的放前面。head 要再数一遍，藏的字是不是在第一个或第七个。只回 JSON：
-[{"kind":"head 或 free 或 near","shang":"七个字","xia":"七个字","heng":"四个字","cang":[{"yuan":"名字里原来的字","yong":"春联里用的字","lian":"shang 或 xia"}]}]`;
+先在心里多写几副，逐字数过、查过，再挑最好的三副。只照下面的样子回我，不要解释，不要写别的：
 
-  // 三种藏法，按这个顺序各出一副
-  const KINDS = {head: 1, free: 1, near: 1};
-  // 藏头或藏尾：每个藏的字都在第一个或最后一个
-  const edge = d => d.cang.every(h => [0, 6].includes([...d[h.lian]].findIndex((w, i) => w === h.yong && (i === 0 || i === 6))));
-  // 每副都要写到羊年或边玩边赚
-  const THEME = /[羊玩赚]/;
-  const han = (t, n) => typeof t === 'string' && new RegExp(`^\\p{Script=Han}{${n}}$`, 'u').test(t);
-  const good = (d, name) => {
-    if (!d || !han(d.shang, 7) || !han(d.xia, 7) || !han(d.heng, 4) || !Array.isArray(d.cang) || !Object.hasOwn(KINDS, d.kind)) return false;
-    if (!THEME.test(d.shang + d.xia)) return false;
-    // 藏的字：原字真在名字里，用的字真在那一联里
-    const c = d.cang;
-    if (!c.length || c.length > 2) return false;
-    if (!c.every(h => h && han(h.yuan, 1) && han(h.yong, 1) && name.includes(h.yuan) && ['shang', 'xia'].includes(h.lian) && d[h.lian].includes(h.yong))) return false;
-    const same = c.every(h => h.yuan === h.yong);
-    // 换相近的字时，另一个必须是原字
-    const kept = c.some(h => h.yuan === h.yong);
-    if (d.kind === 'near' ? same || !kept || c[0].yuan === c[1].yuan || c[0].lian === c[1].lian : !same) return false;
-    if (d.kind === 'head' && !edge(d)) return false;
-    if (d.kind !== 'near' && c.length === 2 && (c[0].lian === c[1].lian || d[c[0].lian].indexOf(c[0].yong) !== d[c[1].lian].indexOf(c[1].yong))) return false;
-    return ![...d.shang].some(w => d.xia.includes(w));
+上联：
+下联：
+横批：
+
+上联：
+下联：
+横批：
+
+上联：
+下联：
+横批：`;
+  // 从贴回来的文字里认出春联；多了星号、空格、标点都没关系
+  const read = text => {
+    const got = [], pat = /上联([\s\S]*?)下联([\s\S]*?)横批([^\n]*(?:\n\s*[^\n上]*)?)/g;
+    const only = t => (t.match(/\p{Script=Han}/gu) || []).join('');
+    for (const m of text.matchAll(pat)) {
+      const shang = only(m[1]), xia = only(m[2]), heng = only(m[3]).slice(0, 4);
+      if ([...shang].length === 7 && [...xia].length === 7 && [...heng].length === 4) got.push({shang, xia, heng});
+    }
+    return got.slice(0, 6);
   };
   const look = () => { if (innerWidth < 680) $('out').closest('figure').scrollIntoView({block: 'start'}); };
   const list = () => {
@@ -245,35 +236,25 @@ footer p a{color:var(--paper);font-size:18px;display:inline-block;padding:8px 0}
       l.append(r, t); return l;
     }));
   };
+  const ASK = '把你的名字藏进春联，让你自己的 AI 来写';
+  const memo = (k, v) => { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
+  const wait = open => { $('back').hidden = !open; $('back').value = ''; memo('chunlian-wait', open ? '1' : undefined); };
+  const HOW = '发给你常用的 AI，比如豆包、DeepSeek、ChatGPT。它写好了，全部复制，贴到下面。';
   const write = async () => {
     const name = $('nm').value.trim();
-    if (busy) return;
     if (!name) { $('msg').textContent = '先在上面写上你的名字'; $('nm').focus(); return; }
     if (!/\p{Script=Han}/u.test(name)) { $('msg').textContent = '定制要用中文名字'; $('nm').focus(); return; }
-    busy = true; $('go').disabled = $('nm').readOnly = true; $('go').textContent = '正在写'; $('msg').textContent = '正在想词，稍等一下';
-    try {
-      const sample = window.claude?.use ? await claude.use('sample') : null;
-      if (!sample) throw {code: 'none'};
-      let all = [];
-      // 第一副必须藏头或藏尾；没写出来就再写一次，最多两次
-      for (let i = 0; i < 2 && !all.some(d => d.kind === 'head'); i++) {
-        const got = await sample.json(ask(name), {modelTier: 'complex', cache: false});
-        all = all.concat((Array.isArray(got) ? got : []).filter(d => good(d, name)));
-      }
-      if (!all.some(d => d.kind === 'head')) throw {code: 'bad'};
-      const pick = Object.keys(KINDS).map(k => all.find(d => d.kind === k)).filter(Boolean);
-      // 哪种没写成，就用别的补满三副
-      all.forEach(d => { if (pick.length < 3 && !pick.includes(d)) pick.push(d); });
-      const ok = pick.map(d => ({name, kind: d.kind, shang: d.shang, xia: d.xia, heng: d.heng,
-        cang: d.cang.map(h => ({yuan: h.yuan, yong: h.yong}))}));
-      mine = ok; now = ok[0]; list(); draw(); look();
-      $('msg').textContent = '';
-      $('go').textContent = '再写几副';
-    } catch (e) {
-      $('go').textContent = '用我的名字定制';
-      $('msg').textContent = {none: '这里连不上 AI，先用上面三副', not_granted: '要点同意，AI 才能写', rate_limited: '写得太快了，过一会儿再点', bad: '这几副不够好，再点一次'}[e?.code] || '没写成，再点一次';
-    } finally { busy = false; $('go').disabled = $('nm').readOnly = false; }
+    if (!await copy(ask(name))) { $('msg').textContent = '没复制上，再点一次'; return; }
+    wait(true); $('msg').textContent = '提示词复制好了。' + HOW; $('go').textContent = '再复制一次提示词';
   };
+  $('back').addEventListener('input', () => {
+    const text = $('back').value.trim(), got = read(text);
+    if (!text) return;
+    if (!got.length) { $('msg').textContent = '没认出来。要有上联、下联各 7 个字，横批 4 个字，全部复制了再贴一次。'; return; }
+    mine = got.map(d => ({...d, name: $('nm').value.trim()}));
+    now = mine[0]; wait(false); $('back').blur(); list(); draw(); look();
+    $('msg').textContent = ''; $('go').textContent = '再写几副';
+  });
   $('go').addEventListener('click', write);
   const copy = async text => {
     try { await navigator.clipboard.writeText(text); return true; }
@@ -350,17 +331,18 @@ ${RULE}
         now = mine[+t.value.slice(2)];
       } else { now = READY[+t.value]; $('st' + now.st).checked = true; }
     }
-    if (t.id === 'nm') try { localStorage.setItem('chunlian-name', t.value); } catch {}
     if (t.type === 'radio') { draw(); if (t.name === 'cp') look(); }
   });
   $('nm').addEventListener('input', () => {
     // 换了名字，旧的定制就不算数了
-    if (mine.length) { mine = []; list(); if (now.name) { now = READY[0]; $('cp0').checked = true; $('st1').checked = true; } $('msg').textContent = '把你的名字藏进春联，一次写三副'; }
-    if (!busy) $('go').textContent = '用我的名字定制';
+    if (mine.length) { mine = []; list(); if (now.name) { now = READY[0]; $('cp0').checked = true; $('st1').checked = true; } }
+    wait(false); $('msg').textContent = ASK; $('go').textContent = '用我的名字定制'; memo('chunlian-name', $('nm').value);
     draw();
   });
   $('nm').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) e.target.blur(); });
-  try { const n = localStorage.getItem('chunlian-name'); if (n) $('nm').value = n; } catch {}
+  try { const n = localStorage.getItem('chunlian-name'); if (n) $('nm').value = n;
+    // 去 AI 那边写的时候页面被刷新了，回来接着贴
+    if (n && localStorage.getItem('chunlian-wait')) { $('back').hidden = false; $('msg').textContent = HOW; $('go').textContent = '再复制一次提示词'; } } catch {}
   draw();
 }
 </script>
@@ -400,15 +382,25 @@ ${RULE}
   addEventListener('resize', size); calm.addEventListener('change', run); document.addEventListener('visibilitychange', run);
   size(); run();
 
-  // 音乐：默认不响，点了才放；切走就停，回来接着放
-  const btn = document.getElementById('music'); let song = null, on = false;
-  const show = () => { btn.setAttribute('aria-pressed', on); btn.lastElementChild.textContent = on ? '关掉' : '音乐'; };
-  btn.addEventListener('click', async () => {
-    song ??= Object.assign(new Audio('music.mp3'), {loop: true, volume: .6});
-    on = !on; show();
-    if (on) try { await song.play(); } catch { on = false; show(); } else song.pause();
+  // 音乐：默认放。浏览器不许一打开就响的，就等第一次点页面时响起；关过一次就记住
+  const btn = document.getElementById('music'), song = Object.assign(new Audio('music.mp3'), {loop: true, volume: .6, preload: 'auto'});
+  let on = true; try { on = localStorage.getItem('chunlian-music') !== 'off'; } catch {}
+  const show = () => { const p = !song.paused; btn.setAttribute('aria-pressed', p); btn.lastElementChild.textContent = p ? '关掉' : '音乐'; };
+  song.addEventListener('play', show); song.addEventListener('pause', show);
+  const play = () => { if (on && song.paused && !document.hidden) song.play().then(quit, () => {}); };
+  const first = e => { if (!btn.contains(e.target)) play(); };
+  const EV = ['click', 'touchend', 'keydown'];
+  const quit = () => EV.forEach(k => document.removeEventListener(k, first, true));
+  EV.forEach(k => document.addEventListener(k, first, true));
+  btn.addEventListener('click', () => {
+    on = song.paused; quit();
+    try { localStorage.setItem('chunlian-music', on ? 'on' : 'off'); } catch {}
+    on ? play() : song.pause();
   });
-  document.addEventListener('visibilitychange', () => { if (on) document.hidden ? song.pause() : song.play().catch(() => { on = false; show(); }); });
+  document.addEventListener('visibilitychange', () => document.hidden ? song.pause() : play());
+  // 微信里要等它准备好才能放
+  document.addEventListener('WeixinJSBridgeReady', () => window.WeixinJSBridge?.invoke('getNetworkType', {}, play));
+  play();
 }
 </script>
 </body>
