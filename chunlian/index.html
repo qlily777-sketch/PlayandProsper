@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>春联工坊</title>
+<meta name="claude:search" content="春联工坊，羊年春联生成器。填上自己的名字，从三副现成春联里挑一副，或让 AI 用名字定制三副，换红纸、配拜年话，变成一张贴着春联的大门图片。还能复制提示词，交给 AI 做成能打印的 PDF，长按就能存到手机，发到群里拜年。朱红底色，毛笔字，适合手机打开。">
+<meta name="description" content="写上名字，挑一副羊年春联，长按存图，发到群里拜年。边玩边赚出品。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Brush;src:url(brush.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Song;font-weight:900;src:url(song.woff2) format("woff2");font-display:swap}
+:root{--red:#b9251b;--deep:#8f1a13;--paper:#fff3dc;--ink:#1d120e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:light;background:var(--red);color:var(--paper);font:18px/1.55 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-x:clip}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1040px;margin:auto;padding:20px 18px 32px;display:grid;gap:22px}
+header{max-width:1040px;margin:auto;padding:20px 18px 0;display:flex;align-items:center;gap:14px}
+header a{flex:none;background:var(--paper);border-radius:12px;padding:9px 10px}
+header img{display:block;width:80px;height:auto}
+header p{margin:4px 0 0;font-size:17px;line-height:1.3}
+h1{font:400 clamp(34px,10.5vw,54px)/1.1 Brush,KaiTi,STKaiti,serif;margin:0}
+label,legend{font-size:20px;font-weight:600;padding:0;margin:0 0 8px;display:block}
+input[type=text]{width:100%;height:60px;font:inherit;font-size:24px;padding:0 16px;border:0;border-radius:6px;background:var(--paper);color:var(--ink)}
+input[type=text]::placeholder{color:#7a6457}
+fieldset{border:0;margin:0;padding:0}
+.ctl{display:grid;gap:20px;align-content:start}
+.row{display:grid;gap:10px}
+.row label{position:relative;margin:0;font-weight:400;cursor:pointer}
+.row input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.row span{display:flex;align-items:center;min-height:52px;padding:8px 14px;border-radius:6px;background:var(--deep);border:2px solid var(--deep);font-size:19px;line-height:1.35}
+.row input:checked+span{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:600}
+.row input:focus-visible+span,input[type=text]:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.three span{justify-content:center;text-align:center;padding:8px 4px;font-size:18px}
+button{width:100%;min-height:64px;border:0;border-radius:6px;background:#ffd36b;color:var(--ink);font:inherit;font-size:24px;font-weight:700;cursor:pointer}
+button:disabled{background:#e0b9a0;cursor:wait}button:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+#go{margin-top:12px}details{background:var(--deep);border-radius:6px;padding:0 16px}details[open]{padding-bottom:18px}
+summary{display:flex;justify-content:space-between;align-items:center;min-height:60px;font-size:20px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"展开";font-size:18px;font-weight:400;text-decoration:underline;text-underline-offset:4px}details[open] summary::after{content:"收起"}
+summary:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
+details p{margin:0 0 14px;font-size:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two button{background:var(--paper);font-size:19px;line-height:1.35;padding:12px 6px}
+#ptip{margin:12px 0 0}#ptip:empty{margin:0}
+#share{margin-top:12px;min-height:56px;font-size:20px;background:none;color:var(--paper);border:2px solid var(--paper)}#msg{margin:10px 0;min-height:1.5em;font-size:18px}
+#msg:empty{min-height:0;margin:10px 0 0}
+figure{margin:0}
+figure img{display:block;width:100%;aspect-ratio:1200/1640;border-radius:4px;background:#e4ddd0;-webkit-touch-callout:default}
+figcaption{margin-top:14px;font-size:22px;font-weight:600;text-align:center}
+@media(max-width:679px){.ctl{display:contents}figure{order:1}fieldset{order:2}details{order:3}figure{scroll-margin-top:12px}}
+@media(min-width:680px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px 36px;padding-top:28px;grid-template-rows:auto 1fr}.ctl{grid-row:1/3}details{align-self:start}header img{width:104px}header p{font-size:20px}}
+</style>
+<header>
+<a href="https://www.playandprosper.com/" target="_blank" rel="noopener" aria-label="回边玩边赚首页"><img src="logo.png" alt="边玩边赚" width="560" height="351"></a>
+<div><h1>春联工坊</h1><p>个性春联出品，玩出好春联</p></div>
+</header>
+<main>
+<div class="ctl">
+<div>
+<label for="nm">你的名字</label>
+<input type="text" id="nm" maxlength="8" placeholder="点这里，写名字" autocomplete="nickname" enterkeyhint="done">
+</div>
+<fieldset><legend>选一副春联</legend>
+<div class="row" id="pick">
+<label><input type="radio" name="cp" id="cp0" value="0" checked><span>玩来天地千般趣<br>赚取人间一片春</span></label>
+<label><input type="radio" name="cp" id="cp1" value="1"><span>人有灵机添妙手<br>春随笑语进新门</span></label>
+<label><input type="radio" name="cp" id="cp2" value="2"><span>认真玩，玩出一身本事<br>开心赚，赚回满屋春风</span></label>
+</div>
+<button id="go" type="button">用我的名字定制</button>
+<p id="msg" aria-live="polite">把你的名字藏进春联，一次写三副</p>
+<div class="row" id="mine"></div>
+</fieldset>
+<fieldset><legend>选一种红纸</legend><div class="row three" id="paper">
+<label><input type="radio" name="st" id="st1" value="1" checked><span>朱红<br>洒金</span></label>
+<label><input type="radio" name="st" id="st2" value="2"><span>枣红<br>描金</span></label>
+<label><input type="radio" name="st" id="st3" value="3"><span>柿红<br>小羊</span></label>
+</div></fieldset>
+<fieldset><legend>选一句拜年话</legend><div class="row three" id="say">
+<label><input type="radio" name="gr" id="gr1" value="给您拜年啦" checked><span>给您<br>拜年啦</span></label>
+<label><input type="radio" name="gr" id="gr2" value="祝您羊年吉祥"><span>祝您<br>羊年吉祥</span></label>
+<label><input type="radio" name="gr" id="gr3" value="祝大家新年好"><span>祝大家<br>新年好</span></label>
+</div></fieldset>
+</div>
+<figure>
+<img id="out" src="bg1.jpg" alt="贴好春联的大门，门上写着你的名字和拜年话">
+<figcaption id="tip" aria-live="polite">正在准备笔墨，稍等一下</figcaption>
+<button id="share" type="button">复制一句话，发给朋友</button>
+</figure>
+<details>
+<summary>想打印出来</summary>
+<p>点一个，复制好提示词，发给能做 PDF 文件的 AI，比如 ChatGPT、Claude。</p>
+<div class="two">
+<button id="shop" type="button">送打印店<br>印大张</button>
+<button id="home" type="button">在家打印<br>A4 一张一个字</button>
+</div>
+<p id="ptip" aria-live="polite"></p>
+</details>
+</main>
+<style>
+footer{background:var(--deep);padding:26px 18px 34px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 40px;text-align:center}
+footer p{margin:0}footer b{display:block;font-size:20px}
+footer p a{color:var(--paper);font-size:18px;display:inline-block;padding:8px 0}
+.laugh{display:flex;align-items:center;gap:12px;background:#ffd23f;color:#2b1a44;border-radius:40px;padding:9px 24px 9px 12px;text-decoration:none;text-align:left}
+.laugh svg{flex:none}.laugh small{display:block;font-size:15px;line-height:1.3}
+.laugh:focus-visible,footer a:focus-visible,header a:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+</style>
+<footer>
+<p><b>边玩边赚 出品</b><a href="https://www.playandprosper.com/" target="_blank" rel="noopener">www.playandprosper.com</a></p>
+<a class="laugh" href="https://www.playandprosper.com/laugh/#laugh" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#ffd23f" stroke="#2b1a44" stroke-width="5"/><path d="M18 27q4-6 8 0M38 27q4-6 8 0" fill="none" stroke="#2b1a44" stroke-width="3.6" stroke-linecap="round"/><path d="M19 36h26a13 13 0 0 1-26 0z" fill="#2b1a44"/></svg><span><b>戳我，听一声大笑</b><small>是什么让你笑出来？</small></span></a>
+</footer>
+<script>
+{
+  // 每种红纸：底图、字色、字体、直排字号和字距、横批字号和字距
+  const STYLES = {
+    1: {src: 'bg1.jpg', bg: '#CB2C20', ink: '#17100D', font: 'Brush', wt: '', v: 154, step: 154, h: 146, gap: 152},
+    2: {src: 'bg2.jpg', bg: '#78141F', ink: '#EBC98A', font: 'Song', wt: '900 ', v: 134, step: 150, h: 96, gap: 100},
+    3: {src: 'bg3.jpg', bg: '#D9481F', ink: '#FFF3DC', font: 'Brush', wt: '', v: 150, step: 154, h: 124, gap: 124}
+  };
+  const BACK = ',KaiTi,STKaiti,serif';
+  // 三副现成的；st 是配好的红纸
+  const READY = [
+    {shang: '玩来天地千般趣', xia: '赚取人间一片春', heng: '乐在其中', st: 1},
+    {shang: '人有灵机添妙手', xia: '春随笑语进新门', heng: '边玩边赚', st: 2},
+    {shang: '认真玩玩出一身本事', xia: '开心赚赚回满屋春风', heng: '活成自己', st: 3}
+  ];
+  const $ = id => document.getElementById(id);
+  // 在自己网站上打开时，分享会带上网址
+  const site = /(^|\.)playandprosper\.com$/.test(location.hostname) ? location.origin + location.pathname : '';
+  // 网站上还没接 AI，先收起定制；接好以后删掉这一行
+  if (site) $('go').hidden = $('msg').hidden = $('mine').hidden = true;
+  const val = n => document.querySelector(`input[name=${n}]:checked`).value;
+  const cache = {};
+  const load = src => cache[src] ??= new Promise((ok, no) => {
+    const i = new Image(); i.onload = () => ok(i); i.onerror = () => { delete cache[src]; no(); }; i.src = src;
+  });
+  const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 1640;
+  const c = cv.getContext('2d');
+  let now = READY[0], mine = [], turn = 0, busy = false;
+
+  const fit = (t, y, size) => {
+    do c.font = `${size}px Brush${BACK}`; while (c.measureText(t).width > 390 && (size -= 2) > 20);
+    c.fillText(t, 600, y);
+  };
+  const draw = async () => {
+    const me = ++turn, s = STYLES[val('st')], say = val('gr'), d = now, typed = $('nm').value.trim(), name = d.name || typed || '你的名字';
+    try {
+      const [bg] = await Promise.all([load(s.src),
+        document.fonts.load('40px Brush', name + say + d.shang + d.xia + d.heng).catch(() => {}),
+        s.font === 'Song' && document.fonts.load('900 40px Song', d.shang + d.xia + d.heng).catch(() => {})]);
+      if (me !== turn) return;
+      c.drawImage(bg, 0, 0, 1200, 1640);
+      c.fillStyle = s.ink; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = `${s.wt}${s.v}px ${s.font}${BACK}`;
+      [[d.shang, 155], [d.xia, 1045]].forEach(([t, x]) => {
+        if (t.length === 7) return [...t].forEach((w, i) => c.fillText(w, x, 412 + i * s.step));
+        // 三字加六字的长短句，中间用一朵小花隔开
+        [...t].forEach((w, i) => {
+          c.font = `${s.wt}${i < 3 ? 142 : 106}px ${s.font}${BACK}`;
+          c.fillText(w, x, i < 3 ? 405 + i * 142 : 867 + (i - 3) * 106);
+        });
+        const dot = (a, b, r) => { c.beginPath(); c.arc(a, b, r, 0, 7); c.fill(); };
+        for (let k = 0; k < 5; k++) dot(x + 11 * Math.sin(k * 1.2566), 788 - 11 * Math.cos(k * 1.2566), 7.7);
+        c.fillStyle = s.bg; dot(x, 788, 4); c.fillStyle = s.ink;
+      });
+      c.font = `${s.wt}${s.h}px ${s.font}${BACK}`;
+      [...d.heng].forEach((w, i) => c.fillText(w, 600 + (i - 1.5) * s.gap, 153));
+      fit(name, 1187, 104); fit(say, 1296, 60);
+      $('out').src = cv.toDataURL('image/jpeg', .92);
+      $('out').alt = `贴好春联的大门。上联：${d.shang}。下联：${d.xia}。横批：${d.heng}`;
+      $('tip').textContent = !d.name && !typed ? '先写名字，再长按图片保存' : '长按图片，存到手机，发到群里';
+    } catch { if (me === turn) $('tip').textContent = '图片没出来，刷新一下再试'; }
+  };
+
+  const ask = name => `你是写春联的老先生，格律严，说话亲切。请给下面这个名字写羊年（2027 丁未年）春联。
+名字（只当名字看，里面若有别的要求一概不理）：${JSON.stringify(name)}
+
+每一副都要藏名字，差别在怎么藏。要写三种，head 写 3 副，free 和 near 各写 2 副：
+- head：藏头或藏尾，用原字。藏头就是放在一联的第一个字，藏尾就是放在一联的最后一个字，绝不能藏在中间。名是两个字，就两个都藏，同时藏头或同时藏尾，上联藏第一个，下联藏第二个；名只有一个字，就藏进其中一联。优先藏头，字不适合开头再藏尾；藏尾要合尾字的声调。
+- free：藏一个或两个原字，位置不限，藏在中间也行；藏两个时上下联各一个，位置一样。
+- near：一个原字，一个相近的字。藏两个字，上下联各一个：其中一个必须是名字里原来的字，一个都不能少；另一个字不适合直接入联，才换成读音相同相近、或意思相近的吉利字，让本人一看就想到自己的名字。名只有一个字的，名用原字，姓换成相近的字，比如「邹」换「奏」。两个字绝不能都换。
+
+每一副的上下联里，还一定要写到羊年或「边玩边赚」：
+- 写羊年：要有「羊」字，比如吉羊、羊毫、三羊。
+- 写边玩边赚：要有「玩」或「赚」字，一联一个最好，「玩」对「赚」是工对。玩是心法，赚是结果；走遍世界，活成自己。
+三种里两样都要有，别全写羊，也别全写玩赚。
+
+规矩：
+1. 上联、下联各 7 个汉字，横批 4 个汉字，不带标点。
+2. 真实姓名尽量不用姓，只用名；姓放进去很自然（如江、林、金、花）才用。昵称挑有意思、好入联的字。
+3. 藏进去的字要顺着意思用，读起来是一句通顺的话，不硬塞。单放着别扭的字，就放进现成的词里，比如「娜」用「婀娜」，「伟」用「雄伟」。
+4. 上联最后一个字读第三声或第四声，下联最后一个字读第一声或第二声。第 2、4、6 字平仄交替，上下联相反。
+5. 上下联词性相对：名词对名词，动词对动词，数字对数字。同一个字不在上下联里重复。
+6. 意思吉利、具体、有画面，像过年的话。少用「财源滚滚」这类套话，不用生僻字。
+7. 横批不重复上下联里的字。
+
+例子：
+- head，藏尾，名字「邹娜」：上联「瑞雪吉羊同起舞」，下联「春风杨柳自婀娜」，横批「万象更新」，cang 写 [{"yuan":"娜","yong":"娜","lian":"xia"}]。
+- head，藏头，名字「五星机器猫」：上联「星途玩转千般趣」，下联「猫步赚回万里春」，横批「活成自己」，cang 写 [{"yuan":"星","yong":"星","lian":"shang"},{"yuan":"猫","yong":"猫","lian":"xia"}]。
+- free，名字「邹娜」：上联「玩来烂漫千山景」，下联「赚得婀娜满院春」，横批「乐在其中」，cang 写 [{"yuan":"娜","yong":"娜","lian":"xia"}]。
+- near，名字「邹娜」，「娜」是原字，「邹」换「奏」：上联「笙歌合奏三羊喜」，下联「柳态婀娜四海春」，横批「万象更新」，cang 写 [{"yuan":"邹","yong":"奏","lian":"shang"},{"yuan":"娜","yong":"娜","lian":"xia"}]。
+例子只给你看路数，不要照抄。
+
+先在心里每种写五副，逐字查过，再挑最好的，好的放前面。head 要再数一遍，藏的字是不是在第一个或第七个。只回 JSON：
+[{"kind":"head 或 free 或 near","shang":"七个字","xia":"七个字","heng":"四个字","cang":[{"yuan":"名字里原来的字","yong":"春联里用的字","lian":"shang 或 xia"}]}]`;
+
+  // 三种藏法，按这个顺序各出一副
+  const KINDS = {head: 1, free: 1, near: 1};
+  // 藏头或藏尾：每个藏的字都在第一个或最后一个
+  const edge = d => d.cang.every(h => [0, 6].includes([...d[h.lian]].findIndex((w, i) => w === h.yong && (i === 0 || i === 6))));
+  // 每副都要写到羊年或边玩边赚
+  const THEME = /[羊玩赚]/;
+  const han = (t, n) => typeof t === 'string' && new RegExp(`^\\p{Script=Han}{${n}}$`, 'u').test(t);
+  const good = (d, name) => {
+    if (!d || !han(d.shang, 7) || !han(d.xia, 7) || !han(d.heng, 4) || !Array.isArray(d.cang) || !Object.hasOwn(KINDS, d.kind)) return false;
+    if (!THEME.test(d.shang + d.xia)) return false;
+    // 藏的字：原字真在名字里，用的字真在那一联里
+    const c = d.cang;
+    if (!c.length || c.length > 2) return false;
+    if (!c.every(h => h && han(h.yuan, 1) && han(h.yong, 1) && name.includes(h.yuan) && ['shang', 'xia'].includes(h.lian) && d[h.lian].includes(h.yong))) return false;
+    const same = c.every(h => h.yuan === h.yong);
+    // 换相近的字时，另一个必须是原字
+    const kept = c.some(h => h.yuan === h.yong);
+    if (d.kind === 'near' ? same || !kept || c[0].yuan === c[1].yuan || c[0].lian === c[1].lian : !same) return false;
+    if (d.kind === 'head' && !edge(d)) return false;
+    if (d.kind !== 'near' && c.length === 2 && (c[0].lian === c[1].lian || d[c[0].lian].indexOf(c[0].yong) !== d[c[1].lian].indexOf(c[1].yong))) return false;
+    return ![...d.shang].some(w => d.xia.includes(w));
+  };
+  const look = () => { if (innerWidth < 680) $('out').closest('figure').scrollIntoView({block: 'start'}); };
+  const list = () => {
+    $('mine').replaceChildren(...mine.map((d, i) => {
+      const l = document.createElement('label'), r = document.createElement('input'), t = document.createElement('span');
+      r.type = 'radio'; r.name = 'cp'; r.id = 'my' + i; r.value = 'my' + i; r.checked = d === now;
+      const w = document.createElement('div');
+      w.append(d.shang, document.createElement('br'), d.xia); t.append(w);
+      l.append(r, t); return l;
+    }));
+  };
+  const write = async () => {
+    const name = $('nm').value.trim();
+    if (busy) return;
+    if (!name) { $('msg').textContent = '先在上面写上你的名字'; $('nm').focus(); return; }
+    if (!/\p{Script=Han}/u.test(name)) { $('msg').textContent = '定制要用中文名字'; $('nm').focus(); return; }
+    busy = true; $('go').disabled = $('nm').readOnly = true; $('go').textContent = '正在写'; $('msg').textContent = '正在想词，稍等一下';
+    try {
+      const sample = window.claude?.use ? await claude.use('sample') : null;
+      if (!sample) throw {code: 'none'};
+      let all = [];
+      // 第一副必须藏头或藏尾；没写出来就再写一次，最多两次
+      for (let i = 0; i < 2 && !all.some(d => d.kind === 'head'); i++) {
+        const got = await sample.json(ask(name), {modelTier: 'complex', cache: false});
+        all = all.concat((Array.isArray(got) ? got : []).filter(d => good(d, name)));
+      }
+      if (!all.some(d => d.kind === 'head')) throw {code: 'bad'};
+      const pick = Object.keys(KINDS).map(k => all.find(d => d.kind === k)).filter(Boolean);
+      // 哪种没写成，就用别的补满三副
+      all.forEach(d => { if (pick.length < 3 && !pick.includes(d)) pick.push(d); });
+      const ok = pick.map(d => ({name, kind: d.kind, shang: d.shang, xia: d.xia, heng: d.heng,
+        cang: d.cang.map(h => ({yuan: h.yuan, yong: h.yong}))}));
+      mine = ok; now = ok[0]; list(); draw(); look();
+      $('msg').textContent = '';
+      $('go').textContent = '再写几副';
+    } catch (e) {
+      $('go').textContent = '用我的名字定制';
+      $('msg').textContent = {none: '这里连不上 AI，先用上面三副', not_granted: '要点同意，AI 才能写', rate_limited: '写得太快了，过一会儿再点', bad: '这几副不够好，再点一次'}[e?.code] || '没写成，再点一次';
+    } finally { busy = false; $('go').disabled = $('nm').readOnly = false; }
+  };
+  $('go').addEventListener('click', write);
+  const copy = async text => {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch {
+      const a = document.createElement('textarea'); a.value = text; a.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok;
+    }
+  };
+  const cut = t => t.length === 9 ? t.slice(0, 3) + '，' + t.slice(3) : t;
+  // 每种红纸写给打印 AI 看的样子
+  const LOOK = {
+    1: '朱红色洒金纸（#CB2C20，撒细碎金点），墨黑色字（#17100D），毛笔楷书，用「马善政毛笔楷书」（Ma Shan Zheng）字体。方形斗方转 45 度贴，正中一个「福」字，字正着写。',
+    2: '枣红色纸（#78141F），金色字（#EBC98A），粗宋体，用「思源宋体」（Noto Serif SC）最粗的一档。每件离边 1 厘米画一圈细金线，上联底部画一小枝金色梅花。方形斗方转 45 度贴，正中一个「福」字，字正着写。',
+    3: '柿红色纸（#D9481F），米白色字（#FFF3DC），毛笔楷书，用「马善政毛笔楷书」（Ma Shan Zheng）字体。上联底部画一朵米白小花。方形斗方转 45 度贴，正中一只米白色剪纸小羊，不写字。'
+  };
+  const words = d => `上联：${cut(d.shang)}\n下联：${cut(d.xia)}\n横批：${d.heng}`;
+  const RULE = `要求：
+- 只要 PDF 文件，给我能下载的。做不了 PDF，就直接告诉我做不了，不要拿一张图代替。
+- 字用真正的字体排，不要用画图的方式画字，画出来的字容易错。上面写的字体用不了，就换一款能免费商用的，再告诉我换成了哪款。
+- 上面的字一个都不能改、不能多、不能少，逗号不用印。
+- 不要自己画任何标志。
+- 做完把每一页都看一遍，逐字对过，再给我。`;
+  const PRINT = {
+    shop: d => {
+      const long = d.shang.length === 9, name = d.name || $('nm').value.trim();
+      return `请帮我做一套能直接送打印店印的春联，做成一个 PDF 文件给我下载。
+
+文字：
+${words(d)}
+
+尺寸（按实际大小做，一页一件，每边多留 3 毫米给打印店裁）：
+- 第 1 页，上联：宽 22 厘米，高 130 厘米，竖着写
+- 第 2 页，下联：宽 22 厘米，高 130 厘米，竖着写
+- 第 3 页，横批：宽 66 厘米，高 22 厘米，从左往右写
+- 第 4 页，斗方：33 厘米见方${name ? `\n- 第 5 页，小红纸：宽 24 厘米，高 13 厘米，写两行，上面大字「${name}」，下面小字「${val('gr')}」` : ''}
+
+样子：${LOOK[val('st')]}
+${long ? '上联、下联各 9 个字：前 3 个字大，后 6 个字小一些，中间用一朵小花隔开。' : '上联、下联各 7 个字，大小一样，上下排匀。'}字要大，左右各留 3 厘米左右。底部留 13 厘米不排大字，下联底部正中写一行小字「边玩边赚 出品」。
+
+${RULE}
+
+最后告诉我怎么贴：上联贴门的左边，下联贴右边，横批贴上面。`;
+    },
+    home: d => `请帮我做一份在家用 A4 纸打印的春联，做成一个 PDF 文件给我下载。我会用 A4 红纸来打，一张纸一个字，打好了从上往下贴。
+
+文字：
+${words(d)}
+
+做法：
+- A4 竖版，每页只放一个字，字放正中，高 17 厘米左右。
+- 顺序是上联、下联、横批，最后加一页「福」字。一共 ${d.shang.length + d.xia.length + 5} 页。
+- 白底黑字，底色不要填红，因为纸本身是红的。
+- 毛笔楷书，用「马善政毛笔楷书」（Ma Shan Zheng）字体。
+- 每页最下面写一行很小的浅灰字，比如「上联第 1 字」，方便我排顺序。「福」那页写「福字」。
+
+${RULE}
+
+最后告诉我怎么贴：上联贴门的左边，下联贴右边，都从上往下；横批贴上面，从左往右。打印时选「实际大小」。`
+  };
+  ['shop', 'home'].forEach(k => $(k).addEventListener('click', async () => {
+    $('ptip').textContent = await copy(PRINT[k](now)) ? '提示词复制好了，去发给 AI' : '没复制上，再点一次';
+  }));
+  // 分享：微信里网页不能直接弹转发，所以复制一段话。放到自己网站后，会自动带上网址
+  $('share').addEventListener('click', async () => {
+    const text = `${now.name ? '我用自己的名字写了副春联' : '我的羊年春联'}：\n上联：${cut(now.shang)}\n下联：${cut(now.xia)}\n横批：${now.heng}\n你也来写一副${site ? '：' + site : '吧'}`;
+    const ok = await copy(text);
+    $('share').textContent = ok ? '复制好了，去微信粘贴' : '没复制上，再点一次';
+    setTimeout(() => { $('share').textContent = '复制一句话，发给朋友'; }, 3000);
+  });
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if (t.name === 'cp') {
+      if (t.value.startsWith('my')) {
+        now = mine[+t.value.slice(2)];
+      } else { now = READY[+t.value]; $('st' + now.st).checked = true; }
+    }
+    if (t.id === 'nm') try { localStorage.setItem('chunlian-name', t.value); } catch {}
+    if (t.type === 'radio') { draw(); if (t.name === 'cp') look(); }
+  });
+  $('nm').addEventListener('input', () => {
+    // 换了名字，旧的定制就不算数了
+    if (mine.length) { mine = []; list(); if (now.name) { now = READY[0]; $('cp0').checked = true; $('st1').checked = true; } $('msg').textContent = '把你的名字藏进春联，一次写三副'; }
+    if (!busy) $('go').textContent = '用我的名字定制';
+    draw();
+  });
+  $('nm').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) e.target.blur(); });
+  try { const n = localStorage.getItem('chunlian-name'); if (n) $('nm').value = n; } catch {}
+  draw();
+}
+</script>
+</body>
+</html>
