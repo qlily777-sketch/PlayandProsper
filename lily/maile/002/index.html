@@ -36,28 +36,30 @@ b.k{display:block;color:var(--clay);font-size:23px;line-height:1.6;margin:.45em 
 .fare small,.wall small{display:block;font-size:15px;line-height:1.6;margin-top:8px;color:#6a5646}.fare .in>p{margin-top:24px}
 .ask{text-align:center}.ask p{font-size:clamp(28px,4.4vw,44px);line-height:1.5;font-weight:700;color:var(--clay)}.ask h2{margin-top:20px;font-weight:400}
 .more{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(28px,5vw,60px);align-items:center}.more h2+p{margin:8px 0 14px}audio{width:100%;max-width:430px;display:block}
-.more a img{width:100%}details{margin-top:30px;border-top:1px solid #dcc3a2;padding-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--clay);font-weight:700}details p{font:17px/1.7 Georgia,serif;margin-top:.8em}
+.more a img{width:100%}details{margin-top:30px;border-top:1px solid #dcc3a2;padding-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--clay);font-weight:700}details[lang] p{font:17px/1.7 Georgia,serif;margin-top:.8em}
+.hear{margin-top:22px}.hear span{display:block;font-size:17px;line-height:1.5;margin-bottom:6px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}.wall{padding-top:0}.wall details{margin-top:0}.ask{padding-top:0}
 .wall p{margin:12px 0 24px;max-width:38em}.list{display:grid;gap:12px}figure{margin:0}.lists img{width:100%}.list img{width:100%;border:1px solid #dcc3a2}
 .lists{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}.tiles a{display:block;text-decoration:none;text-align:center;line-height:1.5}.tiles img{width:100%;aspect-ratio:4/6;object-fit:cover;object-position:50% 0;border:1px solid #dcc3a2;margin-bottom:6px}.tiles a:hover{color:var(--clay)}
 footer{background:var(--sand);text-align:center;padding:30px 18px 40px;font-size:15px}footer .h{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-bottom:14px;font-size:17px}footer .h a{min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:760px){header .in,.row,.stop .in,.fare .two,.more,.lists{grid-template-columns:minmax(0,1fr)}header .in{gap:22px}header video{width:min(210px,62vw);margin:auto}.row{gap:16px;margin-bottom:30px}.row img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 38%}.stop .in{gap:20px}.stop .in img{order:-1}.more a{max-width:270px;margin:auto}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){header .in,.row,.stop .in,.fare .two,.more,.lists{grid-template-columns:minmax(0,1fr)}header .in{gap:22px}header video{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 42%}header video.on{width:min(300px,78vw);margin:auto;aspect-ratio:9/16;object-fit:contain}header p{margin-top:12px}.go{display:none}.hear{margin-top:14px}.nums{gap:14px}.fare strong{font-size:22px}.row{gap:16px;margin-bottom:30px}.row img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 38%}.row:nth-of-type(n) img.s{aspect-ratio:21/10}.stop .in{gap:20px}.stop .in img{order:-1}.more a{max-width:270px;margin:auto}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head><body>
 <nav aria-label="回家的路"><a href="https://www.playandprosper.com/"><img src="logo.png" alt="">边玩边赚</a><a href="https://www.playandprosper.com/lily/maile/">千百合和她的 AI 合伙人</a></nav>
-<header><div class="in"><div><h1>AI 帮我订机票，<br>有个按钮它不肯点</h1><p>元旦晚上，去埃及的机票。查票、比价、填表，都是它。点到最后一个按钮，它停住了。</p><a class="go" href="#story">读这个故事</a></div>
-<video src="film.mp4" poster="film.jpg" controls playsinline preload="metadata" aria-label="十六秒短片：你上来帮我勾一下，不就行了吗"></video></div></header>
+<header><div class="in"><div><h1>AI 帮我订机票，<br>有个按钮它不肯点</h1><p>元旦晚上，去埃及的机票。查票、比价、填表，都是它。点到最后一个按钮，它停住了。</p><a class="go" href="#story">读这个故事</a><div class="hear"><span>不方便看，就听，四分钟</span><audio src="talk.mp3" controls preload="none"></audio></div></div>
+<video src="film.mp4" poster="film2.jpg" controls playsinline preload="metadata" aria-label="十六秒短片：你上来帮我勾一下，不就行了吗"></video></div></header>
 <main>
 <section id="story"></section>
-<section class="fare" id="fare"><div class="in"><h2>差不多的票，两种付法</h2><div class="two">
-<div>刷卡<strong>666 美元</strong><a href="google.jpg"><img src="google.jpg" alt="谷歌航班截图，第三行土耳其航空，转一次机，666 美元"></a><small>谷歌航班，2027 年 1 月 1 日晚截图，看第三行。</small></div>
-<div>用里程换<strong>44,000 里程，加 15.09 美元</strong><a href="united.jpg"><img src="united.jpg" alt="美联航付款页截图，44,000 里程加 15.09 美元"></a><small>美联航，我的付款页。两张票都只转一次机，不是同一班。票价随时会变。</small></div></div>
+<section class="fare" id="fare"><div class="in"><h2>差不多的票，两种付法</h2><div class="nums"><div>刷卡<strong>666 美元</strong></div><div>用里程换<strong>44,000 里程<br>＋15.09 美元</strong></div></div><div class="two">
+<div><a href="google.jpg"><img src="google.jpg" alt="谷歌航班截图，第三行土耳其航空，转一次机，666 美元"></a><small>谷歌航班，2027 年 1 月 1 日晚截图，看第三行。点图看大图。</small></div>
+<div><a href="united.jpg"><img src="united.jpg" alt="美联航付款页截图，44,000 里程加 15.09 美元"></a><small>美联航，我的付款页。两张票都只转一次机，不是同一班。票价随时会变。</small></div></div>
 <p>记住一个顺序：先看票，再算账，最后才转点。转过去，就退不回来了。</p></div></section>
-<section class="ask sand"><div class="in"><p>麻烦的，它来。<br>拿主意的，我来。</p><h2>换成你，最后那个按钮，你放心让 AI 点吗？</h2></div></section>
-<section><div class="in more"><a href="comic.jpg"><img src="comic.jpg" alt="六格漫画，点开看大图"></a><div><h2>不方便看，就听</h2><p>四分钟，两个 AI 声音聊这件事。</p><audio src="talk.mp3" controls preload="none"></audio><p style="margin-top:22px">这张六格漫画，点开是大图，可以存下来发给朋友。</p>
+<section class="ask"><div class="in"><p>麻烦的，它来。<br>拿主意的，我来。</p><h2>换成你，最后那个按钮，你放心让 AI 点吗？</h2></div></section>
+<section><div class="in more"><a href="comic.jpg"><img src="comic.jpg" alt="六格漫画，点开看大图"></a><div><h2>把这个故事，带给朋友</h2><p>六格漫画，点开是大图，可以存下来发。</p>
 <details lang="en"><summary>Read in English</summary><p>My AI partner booked my flight. There was one button it would not press.</p><p>I use miles for flights. But sometimes it is so much work that I would rather just pay: find the award seat, do the math, transfer the points.</p><p>On New Year’s Day, my AI partner Maile reminded me that I hadn’t booked a single ticket for my January trip. Then it patiently told me where to click.</p><p>I said: “Why don’t you just come up here and tick it for me?”</p><p>So it did. It searched, compared and filled in the form. When it reached the button that would transfer my points, it stopped. “This one has to be you. It can’t be undone.”</p><p>I clicked. 44,000 miles plus $15.09 in taxes. A similar one-stop flight that evening was $666 in cash.</p><p>It takes the tedious part. I make the decisions.</p><p>What do you know how to do, and still put off because it is too much trouble?</p></details></div></div></section>
-<section class="wall sand" id="places"><div class="in"><h2>幕后：这个故事，走了十个地方</h2><p>2027 年 1 月 2 日，达拉斯上午十点开始往外发，10:26 第十处发完。故事、短片和画是先做好的。麦乐一家一家填好，每一个「发布」，都是我自己点的。</p>
+<section class="wall" id="places"><div class="in"><details><summary>幕后：这个故事，走了十个地方</summary><p>2027 年 1 月 2 日，达拉斯上午十点开始往外发，10:26 第十处发完。故事、短片和画是先做好的。麦乐一家一家填好，每一个「发布」，都是我自己点的。</p>
 <div class="lists"><figure><img src="p-gzh.jpg" alt="公众号后台截图：10:15、10:21、10:26，三条已发表" loading="lazy"><small>公众号后台：10:15 文章，10:21 小绿书，10:26 播客</small></figure><div class="list"><figure><img src="p-sph.jpg" alt="视频号后台截图，2027年01月02日 10:05" loading="lazy"><small>视频号，10:05</small></figure><figure><img src="p-xhs.jpg" alt="小红书后台截图，2027-01-03 00:20" loading="lazy"><small>小红书，北京时间 00:20，就是达拉斯 10:20</small></figure></div></div>
-<div class="tiles" id="tiles"></div></div></section>
+<div class="tiles" id="tiles"></div></details></div></section>
 </main>
 <footer><div class="h"><a href="https://www.playandprosper.com/lily/maile/">看别的故事</a><a href="https://www.playandprosper.com/lily/">千百合的主页</a><a href="https://mp.weixin.qq.com/s/UTIKcV983DeggcF5fODeBw">在公众号里读</a></div>事情是真的，对话有删减。短片、画和对谈的声音是 AI 做的。<br>每个人的卡、点数和票价都不一样，这是我自己的经历，不是理财建议。</footer>
 <script>
@@ -71,9 +73,10 @@ const R=[
 [4,'屏幕上一个发光的按钮，麦乐把手收在胸前',['真要出票，还得先把积分转过去。银行的网站，那个入口可不好找，不知道藏在哪里，还老变，光找它就花时间。我喊麦乐进来找：「在哪儿？我咋没找着呢？你帮我先点上。」','它找着了，一路点过去，点到最后一个按钮，停住了。','*「这一下，得您自己来。<br>转过去，就退不回来了。」']],
 [5,'千百合自己伸手点那个按钮',['我坐直了，自己点的。','过了一会儿，它喊我：「里程到了！」','它又搜了一遍，还捡着个更好的。原来那班要转两次机，路上二十一个半小时；这班只转一次，不到十六小时。里程一样多。','最后要我掏的现金：15.09 美元。','我乐了。Buy now！']],
 [6,'两个人击掌',['回头一查，差不多的票，也是只转一次，刷卡要 666 美元。我花了 44,000 里程，加这 15 块税费。里程在账上躺着也是躺着，不如带我飞一趟。','*我怕麻烦的，它不怕。该我拿主意的，它不抢。','不过，金字塔前面那张照片，我可舍不得让它替我。','我自己去拍。','你呢？哪件事，明明会做，就因为嫌麻烦，一直拖到今天？']]];
-$('story').innerHTML=R.map(([n,a,p])=>{const im=`<img src="${n}.jpg" alt="${a}">`,t=`<div>${p.map(s=>s[0]=='*'?`<b class="k">${s.slice(1)}</b>`:`<p>${s}</p>`).join('')}</div>`;return n==4?`<div class="stop"><div class="in">${t}${im}</div></div>`:`<div class="row">${im}${t}</div>`}).join('');
+$('story').innerHTML=R.map(([n,a,p])=>{const im=`<img src="${n}.jpg" alt="${a}"${[2,3,5].includes(n)?' class="s"':''}>`,t=`<div>${p.map(s=>s[0]=='*'?`<b class="k">${s.slice(1)}</b>`:`<p>${s}</p>`).join('')}</div>`;return n==4?`<div class="stop"><div class="in">${t}${im}</div></div>`:`<div class="row">${im}${t}</div>`}).join('');
 const P=[['X','10:06','x','https://x.com/playnprosperai'],['Instagram','10:08','ig','https://www.instagram.com/p/DhsxPSfAdJB/'],['YouTube','10:11','yt','https://www.youtube.com/shorts/EmkOOCX7TeU'],['Facebook','10:11','fb','https://www.facebook.com/reel/1874471177079543'],['领英','10:20','in','https://www.linkedin.com/in/agentfactory/recent-activity/all/']];
 $('tiles').innerHTML=P.map(([n,t,f,u])=>`<a href="${u}"><img src="p-${f}.jpg" alt="${n} 原帖截图" loading="lazy">${n}<br>${t}</a>`).join('');
 document.addEventListener('play',e=>document.querySelectorAll('video,audio').forEach(m=>m!=e.target&&m.pause()),true);
+document.querySelector('header video').addEventListener('play',e=>e.target.classList.add('on'));
 }
 </script></body></html>
